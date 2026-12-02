@@ -144,6 +144,24 @@ h1{font:900 clamp(28px,3.6vw,42px)/1.05 Montserrat,sans-serif;letter-spacing:-.0
 @keyframes comboIn{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
 #inter .quote{font-style:italic;color:var(--red);font-weight:600}
 @media(max-width:700px){.pickrow{grid-template-columns:1fr}.forces{top:64px}.forces span{font-size:11px;padding:2px 7px}.drop{height:120px}@keyframes pkgfall{to{top:130px}}}
+.guide{left:50%;top:50%;transform:translate(-50%,-50%);width:min(780px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px 22px 16px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.gstep{font:800 14px Montserrat,sans-serif;color:#8a5a55}
+.gdots{display:flex;gap:6px}.gdots i{flex:1;height:6px;border-radius:3px;background:#EAD2C8}.gdots i.on{background:var(--red)}.gdots i.done{background:var(--gold)}
+.gbody{overflow:auto;flex:1 1 auto;min-height:0;padding-right:4px}
+.gpage h2{font:900 clamp(22px,2.8vw,30px)/1.15 Montserrat,sans-serif;color:var(--red);margin:4px 0 10px}
+.gpage p,.gpage li,.gpage td{color:var(--body);font-size:15px;line-height:1.5}
+.gsteps,.glist{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}
+.gnote{background:#FFF4D6;border-left:4px solid var(--gold);padding:8px 12px;border-radius:8px;margin:8px 0 0}
+.gtable{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:14px}
+.gtable th{position:static;white-space:nowrap;text-align:left;vertical-align:top;background:#fff;color:var(--ink);font:800 14px Montserrat,sans-serif;padding:8px 10px;border-left:7px solid var(--pc,var(--red));border-radius:8px 0 0 8px}
+.gtable td{white-space:normal;background:#fff;padding:8px 10px;border-radius:0 8px 8px 0;border-bottom:0}
+.gtable.ev th{--pc:var(--red)}
+kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid #D9B9AE;border-bottom-width:3px;border-radius:5px;background:#fff;font:700 12px Montserrat,sans-serif;color:var(--ink);text-align:center}
+.gpage .bad{color:var(--bad)}.gpage .ok{color:var(--ok)}
+.gagree{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border:2px dashed var(--gold);border-radius:12px;background:#fff;font-weight:700;color:var(--red);cursor:pointer}
+.gagree input{width:22px;height:22px;accent-color:var(--red)}
+.gnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gnav .btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+@media(max-width:700px){.guide{padding:14px 14px 12px}.gtable th{white-space:normal;width:34%}.gpage p,.gpage li,.gpage td{font-size:14px}}
 @keyframes pop{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
 .story{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));padding:24px 26px;text-align:center}
 .story p{color:var(--body);margin:8px 0 16px}
@@ -225,6 +243,83 @@ tr.top td{background:#FFF6DA}
   <p class="err" id="err"></p>
   <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn ghost" id="openTop" type="button">Bảng xếp hạng</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
   <p class="credit">Cây, cỏ, mây: Kenney (kenney.nl), CC0. Người (áo trấn thủ, mũ nan ngụy trang…), pháo (theo mẫu lựu pháo 105 ly), cứ điểm, địa hình và âm thanh dựng bằng code. Phím tắt: 1–4 chọn đáp án, Enter tiếp tục, Space kéo / bắn.</p>
+ </section>
+
+ <section class="card guide" id="guide" hidden aria-labelledby="gTitle">
+  <div class="ghead"><span class="eyebrow">Hướng dẫn trước khi vào trận</span><span class="gstep" id="gStep">1/6</span></div>
+  <div class="gdots" id="gDots"></div>
+  <div class="gbody" id="gBody">
+   <article class="gpage" data-p="0">
+    <h2 id="gTitle">1. Nhiệm vụ của bạn</h2>
+    <p>Bạn chỉ huy một khẩu <b>lựu pháo 105 ly</b> trong chiến dịch Điện Biên Phủ năm 1954. Pháo phải được kéo bằng sức người qua <b>3 chặng</b>, rồi khai hỏa vào các cứ điểm của địch.</p>
+    <ol class="gsteps">
+     <li><b>Chặng 1 · Kéo pháo vào trận địa.</b> Đường rừng dốc.</li>
+     <li><b>Chặng 2 · Lệnh kéo pháo ra.</b> Theo phương châm mới “đánh chắc tiến chắc”, kéo pháo ra theo đường ven suối.</li>
+     <li><b>Chặng 3 · Vượt đèo vào trận địa mới.</b> Đường đèo dốc và nhiều đá nhất.</li>
+     <li><b>Khai hỏa:</b> ngắm bắn lần lượt 3 cứ điểm Him Lam, Độc Lập, Bản Kéo.</li>
+    </ol>
+    <p class="gnote">Thanh tiến độ trên cùng cho biết pháo đã đi bao nhiêu phần trăm của chặng hiện tại.</p>
+   </article>
+   <article class="gpage" data-p="1" hidden>
+    <h2>2. Trả lời câu hỏi</h2>
+    <ul class="glist">
+     <li>Có <b>15 câu hỏi</b> trắc nghiệm về <b>vai trò của đại đoàn kết toàn dân tộc</b>, mỗi chặng 5 câu. Mỗi lượt chơi ra một bộ câu khác nhau.</li>
+     <li>Mỗi câu có <b>25 giây</b>. Trả lời đúng được <b>100 đến 150 điểm</b>: càng nhanh càng nhiều điểm.</li>
+     <li>Bấm vào đáp án, hoặc dùng phím <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> (hoặc <kbd>A</kbd>–<kbd>D</kbd>).</li>
+     <li><b class="bad">Sai hoặc hết giờ:</b> pháo <b>trôi lùi 5%</b> và không được thêm người kéo.</li>
+     <li>Mỗi câu có lời giải thích ngắn sau khi trả lời. Đọc để nhớ ý chính của bài.</li>
+    </ul>
+   </article>
+   <article class="gpage" data-p="2" hidden>
+    <h2>3. Chọn lực lượng vào dây kéo</h2>
+    <p>Mỗi câu trả lời <b>đúng</b> cho bạn chọn <b>1 trong 3 lực lượng</b> (bấm thẻ hoặc phím <kbd>1</kbd>–<kbd>3</kbd>). Người đó chạy tới nắm dây cùng anh bộ đội. Mỗi lực lượng có một ưu thế:</p>
+    <table class="gtable"><tbody>
+     <tr><th style="--pc:#3F6390">Công nhân</th><td>Mỗi người giảm 1% mức pháo trôi lùi khi trả lời sai (thấp nhất còn 2%).</td></tr>
+     <tr><th style="--pc:#6E4B2D">Nông dân</th><td>Kéo khỏe: mỗi người tính như 1,5 người.</td></tr>
+     <tr><th style="--pc:#C9C6BE">Trí thức</th><td>Mỗi người cho 1 lượt <b>Gợi ý</b>: loại bớt 1 đáp án sai.</td></tr>
+     <tr><th style="--pc:#7C5233">Phụ nữ</th><td>Mỗi người thêm 3 giây cho mỗi câu hỏi.</td></tr>
+     <tr><th style="--pc:#2D3558">Đồng bào dân tộc</th><td>Dẫn đường: mỗi người thêm 1,5 giây cho các sự cố.</td></tr>
+     <tr><th style="--pc:#8B6542">Dân công</th><td>Tiếp tế: mỗi người thêm 1 giây cho mỗi lượt kéo.</td></tr>
+    </tbody></table>
+    <p class="gnote"><b>Thưởng:</b> có đủ công nhân, nông dân và trí thức → <b>“Liên minh công – nông – trí thức”</b>, nền tảng của khối đại đoàn kết, +150 điểm. Có đủ cả 6 lực lượng → <b>“Toàn dân đoàn kết”</b>, +200 điểm.</p>
+   </article>
+   <article class="gpage" data-p="3" hidden>
+    <h2>4. Kéo pháo</h2>
+    <ul class="glist">
+     <li>Sau khi chọn lực lượng, bấm <b>Kéo pháo!</b> rồi bấm nút <b>HÒ DÔ! KÉO!</b> (hoặc phím <kbd>Space</kbd>) <b>liên tục trong 6 giây</b>.</li>
+     <li>Càng nhiều người trên dây, mỗi nhịp kéo càng xa. Đó là sức mạnh của đoàn kết.</li>
+     <li>Hết 5 câu của một chặng, cả đội <b>dồn sức về cuối chặng</b>: bấm kéo tới khi thanh tiến độ đầy 100%.</li>
+     <li>Xong mỗi chặng sẽ có một đoạn kể ngắn về sự kiện lịch sử. Đọc xong bấm <b>Tiếp tục</b>.</li>
+    </ul>
+    <p class="gnote">Mẹo: bấm đều tay, không cần bấm thật nhanh. Bấm quá dồn dập thì một số nhịp sẽ không được tính.</p>
+   </article>
+   <article class="gpage" data-p="4" hidden>
+    <h2>5. Sự cố trên đường (6 lần)</h2>
+    <p>Mỗi chặng có 2 sự cố: chặng 1 gặp ngẫu nhiên 2 trong 3 sự cố đầu bảng, chặng 2 gặp Chèn pháo và Nước suối dâng, chặng 3 gặp Pháo sáng và Dân công tiếp tế. <b>Không cần trả lời câu hỏi</b>, chỉ cần thao tác đúng. Có 3 giây đọc hướng dẫn trước khi bắt đầu.</p>
+    <table class="gtable ev"><tbody>
+     <tr><th>Máy bay trinh sát</th><td><b>Giữ</b> nút Ngụy trang (hoặc giữ <kbd>Space</kbd>) cho đầy thanh. Buông tay thì thanh tụt.</td></tr>
+     <tr><th>Mưa rừng, đường trơn</th><td>Bấm <b>luân phiên</b> Trái – Phải (<kbd>←</kbd> <kbd>→</kbd>). Bấm một bên hai lần là trượt.</td></tr>
+     <tr><th>Pháo địch bắn chặn</th><td>Chờ nút chuyển đỏ <b>NẰM XUỐNG!</b> rồi bấm thật nhanh. Bấm sớm là thua.</td></tr>
+     <tr><th>Chèn pháo</th><td>Bấm khi kim trắng nằm <b>trong ô xanh</b>. Có 2 lần thử.</td></tr>
+     <tr><th>Nước suối dâng</th><td>Bấm Trái/Phải để kéo kim về <b>giữa ô xanh</b>, giữ thăng bằng tới khi đầy thanh.</td></tr>
+     <tr><th>Pháo sáng</th><td>Trời <b>tối</b>: bấm Tiến lên. Pháo sáng <b>bùng lên</b>: dừng tay ngay. Bị lộ 2 lần là thua.</td></tr>
+     <tr><th>Dân công tiếp tế</th><td>Bấm vào các gói gạo, đạn, thuốc đang rơi. Hứng đủ 8 gói.</td></tr>
+    </tbody></table>
+    <p class="gnote"><b class="ok">Vượt qua:</b> +80 điểm và pháo tiến thêm 2%. <b class="bad">Thất bại:</b> pháo trôi lùi 3–5%.</p>
+   </article>
+   <article class="gpage" data-p="5" hidden>
+    <h2>6. Khai hỏa và tính điểm</h2>
+    <ul class="glist">
+     <li>Lên tới trận địa mới, bạn bắn lần lượt <b>Him Lam → Độc Lập → Bản Kéo</b>.</li>
+     <li>Mỗi phát bắn gồm 2 lần bấm: <b>Chốt hướng</b> rồi <b>Chốt tầm xa</b>, mỗi lần bấm khi kim nằm trong ô xanh. Kim chạy nhanh dần qua từng cứ điểm.</li>
+     <li><b>Trúng đích</b> +40 điểm, <b>trúng gần</b> +15 điểm. Càng nhiều người kéo thì đạn càng mạnh.</li>
+     <li>Phá xong cả 3 cứ điểm là chiến thắng. Điểm của bạn được gửi lên <b>bảng xếp hạng chung</b> của cả lớp.</li>
+     <li>Bảng xếp hạng tính <b>lượt cao điểm nhất</b> của mỗi MSSV; bằng điểm thì ai nhanh hơn xếp trên. Một lượt chơi khoảng <b>9–10 phút</b>.</li>
+    </ul>
+    <label class="gagree"><input type="checkbox" id="gAgree"> Tôi đã đọc kỹ luật chơi và sẵn sàng vào trận</label>
+   </article>
+  </div>
+  <div class="gnav"><button class="btn ghost" id="gBack" type="button">← Quay lại</button><button class="btn" id="gNext" type="button">Tiếp theo →</button><button class="btn gold" id="gGo" type="button" hidden disabled>Vào trận!</button></div>
  </section>
 
  <section class="card quiz" id="quiz" hidden>
@@ -775,7 +870,7 @@ function updateTags(dt){if(!tags.length)return;camera.updateMatrixWorld();const 
   const p=g.get().project(camera);const k=1-g.life/g.max;if(p.z>1){g.e.style.opacity=0;continue}
   g.e.style.left=((p.x+1)/2*w).toFixed(1)+'px';g.e.style.top=((1-p.y)/2*h-k*26).toFixed(1)+'px';g.e.style.opacity=Math.min(1,g.life/.4,k*10).toFixed(2)}}
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
-function show(id){for(const k of['intro','quiz','pull','ev','inter','arrive','fire','win'])$(k).hidden=k!==id}
+function show(id){for(const k of['intro','guide','quiz','pull','ev','inter','arrive','fire','win'])$(k).hidden=k!==id}
 function resetWorld(){while(people.length>1){const p=people.pop();scene.remove(p.root)}for(const p of extras)scene.remove(p.root);extras.length=0;vFlag.visible=false;fireDir=null;fordTilt=0;waterK=0;nightK=0;flareOn=0;$('evDrop').textContent='';document.querySelectorAll('.combo').forEach(e=>e.remove());for(const g of tags)g.e.remove();tags.length=0;slideT=0;heaveT=0;duckT=0;E=null;PL=null;plane.visible=false;rainK=0;camoK=0;skyK=0;if(people[0]){people[0].fallT=0;people[0].jumpT=0}shown=0;celebrate=false;flagRise=0;recoilT=0;
  for(const p of fortParts){p.v=null;p.settled=false;p.av=null;p.settled=false;p.m.position.copy(p.home);p.m.rotation.copy(p.rot)}
  for(const f of FXL)scene.remove(f.o);FXL.length=0;smokers.length=0;for(const s of shells)scene.remove(s.o);shells.length=0}
@@ -943,7 +1038,21 @@ $('podClose').onclick=closePodium;$('winTop').onclick=()=>openPodium(P.id);$('op
 $('form').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim().replace(/\s+/g,' ');const id=$('fId').value.trim().toUpperCase().replace(/\s+/g,'');
  if(n.length<2){$('err').textContent='Nhập họ và tên trước khi chơi.';$('fName').focus();return}
  if(!/^[A-Z0-9]{5,12}$/.test(id)){$('err').textContent='MSSV gồm chữ và số, ví dụ SE123456.';$('fId').focus();return}
- $('err').textContent='';P.name=n;P.id=id;ac();beep(440,.1);document.activeElement&&document.activeElement.blur();start()});
+ $('err').textContent='';P.name=n;P.id=id;ac();beep(440,.1);document.activeElement&&document.activeElement.blur();openGuide()});
+/* ---------- rules guide: every page must be read before the game starts ---------- */
+const GP=[...document.querySelectorAll('#guide .gpage')];const GMIN=4000;let gi=0,gSeen=0,gTimer=null;
+{const d=$('gDots');GP.forEach(()=>d.append(document.createElement('i')))}
+function openGuide(){S.stage='guide';gi=0;gSeen=0;$('gAgree').checked=false;show('guide');gShow()}
+function gShow(){GP.forEach((p,i)=>p.hidden=i!==gi);$('gStep').textContent=(gi+1)+'/'+GP.length;[...$('gDots').children].forEach((e,i)=>e.className=i===gi?'on':i<=gSeen?'done':'');
+ $('gBody').scrollTop=0;$('gBack').disabled=gi===0;const last=gi===GP.length-1;$('gNext').hidden=last;$('gGo').hidden=!last;
+ clearTimeout(gTimer);if(gi>=gSeen&&!last){$('gNext').disabled=true;let left=Math.ceil(GMIN/1000);$('gNext').textContent='Đọc kỹ… '+left;const tick=()=>{left--;if(left<=0){$('gNext').disabled=false;$('gNext').textContent='Tiếp theo →';gSeen=Math.max(gSeen,gi+1)}else{$('gNext').textContent='Đọc kỹ… '+left;gTimer=setTimeout(tick,1000)}};gTimer=setTimeout(tick,1000)}
+ else{$('gNext').disabled=false;$('gNext').textContent='Tiếp theo →'}
+ gUpd()}
+function gUpd(){$('gGo').disabled=!$('gAgree').checked}
+$('gAgree').onchange=gUpd;
+$('gNext').onclick=()=>{if($('gNext').disabled)return;gi=Math.min(GP.length-1,gi+1);beep(520,.06,'triangle',.06);gShow()};
+$('gBack').onclick=()=>{if(gi===0)return;gi--;gShow()};
+$('gGo').onclick=()=>{if(!$('gAgree').checked||S.stage!=='guide')return;clearTimeout(gTimer);beep(660,.12);start()};
 $('toFire').onclick=toFire;
 $('nextPlayer').onclick=()=>{closeBoard();closePodium();P.name='';P.id='';S={...S,stage:'intro',st:0,pos:0,pullers:1,score:0,qi:0,g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0}};setStageLabel();resetWorld();hud();$('fName').value='';$('fId').value='';$('who').textContent='Đại đoàn kết · 1954';show('intro');$('fName').focus()};
 $('pullBtn').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
@@ -955,6 +1064,7 @@ addEventListener('keydown',e=>{if(typing())return;
  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(S.stage==='pull')tap();else if(S.stage==='fire')fire();return}
  if(S.stage==='quiz'&&!$('picks').hidden){const k='123'.indexOf(e.key);const bs=$('picks').querySelectorAll('.pick');if(k>=0&&bs[k]){e.preventDefault();bs[k].click()}return}
  if(S.stage==='inter'&&e.key==='Enter'){e.preventDefault();$('iGo').click();return}
+ if(S.stage==='guide'){if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();if(!$('gNext').hidden)$('gNext').click();else if(!$('gGo').disabled)$('gGo').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('gBack').click()}return}
  if(e.key==='Escape'&&!$('podium').hidden){closePodium();return}
  if(e.key==='Escape'&&!$('board').hidden){closeBoard();return}
  if(S.stage==='quiz'&&$('fb').hidden){const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());if(k>=0&&$('opts').children[k]&&!$('opts').children[k].disabled){e.preventDefault();answer($('opts').children[k])}}
