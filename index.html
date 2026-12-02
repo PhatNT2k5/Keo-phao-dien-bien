@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="config.js"></script>
+<title>Kéo pháo Điện Biên</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: classroom game, rousing
+   IDEA the 1954 hand-hauled artillery climb, then the opening barrage on a stronghold
+   PICTURE full-screen 3D mountain road, cannon on a rope, battle in the distance, fortress in the valley
+   COLOUR deep red #B3121D panels, gold #F6C342 accent, cream #FBF3E8 cards over a bright highland
+   TYPE Montserrat 800/900 for calls + Be Vietnam Pro for questions
+   LAYOUT scene fills the screen; HUD strip on top; cards bottom-centre (phone: bottom sheet) */
+:root{color-scheme:light;--red:#B3121D;--red-d:#7E0A12;--gold:#F6C342;--cream:#FBF3E8;--ink:#2B0E0E;--body:#4A2422;--ok:#1E7B46;--bad:#C0261C}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:#8CC5F0;color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+button,input{font:inherit}
+button{cursor:pointer}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(3vw,16px,env(safe-area-inset-right,0px)) 12px max(3vw,16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(40,6,8,.8),rgba(40,6,8,0));color:var(--cream)}
+.brand{font:900 20px/1.1 Montserrat,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font:700 12px/1.3 'Be Vietnam Pro',sans-serif;color:var(--gold);max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.track{flex:1;display:flex;flex-direction:column;gap:4px}
+.track-lab{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#F3DCCB;white-space:nowrap}
+.bar{height:14px;border-radius:8px;background:rgba(255,244,230,.2);overflow:hidden;border:1px solid rgba(246,195,66,.55)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E8452C,var(--gold));border-radius:8px;transition:width .3s}
+.stat{display:flex;gap:8px}
+.chip{background:rgba(40,6,8,.45);border:1px solid rgba(246,195,66,.5);border-radius:12px;padding:5px 11px;text-align:center;white-space:nowrap}
+.chip b{display:block;font:900 20px/1.05 Montserrat,sans-serif;color:var(--gold)}
+.chip span{font-size:12px;font-weight:600}
+.snd{background:rgba(40,6,8,.45);border:1px solid rgba(246,195,66,.5);color:var(--cream);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;min-height:44px;white-space:nowrap}
+.card{position:absolute;background:var(--cream);border-radius:20px;box-shadow:0 18px 50px rgba(20,0,0,.4);border:3px solid var(--gold)}
+.intro{left:max(4vw,16px);top:92px;width:min(540px,calc(100% - 32px));padding:24px 26px;max-height:calc(100% - 110px);overflow:auto}
+.eyebrow{display:inline-block;background:var(--red);color:var(--cream);font:800 13px/1 Montserrat,sans-serif;padding:7px 12px;border-radius:8px}
+h1{font:900 clamp(28px,3.6vw,42px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--red);margin:12px 0 8px}
+.intro p{margin:0 0 10px;color:var(--body);font-size:15px}
+.rules{display:grid;gap:7px;margin:10px 0 14px;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--body)}
+.rules b.k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--red);color:var(--gold);font:900 13px Montserrat,sans-serif}
+.form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:4px 0 12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--red)}
+.form input{font-size:16px;padding:11px 12px;border-radius:10px;border:2px solid #E2C3B8;background:#fff;color:var(--ink)}
+.form input:focus{outline:none;border-color:var(--red)}
+.err{color:var(--bad);font-size:13px;font-weight:700;min-height:18px;margin:-6px 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:13px 20px;min-height:48px;font:800 16px/1.1 Montserrat,sans-serif;background:var(--red);color:var(--cream);box-shadow:0 6px 0 var(--red-d);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red-d)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #B98A1E}
+.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+.linkbtn{border:0;background:none;color:#8a5a55;font-size:13px;font-weight:700;text-decoration:underline;padding:10px 6px;min-height:44px}
+.credit{font-size:12px!important;color:#8a5a55!important;margin:12px 0 0!important}
+.quiz{left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(900px,calc(100% - 24px));padding:18px 22px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+.qno{font:800 14px Montserrat,sans-serif;color:var(--red);white-space:nowrap}
+.qtag{font-size:13px;font-weight:600;color:#8a5a55;text-align:right}
+.qtime{height:8px;border-radius:5px;background:#EFD9CF;overflow:hidden;margin-bottom:10px}
+.qtime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),#E8452C)}
+.qtext{font:700 clamp(18px,2.1vw,24px)/1.35 'Be Vietnam Pro',sans-serif;color:var(--ink);margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid #E2C3B8;background:#FFFBF4;border-radius:14px;padding:10px 14px;min-height:56px;font-size:16px;font-weight:600;color:var(--ink)}
+.opt:hover{border-color:var(--red)}
+.opt b{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--red);color:var(--gold);font:900 16px Montserrat,sans-serif}
+.opt.ok{background:#E3F4E8;border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{background:#FBE3DF;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.fb p{margin:0;flex:1 1 320px;font-size:15px;color:var(--body)}
+.fb p strong{font:800 16px Montserrat,sans-serif}
+.action{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:min(580px,calc(100% - 24px))}
+.amsg{font:900 clamp(26px,4vw,40px)/1 Montserrat,sans-serif;color:var(--gold);text-shadow:0 3px 0 var(--red-d),0 0 18px rgba(0,0,0,.6);text-align:center}
+.asub{color:#fff;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.9);text-align:center;font-size:15px}
+.time{width:100%;height:12px;border-radius:7px;background:rgba(40,6,8,.4);overflow:hidden;border:1px solid rgba(246,195,66,.6)}
+.time i{display:block;height:100%;width:100%;background:var(--gold);transition:width .3s}
+.time.hp i{background:linear-gradient(90deg,#8E0D16,#E8452C)}
+.bigbtn{width:100%;min-height:96px;border-radius:24px;border:4px solid var(--gold);background:radial-gradient(circle at 50% 30%,#D7261E,#8E0D16);color:var(--cream);font:900 clamp(28px,5vw,42px)/1 Montserrat,sans-serif;box-shadow:0 10px 0 #5a070c,0 18px 40px rgba(0,0,0,.45);touch-action:manipulation;user-select:none}
+.bigbtn:active,.bigbtn.hit{transform:translateY(6px);box-shadow:0 4px 0 #5a070c}
+.bigbtn[disabled]{filter:grayscale(.5) brightness(.85)}
+.pop{position:absolute;font:900 30px Montserrat,sans-serif;color:var(--gold);text-shadow:0 3px 0 var(--red-d);pointer-events:none;animation:pop .8s ease-out forwards}
+.tag3d{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font:900 clamp(16px,2.2vw,23px)/1 Montserrat,sans-serif;color:var(--gold);text-shadow:0 2px 0 var(--red-d),0 0 12px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none;opacity:0}
+.tag3d.bad{color:#FFE6DA;text-shadow:0 2px 0 #5a070c,0 0 14px rgba(170,20,10,.9)}
+.ev .evtag{font:800 13px Montserrat,sans-serif;letter-spacing:.06em;color:var(--cream);background:var(--red);border:2px solid var(--gold);border-radius:999px;padding:5px 14px;text-align:center}
+.evgauge{position:relative;width:100%;height:30px;border-radius:12px;background:rgba(40,6,8,.55);border:2px solid var(--gold);overflow:hidden}
+.evgauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#5E9E2E,#B9E05A)}
+.evgauge b{position:absolute;top:0;bottom:0;background:rgba(111,190,58,.9);border-left:2px solid #fff;border-right:2px solid #fff}
+.evgauge s{position:absolute;top:-2px;bottom:-2px;left:0;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 10px #fff}
+.evbtns{display:flex;gap:12px;width:100%}.evbtns .bigbtn{flex:1;min-height:88px}
+.bigbtn.alert{background:radial-gradient(circle at 50% 30%,#FF6A3C,#B5120F);animation:blink .22s steps(2) infinite}
+@keyframes blink{50%{filter:brightness(1.4)}}
+.amsg.good{color:#CFF59A}.amsg.bad{color:#FFD4C8}
+.dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,40,56,.6),rgba(40,52,64,.3));opacity:0;pointer-events:none}
+.podium{left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px 22px 16px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.podium .scroll{flex:1 1 auto;min-height:120px;text-align:left}
+.podium td.nm2{white-space:normal;min-width:140px;font-weight:600}
+.podium tr.me td{background:#FFE3DC;font-weight:800;color:var(--red)}
+.podium td.rk{font-weight:800;color:#8a5a55;width:44px}
+.podium h2{font:900 clamp(24px,3.2vw,36px)/1.1 Montserrat,sans-serif;color:var(--red);margin:2px 0 4px;letter-spacing:-.01em}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:4px 0 6px;flex:none}
+.pod{display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;animation:podUp .7s cubic-bezier(.2,.9,.3,1.25) forwards}
+.pod .medal{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:900 27px Montserrat,sans-serif;color:#fff;border:4px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.25);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pod .nm{font:800 18px/1.25 'Be Vietnam Pro',sans-serif;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.pod .id{font-size:13px;font-weight:700;color:#8a5a55;letter-spacing:.04em}
+.pod .pts{font:900 28px/1 Montserrat,sans-serif;color:var(--red)}
+.pod .pts small{font-size:13px;font-weight:800;color:#8a5a55;margin-left:3px}
+.pod .meta{font-size:12.5px;color:var(--body)}
+.pod .step{width:100%;border-radius:14px 14px 4px 4px;display:grid;place-items:center;font:900 38px Montserrat,sans-serif;color:rgba(255,255,255,.95);text-shadow:0 3px 0 rgba(0,0,0,.18);margin-top:4px}
+.pod.empty .nm{color:#b99a92;font-weight:700}
+.r1 .medal,.r1 .step{background:linear-gradient(#FBDD72,#D69E14)}.r1 .step{height:104px}
+.r2 .medal,.r2 .step{background:linear-gradient(#E4E9EE,#97A3B0)}.r2 .step{height:76px}
+.r3 .medal,.r3 .step{background:linear-gradient(#EDB07A,#AD622A)}.r3 .step{height:54px}
+.pod.me .step{box-shadow:inset 0 0 0 5px var(--red)}.pod.me .nm{color:var(--red)}
+.r3{animation-delay:.15s}.r2{animation-delay:.5s}.r1{animation-delay:.9s}
+.myrank{display:inline-block;flex:none;background:var(--red);color:var(--cream);font:800 15px Montserrat,sans-serif;border:2px solid var(--gold);border-radius:12px;padding:8px 14px;margin:2px 0 8px}
+.confetti{position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes podUp{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:700px){.pods{gap:8px}.pod .step{font-size:26px}.r1 .step{height:70px}.r2 .step{height:50px}.r3 .step{height:36px}.pod .meta{display:none}.pod .pts{font-size:20px}.pod .nm{font-size:14px}.pod .medal{width:44px;height:44px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.pod{animation-duration:.01s;animation-delay:0s!important}.confetti{display:none}}
+.forces{position:absolute;top:72px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);pointer-events:none;z-index:2}
+.forces span{font:700 12px 'Be Vietnam Pro',sans-serif;color:#fff;background:rgba(30,10,8,.62);border:2px solid var(--pc);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hint{margin-left:auto;border:2px solid var(--gold);background:#FFF4D6;color:var(--red);font:800 13px Montserrat,sans-serif;border-radius:999px;padding:5px 12px}
+.opt.gone{opacity:.28;text-decoration:line-through}
+.picks{margin:8px 0 10px}.pickh{font-weight:800;color:var(--red);margin:0 0 6px!important;font-size:14px}
+.pickrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;border:2px solid #E2C3B8;border-left:8px solid var(--pc);background:#fff;border-radius:12px;padding:9px 10px;font:inherit;color:var(--ink);transition:transform .12s,box-shadow .12s}
+.pick:hover,.pick:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(120,30,20,.18);border-color:var(--gold)}
+.pick b{font:800 14px/1.2 Montserrat,sans-serif;color:var(--red)}.pick span{font-size:13px;font-weight:600;line-height:1.3}.pick small{font-size:11.5px;color:#8a5a55}
+.time.prog{height:8px;margin-top:-2px}.time.prog i{background:linear-gradient(90deg,#5E9E2E,#B9E05A)}
+.evgauge.inzone b{background:rgba(140,220,80,1)}
+.drop{position:relative;width:100%;height:150px;border-radius:12px;background:rgba(40,6,8,.45);border:2px solid var(--gold);overflow:hidden}
+.pkg{position:absolute;top:-44px;min-width:68px;padding:8px 10px;border-radius:10px;border:2px solid #fff;background:#B98B4E;color:#fff;font:800 14px Montserrat,sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.35);animation:pkgfall linear forwards;touch-action:manipulation}
+@keyframes pkgfall{to{top:160px}}
+.aimrow{display:flex;align-items:center;gap:10px;width:100%}.aimrow span{font:800 13px Montserrat,sans-serif;color:var(--gold);min-width:62px}
+#aimGauge{flex:1}
+.combo{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);background:var(--red);color:var(--cream);border:3px solid var(--gold);border-radius:18px;padding:14px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:comboIn .5s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;z-index:6;max-width:calc(100% - 32px)}
+.combo b{display:block;font:900 clamp(18px,2.6vw,28px)/1.15 Montserrat,sans-serif;color:var(--gold)}.combo span{font-size:14px;font-weight:600}
+@keyframes comboIn{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+#inter .quote{font-style:italic;color:var(--red);font-weight:600}
+@media(max-width:700px){.pickrow{grid-template-columns:1fr}.forces{top:64px}.forces span{font-size:11px;padding:2px 7px}.drop{height:120px}@keyframes pkgfall{to{top:130px}}}
+@keyframes pop{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
+.story{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));padding:24px 26px;text-align:center}
+.story p{color:var(--body);margin:8px 0 16px}
+.win{left:50%;top:50%;transform:translate(-50%,-50%);width:min(660px,calc(100% - 32px));padding:24px 26px;text-align:center;max-height:calc(100% - 28px);overflow:auto}
+.win .big{font:900 clamp(30px,4.6vw,48px)/1.05 Montserrat,sans-serif;color:var(--red);letter-spacing:-.02em;margin:10px 0 6px}
+.who{font-weight:700;color:var(--body)}
+.nums{display:flex;justify-content:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.nums div{background:var(--red);color:var(--cream);border-radius:14px;padding:8px 16px;font-size:14px}
+.nums b{display:block;font:900 28px/1 Montserrat,sans-serif;color:var(--gold)}
+.quote{font:700 italic 18px/1.45 'Be Vietnam Pro',serif;color:var(--ink);margin:10px 0 2px}
+.win p{color:var(--body);margin:4px 0;font-size:15px}
+.saved{font-size:13px!important;font-weight:700;color:var(--ok)!important}
+.board{left:50%;top:50%;transform:translate(-50%,-50%);width:min(880px,calc(100% - 24px));max-height:calc(100% - 28px);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.board h2{font:900 26px/1.1 Montserrat,sans-serif;color:var(--red);margin:0}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scroll{overflow:auto;border:2px solid #EAD2C8;border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #F0DED6;white-space:nowrap}
+th{position:sticky;top:0;background:var(--red);color:var(--cream);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.top td{background:#FFF6DA}
+.del{border:1px solid #D9A9A0;background:#fff;color:var(--bad);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700}
+.note{font-size:13px;color:#8a5a55;margin:0}
+.toast{position:absolute;left:50%;top:106px;transform:translateX(-50%);background:var(--red);color:var(--cream);font:800 17px Montserrat,sans-serif;padding:10px 18px;border-radius:12px;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap;transition:opacity .3s;opacity:0;pointer-events:none}
+.toast.show{opacity:1}
+.flash{position:absolute;inset:0;background:#fff3d6;opacity:0;pointer-events:none;transition:opacity .35s}
+.loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:800 18px Montserrat,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+@media(max-width:1000px){#pctLab{display:none}}
+@media(min-width:1000px){.quiz{left:auto;right:max(2vw,16px);bottom:auto;top:92px;transform:none;width:min(470px,36vw);max-height:calc(100% - 108px);overflow:auto}.quiz .opts{grid-template-columns:minmax(0,1fr)}.quiz .qtag{display:none}}
+@media(max-width:700px){
+ .brand small{display:none}
+ .brand{display:none}
+ .snd{font-size:12px}
+ .brand{font-size:16px}
+ .chip{padding:4px 7px}.chip b{font-size:16px}.chip span{font-size:11px}
+ .snd{padding:6px 8px}
+ .intro{top:76px;padding:18px}
+ .form{grid-template-columns:minmax(0,1fr)}
+ .opts{grid-template-columns:minmax(0,1fr)}
+ .opt{min-height:48px;font-size:15px;padding:8px 12px}
+ .quiz{padding:12px 14px;max-height:62%;overflow:auto}
+ .qtext{font-size:17px;margin-bottom:8px}
+ .opts{gap:7px}
+ .fb p{font-size:14px}
+ .qtag{display:none}
+ th,td{padding:6px 6px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.pop{animation-duration:.01s}}
+</style>
+
+<div id="app">
+ <canvas id="c" aria-label="Cảnh 3D: khẩu pháo được kéo lên dốc núi giữa chiến trường"></canvas>
+ <div class="dim" id="dim"></div>
+ <div class="flash" id="flash"></div>
+ <p class="loading" id="loading">Đang dựng chiến trường…</p>
+ <header class="hud">
+  <div class="brand">Kéo pháo Điện Biên<small id="who">Đại đoàn kết · 1954</small></div>
+  <div class="track"><div class="track-lab"><span id="pctLab">Chặng 1/3 · Kéo pháo vào trận địa</span><span id="pct">0%</span></div><div class="bar"><i id="bar"></i></div></div>
+  <div class="stat"><div class="chip"><b id="nPull">1</b><span>người kéo</span></div><div class="chip"><b id="nScore">0</b><span>điểm</span></div><div class="chip"><b id="nQ">0/15</b><span>câu</span></div></div>
+  <button class="snd" id="snd" aria-pressed="true">Âm thanh: Bật</button>
+ </header>
+
+ <div class="forces" id="forces" hidden></div>
+ <section class="card intro" id="intro">
+  <span class="eyebrow">Chiến dịch Điện Biên Phủ · đầu năm 1954</span>
+  <h1>Kéo pháo lên đỉnh, khai hỏa cứ điểm</h1>
+  <p>Những khẩu lựu pháo 105 ly nặng gần hai tấn phải được kéo bằng sức người qua đường núi dốc, giữa tiếng bom đạn. Một người không kéo nổi. Chỉ khi <b>toàn dân cùng chung sức</b>, pháo mới vào được trận địa và khai hỏa vào các cứ điểm của địch dưới lòng chảo.</p>
+  <ul class="rules">
+   <li><b class="k">3</b><span>chặng theo đúng hành trình năm 1954: kéo pháo vào, lệnh kéo pháo ra, rồi vượt đèo vào trận địa mới.</span></li>
+   <li><b class="k">15</b><span>câu hỏi về vai trò của đại đoàn kết toàn dân tộc, mỗi chặng 5 câu, mỗi lượt một bộ câu khác. Trả lời càng nhanh càng nhiều điểm.</span></li>
+   <li><b class="k">✓</b><span>Đúng: chọn một <b>lực lượng</b> (công nhân, nông dân, trí thức, phụ nữ, đồng bào dân tộc, dân công) vào dây kéo, mỗi lực lượng có một ưu thế riêng. Rồi bấm <b>KÉO</b> (hoặc Space) liên tục.</span></li>
+   <li><b class="k">✗</b><span>Sai hoặc hết giờ: pháo trôi lùi một đoạn.</span></li>
+   <li><b class="k">!</b><span>Mỗi chặng có 2 <b>sự cố</b>: không cần trả lời, chỉ cần thao tác nhanh và đúng lúc. Cuối cùng: ngắm bắn 3 cứ điểm Him Lam, Độc Lập, Bản Kéo.</span></li>
+  </ul>
+  <form class="form" id="form" autocomplete="off">
+   <label>Họ và tên<input id="fName" maxlength="60" placeholder="Nguyễn Văn A"></label>
+   <label>Mã số sinh viên<input id="fId" maxlength="12" placeholder="SE123456"></label>
+  </form>
+  <p class="err" id="err"></p>
+  <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn ghost" id="openTop" type="button">Bảng xếp hạng</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
+  <p class="credit">Cây, cỏ, mây: Kenney (kenney.nl), CC0. Người (áo trấn thủ, mũ nan ngụy trang…), pháo (theo mẫu lựu pháo 105 ly), cứ điểm, địa hình và âm thanh dựng bằng code. Phím tắt: 1–4 chọn đáp án, Enter tiếp tục, Space kéo / bắn.</p>
+ </section>
+
+ <section class="card quiz" id="quiz" hidden>
+  <div class="qhead"><span class="qno" id="qno">Câu 1/15</span><span class="qtag">Mục I.1 · Vai trò của đại đoàn kết toàn dân tộc</span><button class="hint" id="hintBtn" type="button" hidden>Gợi ý (0)</button></div>
+  <div class="qtime"><i id="qTimeBar"></i></div>
+  <p class="qtext" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb" hidden><p id="fbtext"></p><div class="picks" id="picks" hidden></div><button class="btn gold" id="next">Tiếp tục</button></div>
+ </section>
+
+ <section class="action" id="pull" hidden>
+  <div class="amsg" id="pullMsg">CẢ LỚP CÙNG KÉO!</div>
+  <div class="asub" id="pullSub"></div>
+  <div class="time"><i id="timeBar"></i></div>
+  <button class="bigbtn" id="pullBtn">HÒ DÔ! KÉO!</button>
+ </section>
+
+ <section class="action ev" id="ev" hidden>
+  <div class="evtag" id="evTag">SỰ CỐ TRÊN ĐƯỜNG KÉO PHÁO</div>
+  <div class="amsg" id="evMsg"></div>
+  <div class="asub" id="evSub"></div>
+  <div class="time"><i id="evBar"></i></div>
+  <div class="evgauge" id="evGauge"><i id="evFill"></i><b id="evZone"></b><s id="evNeedle"></s></div>
+  <div class="time prog" id="evProgWrap" hidden><i id="evProg"></i></div>
+  <div class="drop" id="evDrop" hidden></div>
+  <div class="evbtns" id="evBtns"></div>
+ </section>
+
+ <section class="card story" id="inter" hidden>
+  <span class="eyebrow" id="iEy"></span>
+  <h1 id="iH"></h1>
+  <p id="iP"></p>
+  <p class="quote" id="iQ"></p>
+  <button class="btn" id="iGo">Tiếp tục</button>
+ </section>
+
+ <section class="card story" id="arrive" hidden>
+  <span class="eyebrow">Ngày 13/3/1954 · Pháo đã vào trận địa mới</span>
+  <h1>Khai hỏa!</h1>
+  <p>17 giờ 05 phút ngày 13/3/1954, pháo binh ta bắn những loạt đạn đầu tiên vào cứ điểm Him Lam, mở màn chiến dịch Điện Biên Phủ. Chỉ trong 5 ngày đêm, các cứ điểm Him Lam, Độc Lập, Bản Kéo lần lượt bị tiêu diệt hoặc buộc đầu hàng. Nhiệm vụ của bạn: ngắm bắn phá hủy cả 3 cứ điểm.</p>
+  <button class="btn" id="toFire">Vào vị trí bắn</button>
+ </section>
+
+ <section class="action" id="fire" hidden>
+  <div class="amsg" id="fireMsg">KHAI HỎA!</div>
+  <div class="asub" id="fireSub">Phá hủy cứ điểm dưới lòng chảo</div>
+  <div class="time hp"><i id="hpBar"></i></div>
+  <div class="aimrow"><span id="aimLab">HƯỚNG</span><div class="evgauge" id="aimGauge"><b id="aimZone"></b><s id="aimNeedle"></s></div></div>
+  <button class="bigbtn" id="fireBtn">CHỐT HƯỚNG</button>
+ </section>
+
+ <section class="card win" id="win" hidden>
+  <span class="eyebrow">Him Lam · Độc Lập · Bản Kéo đã bị tiêu diệt</span>
+  <div class="big">Đoàn kết là sức mạnh!</div>
+  <p class="who" id="wWho"></p>
+  <div class="nums"><div><b id="wScore">0</b>điểm</div><div><b id="wRight">0</b>câu đúng</div><div><b id="wPull">0</b>chiến sĩ cùng kéo</div><div><b id="wEv">0</b>sự cố vượt qua</div><div><b id="wTime">0</b>thời gian</div></div>
+  <p class="quote">“Đoàn kết, đoàn kết, đại đoàn kết.<br>Thành công, thành công, đại thành công.”</p>
+  <p>— Hồ Chí Minh</p>
+  <p class="saved" id="wSaved">Đang lưu điểm…</p>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" id="winTop">Bảng xếp hạng</button><button class="btn" id="nextPlayer">Người chơi tiếp theo</button><button class="btn ghost" id="winBoard">Điểm của tôi</button></div>
+ </section>
+
+ <section class="card board" id="board" hidden>
+  <div class="bhead"><h2 id="bTitle">Điểm của tôi</h2><div class="row"><button class="btn ghost" id="csv" hidden>Tải CSV</button><button class="btn" id="closeBoard">Đóng</button></div></div>
+  <p class="note" id="bNote">Đang tải…</p>
+  <div class="scroll"><table><thead id="bHead"></thead><tbody id="bRows"></tbody></table></div>
+ </section>
+ <section class="card podium" id="podium" hidden>
+  <span class="eyebrow" style="align-self:center">Bảng xếp hạng · Kéo pháo Điện Biên</span>
+  <h2>Bảng xếp hạng chiến sĩ</h2>
+  <div class="pods" id="pods"></div>
+  <div id="myRank"></div>
+  <div class="scroll" id="lbWrap"><table><thead><tr><th>#</th><th>Họ và tên</th><th>MSSV</th><th style="text-align:right">Điểm</th></tr></thead><tbody id="lbRows"></tbody></table></div>
+  <p class="note" id="podNote"></p>
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="btn" id="podClose">Đóng</button></div>
+ </section>
+ <section class="card story" id="pinCard" hidden>
+  <span class="eyebrow">Chỉ dành cho chủ trò chơi</span>
+  <h1>Bảng điểm chung</h1>
+  <p id="pinMsg"></p>
+  <form id="pinForm" class="row" style="justify-content:center" autocomplete="off"><input id="pinIn" type="password" inputmode="numeric" maxlength="8" placeholder="Mã PIN" style="font-size:18px;padding:11px 12px;border-radius:10px;border:2px solid #E2C3B8;width:160px;text-align:center"><button class="btn" type="submit">Mở</button><button class="btn ghost" type="button" id="pinCancel">Hủy</button></form>
+  <p class="err" id="pinErr" style="margin:10px 0 0"></p>
+ </section>
+ <div class="toast" id="toast"></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+{
+const $=id=>document.getElementById(id);
+/* ---------- question bank: 10 drawn at random each game; option 0 is the correct one ---------- */
+const QB=[
+ {q:'Hồ Chí Minh khẳng định vị trí, vai trò của đại đoàn kết toàn dân tộc như thế nào?',o:['Là vấn đề có ý nghĩa chiến lược, quyết định thành công của cách mạng','Là vấn đề có ý nghĩa sống còn, quyết định thắng lợi của kháng chiến','Là vấn đề có ý nghĩa lịch sử, quyết định thành công của cách mạng','Là vấn đề có ý nghĩa đặc biệt quan trọng, quyết định thành công của cách mạng'],e:'Giáo trình: đại đoàn kết toàn dân tộc là vấn đề có ý nghĩa chiến lược, quyết định thành công của cách mạng.'},
+ {q:'Chọn câu đúng nhất với tư tưởng Hồ Chí Minh về vai trò của đại đoàn kết dân tộc:',o:['Đại đoàn kết dân tộc là vấn đề chiến lược','Đại đoàn kết dân tộc là vấn đề sách lược','Đại đoàn kết dân tộc là thủ đoạn chính trị','Đại đoàn kết dân tộc là phương pháp chính trị'],e:'Đại đoàn kết là chiến lược lâu dài, nhất quán, không phải sách lược hay thủ đoạn nhất thời.'},
+ {q:'Theo Hồ Chí Minh, đại đoàn kết dân tộc phải luôn được nhận thức là vấn đề sống còn, quyết định đến điều gì của cách mạng?',o:['Thành bại của cách mạng','Lực lượng của cách mạng','Đích đến của cách mạng','Triển vọng của cách mạng'],e:'Đại đoàn kết là nhân tố quyết định sự thành bại của cách mạng.'},
+ {q:'Điền vào chỗ trống: “Đại đoàn kết dân tộc là một ……. hàng đầu của cách mạng Việt Nam.”',o:['mục tiêu, nhiệm vụ','chìa khóa, con đường','chìa khóa','biện pháp, phương hướng'],e:'Đại đoàn kết dân tộc là mục tiêu, nhiệm vụ hàng đầu của cách mạng Việt Nam.'},
+ {q:'Vì sao Hồ Chí Minh khẳng định đại đoàn kết toàn dân tộc phải được xác định là nhiệm vụ hàng đầu của Đảng?',o:['Vì đó không chỉ là khẩu hiệu chiến lược mà còn là mục đích của cách mạng, phải quán triệt từ đường lối, chính sách đến hoạt động thực tiễn','Vì Đảng cần mở rộng số lượng đảng viên trong mọi tầng lớp nhân dân','Vì đại đoàn kết là khẩu hiệu tuyên truyền hiệu quả nhất trong kháng chiến','Vì Mặt trận chỉ hoạt động được khi Đảng giao nhiệm vụ'],e:'Đại đoàn kết vừa là khẩu hiệu chiến lược, vừa là mục đích, nên phải thấm vào mọi chủ trương và hoạt động của Đảng.'},
+ {q:'Theo Hồ Chí Minh, muốn đánh bại đế quốc, thực dân, chỉ có tinh thần yêu nước là chưa đủ; cách mạng phải tập hợp mọi lực lượng có thể tập hợp, đồng thời xây dựng được:',o:['Khối đại đoàn kết dân tộc bền vững','Chương trình tập hợp lực lượng rộng rãi','Chính sách dân tộc phù hợp','Quan hệ đoàn kết quốc tế'],e:'Phải xây dựng được khối đại đoàn kết dân tộc bền vững.'},
+ {q:'Toàn dân tộc chỉ trở thành lực lượng to lớn, có sức mạnh vô địch khi được tập hợp, giác ngộ mục tiêu chung và hoạt động theo:',o:['Một đường lối chính trị đúng đắn','Một Đảng chính trị đúng đắn','Một tổ chức chính trị đúng đắn','Một lãnh tụ sáng suốt'],e:'Sức mạnh vô địch có được khi toàn dân hoạt động theo một đường lối chính trị đúng đắn.'},
+ {q:'Theo Hồ Chí Minh, cách mạng là sự nghiệp như thế nào?',o:['Của quần chúng, do quần chúng và vì quần chúng','Của dân, do dân và vì dân','Của người lao động nói chung','Của liên minh công – nông – trí'],e:'“Của dân, do dân, vì dân” là cách nói về Nhà nước; với cách mạng là “của quần chúng, do quần chúng, vì quần chúng”.'},
+ {q:'Theo Hồ Chí Minh, đoàn kết là “điểm” nào?',o:['Điểm mẹ','Điểm quyết định','Điểm thắng lợi','Điểm tiên quyết'],e:'“Đoàn kết là điểm mẹ. Điểm này mà thực hiện tốt thì đẻ ra con cháu đều tốt.”'},
+ {q:'Hình ảnh “điểm mẹ” mà Hồ Chí Minh dùng để nói về đoàn kết ngụ ý điều gì?',o:['Đoàn kết là gốc; làm tốt thì các việc khác mới tốt theo','Đoàn kết bắt nguồn từ truyền thống gia đình','Phụ nữ là lực lượng nòng cốt của khối đoàn kết','Đoàn kết chỉ là bước khởi đầu, về sau có thể thay thế'],e:'Từ “điểm mẹ” đoàn kết mới “đẻ ra” các thành công khác.'},
+ {q:'Hồ Chí Minh nhấn mạnh mục đích của Đảng Lao động Việt Nam là:',o:['Đoàn kết toàn dân, phụng sự Tổ quốc','Đoàn kết dân tộc, phụng sự Tổ quốc','Liên kết toàn dân, chống giặc ngoại xâm','Đoàn kết, đoàn kết, đại đoàn kết'],e:'“Mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ là: Đoàn kết toàn dân, phụng sự Tổ quốc.”'},
+ {q:'Theo Hồ Chí Minh, đoàn kết toàn dân để làm gì?',o:['Phụng sự Tổ quốc','Phụng sự nhân dân','Phụng sự cách mạng','Phụng sự xã hội'],e:'“Đoàn kết toàn dân, phụng sự Tổ quốc.”'},
+ {q:'Kết luận “Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công” chủ yếu nói về điều gì?',o:['Vai trò của đại đoàn kết toàn dân tộc','Hình thức tổ chức của khối đại đoàn kết','Bản chất giai cấp của khối đại đoàn kết','Lực lượng của khối đại đoàn kết'],e:'Câu tổng kết khẳng định vai trò: đoàn kết càng rộng thì thành công càng lớn.'},
+ {q:'Luận điểm “Không có sự đồng tình ủng hộ của đại đa số nhân dân lao động đối với đội tiền phong của mình… thì cách mạng vô sản không thể thực hiện được” là của ai?',o:['V.I. Lênin','C. Mác','Ph. Ăngghen','Hồ Chí Minh'],e:'Đây là luận điểm của Lênin, một cơ sở lý luận cho tư tưởng đại đoàn kết.'},
+ {q:'Điền vào chỗ trống: “Đoàn kết là một ___ vô địch của chúng ta để khắc phục mọi khó khăn, giành lấy thắng lợi.”',o:['lực lượng','sức mạnh','vũ khí','truyền thống'],e:'Thư gửi các đơn vị miền Nam tập kết ra Bắc (12/1954): “Đoàn kết là một lực lượng vô địch của chúng ta…”.'},
+ {q:'Điền vào chỗ trống: “Lực lượng toàn dân là lực lượng ___ hơn hết. Không ai thắng được lực lượng đó.”',o:['vĩ đại','hùng mạnh','to lớn','quyết định'],e:'“Lực lượng toàn dân là lực lượng vĩ đại hơn hết.”'},
+ {q:'“Sự đồng tâm của đồng bào ta đúc thành một ___ vững chắc xung quanh Tổ quốc.” Chỗ trống là:',o:['bức tường đồng','thành lũy thép','lá chắn thép','bức tường thành'],e:'Dù địch hung tàn đến mấy, đụng vào “bức tường đồng” đó cũng phải thất bại.'},
+ {q:'Bí quyết thắng quân Mông – Nguyên của nhà Trần, được Trần Hưng Đạo tổng kết và thường nhắc lại khi bàn về đoàn kết, là:',o:['Vua tôi đồng lòng, anh em hòa mục, cả nước góp sức','Lấy đại nghĩa để thắng hung tàn, lấy chí nhân để thay cường bạo','Đánh cho để dài tóc, đánh cho để đen răng','Chúng chí thành thành, muôn người một ý'],e:'Đây là minh chứng lịch sử cho sức mạnh đoàn kết toàn dân.'},
+ {q:'Trong bài thơ “Hòn đá” của Hồ Chí Minh, vì sao hòn đá to, nặng lại “nhấc lên đặng”?',o:['Vì nhiều người cùng đồng sức, đồng lòng','Vì có người khỏe nhất ra tay','Vì dùng đòn bẩy và công cụ tốt','Vì làm nhiều lần, mỗi lần một ít'],e:'“Biết đồng sức, biết đồng lòng, việc gì khó cũng làm xong.”'},
+ {q:'Trong truyện ngụ ngôn “Con cáo và tổ ong” của Hồ Chí Minh, đàn ong đuổi được cáo nhờ điều gì?',o:['Đồng tâm hiệp lực, cùng xúm lại bảo vệ tổ','Con ong chúa ra lệnh tấn công','Tổ ong treo quá cao nên cáo không với tới','Cáo tự bỏ đi vì mật không ngon'],e:'“Ong kia yêu giống yêu nòi, đồng tâm hiệp lực đuổi loài cáo đi.”'},
+ {q:'Trong “Bài ca sợi chỉ”, những sợi chỉ yếu ớt khi hợp lại “sợi dọc sợi ngang” thì trở thành gì?',o:['Tấm vải bền chắc, khó ai xé ra được','Sợi dây thừng kéo được thuyền','Tấm lưới bắt được nhiều cá','Cuộn chỉ đẹp hơn trước'],e:'Hình ảnh tấm vải nói lên sức mạnh khi từng cá nhân liên kết thành khối.'},
+ {q:'Nói chuyện với cán bộ tuyên huấn miền núi, Hồ Chí Minh cho biết trước Cách mạng Tháng Tám và trong kháng chiến, cần làm cho đồng bào hiểu rõ những việc nào?',o:['Đoàn kết; làm cách mạng, kháng chiến để giành độc lập','Tăng gia sản xuất; diệt giặc dốt','Đoàn kết; xây dựng chủ nghĩa xã hội','Diệt giặc đói; diệt giặc dốt; diệt giặc ngoại xâm'],e:'Ở mọi giai đoạn, “đoàn kết” luôn được đặt ở vị trí đầu tiên.'},
+ {q:'Sau Hiệp định Giơnevơ, Hồ Chí Minh nêu ba việc cần làm cho đồng bào hiểu rõ. Việc nào được đặt lên hàng đầu?',o:['Đoàn kết','Xây dựng chủ nghĩa xã hội','Đấu tranh thống nhất nước nhà','Phát triển kinh tế miền núi'],e:'Ba việc: đoàn kết, xây dựng chủ nghĩa xã hội, đấu tranh thống nhất nước nhà; đoàn kết luôn đứng đầu.'},
+ {q:'Điểm khác biệt căn bản giữa đại đoàn kết trong tư tưởng Hồ Chí Minh và khẩu hiệu “đoàn kết toàn dân” của các cuộc cách mạng tư sản là gì?',o:['Là chiến lược lâu dài vì mục tiêu giải phóng dân tộc, giải phóng con người, không phải chiêu bài nhất thời','Chỉ dùng để tập hợp lực lượng lật đổ chế độ phong kiến','Là liên minh tạm thời giữa các đảng phái vì lợi ích cục bộ','Chỉ đoàn kết giai cấp công nhân, loại bỏ các giai cấp khác'],e:'Giai cấp tư sản dùng “đoàn kết” như thủ đoạn nhất thời; với Hồ Chí Minh đó là chiến lược xuyên suốt.'},
+ {q:'Nhận định nào đúng về quan hệ giữa chính sách tập hợp lực lượng và chủ trương đại đoàn kết?',o:['Chính sách, phương pháp có thể điều chỉnh theo từng giai đoạn; chủ trương đại đoàn kết thì không thay đổi','Chủ trương đại đoàn kết thay đổi theo từng giai đoạn; chính sách thì giữ nguyên','Cả chủ trương lẫn chính sách đều phải cố định trong mọi giai đoạn','Chỉ điều chỉnh chính sách khi Mặt trận thay đổi tên gọi'],e:'Có thể điều chỉnh chính sách, phương pháp, nhưng không bao giờ thay đổi chủ trương đại đoàn kết.'},
+ {q:'Câu “Sử ta dạy cho ta bài học này: Lúc nào dân ta đoàn kết muôn người như một thì nước ta độc lập, tự do…” nằm trong tác phẩm nào?',o:['Lịch sử nước ta (1942)','Đường Kách mệnh (1927)','Lời kêu gọi toàn quốc kháng chiến (1946)','Bản án chế độ thực dân Pháp (1925)'],e:'Trích “Lịch sử nước ta”, Hồ Chí Minh viết đầu năm 1942.'},
+ {q:'Theo Hồ Chí Minh, đại đoàn kết là đòi hỏi khách quan của ai?',o:['Của chính quần chúng nhân dân trong cuộc đấu tranh tự giải phóng','Của Đảng nhằm mở rộng lực lượng lãnh đạo','Của phong trào cộng sản và công nhân quốc tế','Của tầng lớp trí thức yêu nước'],e:'Quần chúng muốn tự giải phóng thì chính họ phải liên kết lại.'},
+ {q:'Đối với nhu cầu đoàn kết của quần chúng, Đảng có sứ mệnh gì?',o:['Thức tỉnh, tập hợp, hướng dẫn, tổ chức quần chúng thành khối thống nhất','Đứng trên quần chúng để ban phát sự đoàn kết','Giữ nguyên tính tự phát để phát huy tính chủ động','Chỉ tập hợp những người đã giác ngộ cách mạng'],e:'Đảng không đứng ngoài hay đứng trên, mà thức tỉnh, tập hợp, hướng dẫn, tổ chức quần chúng.'},
+ {q:'Đại đoàn kết toàn dân tộc phải được quán triệt vào đâu?',o:['Mọi chủ trương, đường lối, chính sách và hoạt động thực tiễn của Đảng','Chủ yếu là chính sách dân tộc và tôn giáo','Công tác Mặt trận và các đoàn thể quần chúng','Riêng các giai đoạn kháng chiến chống ngoại xâm'],e:'Vì là nhiệm vụ hàng đầu, đại đoàn kết phải thấm vào mọi chủ trương, chính sách.'},
+ {q:'Bài học thực tiễn nào từ các phong trào yêu nước cuối thế kỷ XIX – đầu thế kỷ XX liên quan trực tiếp đến đại đoàn kết?',o:['Các phong trào thất bại một phần vì chưa quy tụ được sức mạnh toàn dân','Các phong trào thất bại vì hoàn toàn thiếu vũ khí','Các phong trào thắng lợi nhờ dựa vào các nước lớn','Các phong trào thất bại vì người lãnh đạo không yêu nước'],e:'Một nguyên nhân quan trọng là chưa tập hợp được toàn dân.'},
+ {q:'Thắng lợi nào là kết quả trực tiếp của việc Mặt trận Việt Minh tập hợp toàn dân?',o:['Cách mạng Tháng Tám năm 1945','Chiến thắng Điện Biên Phủ năm 1954','Đại thắng mùa Xuân năm 1975','Phong trào Xô viết Nghệ Tĩnh 1930–1931'],e:'Triệu người như một nổi dậy dưới lá cờ Việt Minh làm nên Cách mạng Tháng Tám.'},
+ {q:'Chọn phát biểu SAI về vai trò của đại đoàn kết theo Hồ Chí Minh:',o:['Đại đoàn kết chỉ thật sự cần thiết khi đất nước có chiến tranh','Đại đoàn kết là chiến lược lâu dài của cách mạng','Đại đoàn kết là mục tiêu, nhiệm vụ hàng đầu của Đảng','Đại đoàn kết là nhân tố quyết định thành công của cách mạng'],e:'Đoàn kết cần cả khi kháng chiến lẫn khi xây dựng đất nước.'},
+ {q:'Chọn phát biểu ĐÚNG:',o:['Đại đoàn kết vừa là mục tiêu, vừa là nhiệm vụ hàng đầu của Đảng và của cả dân tộc','Đại đoàn kết là mục tiêu, còn nhiệm vụ hàng đầu là đấu tranh giai cấp','Đại đoàn kết là sách lược để đối phó với kẻ thù mạnh','Đại đoàn kết là việc của Mặt trận, không phải nhiệm vụ của Đảng'],e:'Đây chính là luận điểm b trong giáo trình.'},
+ {q:'Hoàn thành câu nói: “Đoàn kết là sức mạnh, là ___ của thành công.”',o:['then chốt','điều kiện','nền tảng','động lực'],e:'“Đoàn kết là sức mạnh, là then chốt của thành công.”'},
+ {q:'Theo Hồ Chí Minh, đại đoàn kết toàn dân tộc là nhiệm vụ hàng đầu của ai?',o:['Của Đảng và của cả dân tộc','Riêng của Mặt trận dân tộc thống nhất','Riêng của giai cấp công nhân','Chủ yếu của Nhà nước và các đoàn thể'],e:'Đại đoàn kết vừa là mục tiêu, vừa là nhiệm vụ hàng đầu của Đảng, đồng thời là nhiệm vụ hàng đầu của cả dân tộc.'},
+ {q:'Câu “Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong” của Hồ Chí Minh nhấn mạnh điều gì?',o:['Sức mạnh to lớn của nhân dân khi được tập hợp, đoàn kết','Vai trò quyết định của người cán bộ giỏi','Tinh thần tự lực của mỗi cá nhân','Công việc dễ hay khó tùy vào điều kiện vật chất'],e:'Việc dễ mà không có dân thì không làm được; việc khó đến mấy, có dân đồng lòng thì cũng xong. Đó là sức mạnh của khối đoàn kết toàn dân.'},
+ {q:'Chiến thắng Điện Biên Phủ minh chứng rõ nhất cho vai trò của đại đoàn kết ở điểm nào?',o:['Sức mạnh tổng hợp của quân đội và hậu phương toàn dân đã làm nên chiến thắng','Ưu thế vượt trội về vũ khí, khí tài so với đối phương','Sự giúp đỡ của nước ngoài là yếu tố quyết định duy nhất','Tài thao lược của người chỉ huy đã thay thế được sức dân'],e:'Hàng vạn dân công, thanh niên xung phong, đồng bào các dân tộc cùng bộ đội làm nên chiến thắng: “tất cả cho tiền tuyến”.'},
+ {q:'Vì sao Hồ Chí Minh khẳng định đại đoàn kết quyết định thành công của cách mạng?',o:['Vì cách mạng là sự nghiệp của quần chúng; chỉ khi tập hợp được toàn dân mới đủ sức mạnh thắng kẻ thù','Vì đoàn kết giúp giảm bớt số lượng kẻ thù của cách mạng','Vì đoàn kết có thể thay thế vai trò lãnh đạo của Đảng','Vì đoàn kết bảo đảm cách mạng nhận được viện trợ quốc tế'],e:'Sức mạnh của cách mạng nằm ở quần chúng; đại đoàn kết biến tiềm năng ấy thành lực lượng vật chất to lớn.'},
+ {q:'Ý nào KHÔNG đúng với quan điểm của Hồ Chí Minh về vai trò của đại đoàn kết?',o:['Đại đoàn kết là sách lược tạm thời, chỉ dùng khi lực lượng cách mạng còn yếu','Đại đoàn kết là vấn đề chiến lược, cơ bản, nhất quán, lâu dài','Đại đoàn kết là nhân tố bảo đảm thắng lợi của cách mạng','Chính sách tập hợp có thể điều chỉnh, nhưng chủ trương đại đoàn kết không thay đổi'],e:'Với Hồ Chí Minh, đại đoàn kết là chiến lược xuyên suốt, không phải thủ đoạn hay sách lược nhất thời.'},
+ {q:'Câu thơ của Hồ Chí Minh “Gốc có vững cây mới bền / Xây lầu thắng lợi trên nền nhân dân” nhấn mạnh điều gì?',o:['Thắng lợi cách mạng phải được xây trên nền tảng sức mạnh của nhân dân','Phải ưu tiên xây dựng cơ sở vật chất trước','Cán bộ là gốc rễ của mọi công việc','Muốn thắng lợi phải dựa vào sự giúp đỡ từ bên ngoài'],e:'Nhân dân là “nền”, là “gốc”; tập hợp và đoàn kết nhân dân là điều kiện của mọi thắng lợi.'},
+ {q:'Luận điểm “cách mạng là sự nghiệp của quần chúng” mà Hồ Chí Minh kế thừa và phát triển bắt nguồn trực tiếp từ đâu?',o:['Chủ nghĩa Mác – Lênin','Học thuyết Nho giáo','Chủ nghĩa Tam dân của Tôn Trung Sơn','Tư tưởng Khai sáng Pháp'],e:'Chủ nghĩa Mác – Lênin khẳng định quần chúng nhân dân là người làm nên lịch sử; Hồ Chí Minh vận dụng sáng tạo vào Việt Nam.'},
+ {q:'Trong “Đường Kách mệnh” (1927), Hồ Chí Minh viết cách mệnh là việc của ai?',o:['Là việc chung của cả dân chúng, chứ không phải việc một hai người','Là việc của những người trí thức tiên tiến','Là việc của giai cấp công nhân và nông dân','Là việc của một đảng cách mệnh có tổ chức chặt chẽ'],e:'“Cách mệnh là việc chung cả dân chúng chứ không phải việc một hai người” — cơ sở của tư tưởng tập hợp toàn dân.'},
+ {q:'Ngày 3/3/1951, Mặt trận Việt Minh và Hội Liên Việt hợp nhất thành mặt trận nào?',o:['Mặt trận Liên hiệp quốc dân Việt Nam (Liên Việt)','Mặt trận Tổ quốc Việt Nam','Mặt trận Dân chủ Đông Dương','Mặt trận Thống nhất dân tộc phản đế Đông Dương'],e:'Đại hội thống nhất Việt Minh – Liên Việt (3/3/1951) lập ra Mặt trận Liên Việt, tập hợp toàn dân kháng chiến.'},
+ {q:'Mặt trận Việt Nam độc lập đồng minh (Việt Minh) được thành lập năm nào, theo chủ trương của Hội nghị Trung ương 8 do Nguyễn Ái Quốc chủ trì?',o:['1941','1936','1945','1930'],e:'Ngày 19/5/1941, Việt Minh ra đời, tập hợp mọi tầng lớp yêu nước, chuẩn bị lực lượng cho Cách mạng Tháng Tám.'},
+ {q:'Hoàn thành câu nói của Hồ Chí Minh: “Đoàn kết là sức mạnh, đoàn kết là ___.”',o:['thắng lợi','tương lai','hạnh phúc','độc lập'],e:'“Đoàn kết là sức mạnh, đoàn kết là thắng lợi.”'},
+ {q:'Biểu hiện nào cho thấy đại đoàn kết là MỤC TIÊU của cách mạng theo Hồ Chí Minh?',o:['Mọi đường lối, chính sách của Đảng đều hướng tới tập hợp, củng cố khối đoàn kết toàn dân','Đoàn kết chỉ được nhắc đến trong các văn kiện đối ngoại','Đoàn kết chỉ là phương tiện để giành chính quyền rồi kết thúc','Đoàn kết được giao riêng cho một ban chuyên trách'],e:'Đại đoàn kết được quán triệt vào mọi chủ trương, đường lối, chính sách; là mục tiêu Đảng đặt ra cho cả dân tộc.'},
+ {q:'Khẩu hiệu nào thể hiện quyết tâm của toàn quân, toàn dân trong chiến dịch Điện Biên Phủ?',o:['Tất cả cho tiền tuyến, tất cả để chiến thắng','Không có gì quý hơn độc lập, tự do','Thà hy sinh tất cả chứ nhất định không chịu mất nước','Thần tốc, táo bạo, bất ngờ, chắc thắng'],e:'Hậu phương dồn sức cho tiền tuyến: dân công, lương thực, đạn dược… “Tất cả cho tiền tuyến, tất cả để chiến thắng”.'},
+ {q:'Tháng 1/1954, phương châm tác chiến ở Điện Biên Phủ được chuyển từ “đánh nhanh giải quyết nhanh” sang:',o:['Đánh chắc tiến chắc','Đánh điểm diệt viện','Đánh nhanh thắng nhanh','Lấy ít địch nhiều'],e:'Ngày 26/1/1954, Đại tướng Võ Nguyên Giáp quyết định chuyển sang “đánh chắc tiến chắc”, ra lệnh kéo pháo ra để chuẩn bị lại.'},
+ {q:'Theo Hồ Chí Minh, muốn có sức mạnh để thắng kẻ thù, khối đại đoàn kết cần có điều kiện nào?',o:['Được tổ chức thành lực lượng thống nhất, có Đảng lãnh đạo bằng đường lối đúng đắn','Chỉ cần đông đảo về số lượng','Chỉ cần có vũ khí hiện đại','Chỉ cần nhận được sự ủng hộ từ bên ngoài'],e:'Đoàn kết tự phát chưa thành sức mạnh; phải được giác ngộ, tổ chức và lãnh đạo thì mới thành lực lượng vô địch.'},
+ {q:'“Đại đoàn kết toàn dân tộc là vấn đề có ý nghĩa chiến lược” nghĩa là gì?',o:['Là vấn đề cơ bản, nhất quán, lâu dài, xuyên suốt tiến trình cách mạng','Là vấn đề chỉ đặt ra khi bắt đầu một chiến dịch','Là vấn đề do riêng ngành quân sự đảm nhiệm','Là vấn đề có thể thay đổi tùy theo từng hội nghị'],e:'Tính chiến lược thể hiện ở chỗ đại đoàn kết là nhất quán, lâu dài, quyết định thành bại của cách mạng.'}
+];
+const NQ=15,QSEC=25,PULL_SEC=6,STEPS=[.15,.075,.052],MAX_P=14,PER_ST=5;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={stage:'intro',st:0,stQ:0,g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0},hints:0,qi:0,pullers:1,pos:0,right:0,score:0,order:[],lastTap:0,pullEnd:0,final:false,qStart:0,t0:0,hp:100,shots:0,lastShot:0};
+const P={name:'',id:''};
+
+/* ---------- audio (synthesised in the browser) ---------- */
+let AC=null,master=null,muted=false,noiseBuf=null;
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination);noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+const beep=(f,d,t='sine',v=.15)=>{const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(master);o.start();o.stop(a.currentTime+d)};
+const noise=(dur,freq,vol,type='lowpass',delay=0)=>{const a=ac();if(!a||muted)return;const t=a.currentTime+delay;const s=a.createBufferSource();s.buffer=noiseBuf;const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(master);s.start(t,Math.random());s.stop(t+dur)};
+const thump=(f0,dur,vol,delay=0)=>{const a=ac();if(!a||muted)return;const t=a.currentTime+delay;const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(28,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur)};
+const sBoom=(dist=30)=>{const v=Math.max(.05,Math.min(.9,18/dist));const late=Math.min(.6,dist/340);noise(1.6,380+300*v,.9*v,'lowpass',late);thump(90,1.1,.8*v,late);if(dist<40)noise(.25,2500,.35*v,'highpass',late)};
+const sCannon=()=>{noise(.18,4000,.7,'highpass');noise(1.9,600,1,'lowpass');thump(120,1.3,1)};
+const sWhistle=dur=>{const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(1500,a.currentTime);o.frequency.exponentialRampToValueAtTime(420,a.currentTime+dur);g.gain.setValueAtTime(.001,a.currentTime);g.gain.linearRampToValueAtTime(.07,a.currentTime+dur*.3);g.gain.linearRampToValueAtTime(0,a.currentTime+dur);o.connect(g).connect(master);o.start();o.stop(a.currentTime+dur)};
+const sGun=(n=6,vol=.12)=>{for(let i=0;i<n;i++)noise(.06,1800,vol,'bandpass',i*.09+Math.random()*.02)};
+$('snd').onclick=()=>{muted=!muted;$('snd').textContent='Âm thanh: '+(muted?'Tắt':'Bật');$('snd').setAttribute('aria-pressed',String(!muted));if(master)master.gain.value=muted?0:.8};
+
+/* ---------- world ---------- */
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const scene=new THREE.Scene();
+const HAZE='#E3ECE4';
+scene.fog=new THREE.Fog(HAZE,80,260);
+const camera=new THREE.PerspectiveCamera(50,1,.1,700);
+const hemi=new THREE.HemisphereLight('#D6ECFF','#8A9A5A',1.5);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#FFF0D2',2.8);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
+Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:1,far:220});
+scene.add(sun,sun.target);
+const boomLight=new THREE.PointLight('#FFB060',0,60,1.6);scene.add(boomLight);
+{const cv=document.createElement('canvas');cv.width=4;cv.height=256;const x=cv.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#3F8FE0');g.addColorStop(.42,'#8CC5F0');g.addColorStop(.72,'#D8EAF0');g.addColorStop(1,HAZE);x.fillStyle=g;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;scene.background=t}
+
+/* the road has three stages: forest climb, stream valley, mountain pass; the summit looks down on the valley */
+const SEG=110,NST=3,L=SEG*NST,LZ=L+12,FZ=L+62,DROP=31;
+const STAGE_H=[0,20,23,48];
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
+const sstep=u=>u*u*(3-2*u);
+const PX=z=>7*Math.sin(z/24)+3*Math.sin(z/9)+(z>SEG&&z<2*SEG?6*Math.sin((z-SEG)/SEG*Math.PI):0);
+const PH=z=>{if(z<=0)return 0;if(z<=L){const k=Math.min(NST-1,Math.floor(z/SEG)),t=(z-k*SEG)/SEG;const a=STAGE_H[k],b=STAGE_H[k+1];let h=a+(b-a)*(sstep(t)*.4+t*.6);if(k===1)h-=2.4*Math.sin(t*Math.PI);return h}const top=STAGE_H[NST];if(z<=LZ)return top;return top-(DROP)*sstep(clamp((z-LZ)/40,0,1))};
+const stageW=(z,k)=>sstep(clamp((z-(k*SEG-8))/16,0,1))*(1-sstep(clamp((z-((k+1)*SEG-8))/16,0,1)));
+const FORTS=[{name:'Him Lam',dx:-30,dz:-4},{name:'Độc Lập',dx:2,dz:24},{name:'Bản Kéo',dx:32,dz:2}].map(f=>({...f,x:PX(FZ)+f.dx,z:FZ+f.dz}));
+const FX=PX(FZ);
+const fbm=(x,z)=>Math.sin(x*.11+z*.07)*2.2+Math.sin(x*.23-z*.17)*1.1+Math.sin(x*.47+z*.39)*.45+Math.sin(z*.05-x*.03)*3;
+const STREAM=13;
+const H=(x,z)=>{const zc=clamp(z,-30,L+140);const dx=x-PX(zc),d=Math.abs(dx),base=PH(zc);const bf=sstep(clamp((z-(L+8))/24,0,1));
+ let pad=0;for(const f of FORTS){const fd=Math.hypot(x-f.x,z-f.z);pad=Math.max(pad,1-sstep(clamp((fd-11)/10,0,1)))}
+ const w2=stageW(zc,1),w3=stageW(zc,2);
+ const k=clamp((d-3)/6,0,1);let s=dx>0?Math.pow(Math.max(0,d-3),1.12)*.3:-Math.min(16,Math.max(0,d-3)*.34);s*=(1-.55*w2)*(1+.5*w3);
+ let v=base+(s+fbm(x,z)*1.1)*k*(1-bf*.85)+bf*fbm(x*.6,z*.6)*.35;
+ if(w2>0){const cd=Math.abs(dx-STREAM);if(cd<5)v-=w2*2.6*(1-Math.pow(cd/5,2))}
+ return v*(1-pad)+(base+.2)*pad};
+{const g=new THREE.PlaneGeometry(320,560,220,380);g.rotateX(-Math.PI/2);g.translate(0,0,L/2+50);
+const pa=g.attributes.position,cols=[];
+const sand=new THREE.Color('#9C8A66'),road=new THREE.Color('#D2A06A'),roadDark=new THREE.Color('#B07E4C'),g1=new THREE.Color('#9CCB55'),g2=new THREE.Color('#6FAE45'),g3=new THREE.Color('#4F9440'),rock=new THREE.Color('#B9AC92'),field=new THREE.Color('#C8C072'),pad=new THREE.Color('#A98A5E'),c=new THREE.Color();
+for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i);const y=H(x,z);pa.setY(i,y);const zc=clamp(z,-30,L+140);const d=Math.abs(x-PX(zc));const w2=stageW(zc,1),w3=stageW(zc,2);
+ const n=(Math.sin(x*.31+z*.23)+Math.sin(x*.13-z*.29)+2)/4;
+ c.copy(g1).lerp(g2,n).lerp(g3,clamp((Math.sin(x*.07+z*.05)+.3)*.6,0,1)*.7);
+ c.lerp(rock,clamp((y-PH(zc)-10)/12,0,1)*.6+w3*.38);if(w2>0){const cd=Math.abs(x-PX(zc)-STREAM);if(cd<6.5)c.lerp(sand,w2*(1-cd/6.5)*.9)}
+ const bf=sstep(clamp((z-(L+22))/26,0,1));if(bf>0)c.lerp(field,bf*(.5+.3*Math.sin(x*.2)*Math.sin(z*.2)));
+ for(const f of FORTS){const fd=Math.hypot(x-f.x,z-f.z);if(fd<20)c.lerp(pad,1-sstep(clamp((fd-11)/9,0,1)))}
+ if(z>-25&&z<LZ){const rd=1-clamp((d-2.3)/1.4,0,1);if(rd>0){const rc=road.clone().lerp(roadDark,(Math.sin(x*4.1+z*2.7)+1)*.18+(d>1.6&&d<2.2?.25:0));c.lerp(rc,rd)}}
+ cols.push(c.r,c.g,c.b)}
+g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1}));m.receiveShadow=true;scene.add(m)}
+{let r=777;const RR=()=>(r=r*16807%2147483647)/2147483647;const near=new THREE.Color('#5E9A6A'),far=new THREE.Color('#A9C9CF'),cc=new THREE.Color();
+ for(let i=0;i<84;i++){const side=i%2?1:-1;const end=i>=70;const z=end?(i%4<2?-150-RR()*60:L+230+RR()*60):-80+RR()*(L+260);const x=end?(RR()-.5)*360:side*(175+RR()*110);const dist=Math.abs(x)-160;const h=45+RR()*85,rad=45+RR()*50;cc.copy(near).lerp(far,clamp(dist/120,0,1)*.8+.15);
+  const m=new THREE.Mesh(new THREE.ConeGeometry(rad,h,6+Math.floor(RR()*3),1),new THREE.MeshLambertMaterial({color:cc.clone(),flatShading:true,fog:false}));
+  m.position.set(x,h/2-18+RR()*6+PH(clamp(z,0,L))*.5,z);m.rotation.y=RR()*6;m.scale.z=.7+RR()*.6;scene.add(m)}}
+
+const pathPt=z=>new THREE.Vector3(PX(z),PH(z),z);
+const pathDir=z=>pathPt(z+0.5).sub(pathPt(z-0.5)).normalize();
+const SUMMIT=pathPt(L+4);for(const f of FORTS)f.c=new THREE.Vector3(f.x,H(f.x,f.z),f.z);const FORT=new THREE.Vector3(FX,H(FX,FZ+8),FZ+8);
+const curZ=(p=shown)=>S.st*SEG+p/100*SEG;
+
+/* ---------- cannon ---------- */
+const olive=new THREE.MeshStandardMaterial({color:'#4E5A33',roughness:.62,metalness:.28});
+const steel=new THREE.MeshStandardMaterial({color:'#30342B',roughness:.5,metalness:.5});
+const rubber=new THREE.MeshStandardMaterial({color:'#1F1F1C',roughness:.95});
+const wood=new THREE.MeshStandardMaterial({color:'#7A5532',roughness:.9});
+const cannon=new THREE.Group();const gun=new THREE.Group();cannon.add(gun);const wheels=[];const muzzle=new THREE.Object3D();
+{const M=(geo,mat,x,y,z,rx=0,ry=0,rz=0,par=cannon)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);par.add(o);return o};
+ /* elevating mass: barrel on top, recoil cylinder below, cradle and breech; pivots at the trunnions */
+ const elev=new THREE.Group();elev.position.set(0,1.0,.05);elev.rotation.x=-.3;gun.add(elev);
+ const barrel=M(new THREE.CylinderGeometry(.085,.095,2.55,14),olive,0,.13,1.05,Math.PI/2,0,0,elev);
+ M(new THREE.CylinderGeometry(.11,.11,.16,14),olive,0,.13,2.28,Math.PI/2,0,0,elev);
+ muzzle.position.set(0,.13,2.4);elev.add(muzzle);
+ M(new THREE.CylinderGeometry(.11,.11,1.55,12),olive,0,-.05,.55,Math.PI/2,0,0,elev);
+ M(new THREE.CylinderGeometry(.075,.075,1.2,10),steel,0,-.2,.45,Math.PI/2,0,0,elev);
+ M(new THREE.BoxGeometry(.34,.3,.5),olive,0,.06,-.38,0,0,0,elev);
+ M(new THREE.BoxGeometry(.3,.12,1.1),olive,0,-.1,.05,0,0,0,elev);
+ /* carriage: saddle, trunnions, equilibrators */
+ M(new THREE.BoxGeometry(.5,.36,.5),olive,0,.78,.05);
+ for(const sx of[-1,1]){M(new THREE.CylinderGeometry(.05,.05,.7,8),steel,sx*.2,.95,-.18,.5,0,0);M(new THREE.CylinderGeometry(.07,.07,.12,10),olive,sx*.24,1.0,.05,0,0,Math.PI/2)}
+ /* gun shield: two plates with folded tops, and the lower apron */
+ for(const sx of[-1,1]){const p=M(new THREE.BoxGeometry(.72,.9,.035),olive,sx*.5,1.02,.42,-.1,sx*-.06,0);M(new THREE.BoxGeometry(.72,.035,.26),olive,sx*.5,1.47,.32,.35,sx*-.06,0)}
+ M(new THREE.BoxGeometry(1.6,.34,.035),olive,0,.42,.5,.1);
+ /* axle and two road wheels with rubber tyres */
+ M(new THREE.CylinderGeometry(.07,.07,1.9,10),steel,0,.52,0,0,0,Math.PI/2);
+ for(const s of[-1,1]){const w=new THREE.Group();const tire=new THREE.Mesh(new THREE.TorusGeometry(.4,.14,10,24),rubber);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.2,18),olive);rim.rotation.x=Math.PI/2;const hub=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,.3,12),olive);hub.rotation.x=Math.PI/2;w.add(tire,rim,hub);
+  for(let k=0;k<8;k++){const lug=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.24,6),steel);const a=k/8*Math.PI*2;lug.position.set(Math.cos(a)*.19,Math.sin(a)*.19,0);lug.rotation.x=Math.PI/2;w.add(lug)}
+  for(let k=0;k<16;k++){const tr=new THREE.Mesh(new THREE.BoxGeometry(.06,.05,.3),rubber);const a=k/16*Math.PI*2;tr.position.set(Math.cos(a)*.54,Math.sin(a)*.54,0);tr.rotation.z=a;w.add(tr)}
+  w.rotation.y=Math.PI/2;w.position.set(s*1.0,.55,0);wheels.push(w);cannon.add(w)}
+ /* split trails closed together for towing, ending in spades */
+ for(const sx of[-1,1]){M(new THREE.BoxGeometry(.16,.18,2.5),olive,sx*.16,.42,-1.3,.17,sx*.05,0);M(new THREE.BoxGeometry(.34,.3,.06),steel,sx*.2,.18,-2.5,-.4,0,0)}
+ M(new THREE.TorusGeometry(.09,.03,6,12),steel,0,.2,-2.62,Math.PI/2,0,0);
+ cannon.traverse(o=>{if(o.isMesh)o.castShadow=true})}
+scene.add(cannon);
+const ropeMat=new THREE.MeshStandardMaterial({color:'#C9A46A',roughness:1});
+let rope=null;
+const setRope=pts=>{if(rope){rope.geometry.dispose();scene.remove(rope);rope=null}if(!pts)return;rope=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(8,pts.length*6),.045,6,false),ropeMat);rope.castShadow=true;scene.add(rope)};
+
+/* ---------- flag beside the gun position (star path from flag-icons, MIT) ---------- */
+const flag=new THREE.Group();let flagCloth;
+{const cv=document.createElement('canvas');cv.width=480;cv.height=320;const x=cv.getContext('2d');x.fillStyle='#DA251D';x.fillRect(0,0,480,320);x.save();x.translate(240-260*0.62,160-237*0.62);x.scale(.62,.62);x.translate(80*.9375,0);x.scale(.9375,.9375);x.fillStyle='#FFFF00';x.fill(new Path2D('M349.6 381 260 314.3l-89 67.3L204 272l-89-67.7 110.1-1 34.2-109.4L294 203l110.1.1-88.5 68.4 33.9 109.6z'));x.restore();
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+flagCloth=new THREE.Mesh(new THREE.PlaneGeometry(3,2,24,10),new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.8}));flagCloth.position.set(1.5,5.2,0);flagCloth.castShadow=true;
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,6.6,8),new THREE.MeshStandardMaterial({color:'#D9D2C2'}));pole.position.y=3.3;pole.castShadow=true;flag.add(pole,flagCloth)}
+{const d=FORT.clone().sub(SUMMIT).setY(0).normalize();const sd=new THREE.Vector3(d.z,0,-d.x);const p=SUMMIT.clone().addScaledVector(sd,-4.8).addScaledVector(d,1.5);flag.position.set(p.x,H(p.x,p.z),p.z);scene.add(flag)}
+const flagBase=flagCloth.geometry.attributes.position.array.slice();
+
+/* ---------- the enemy stronghold in the valley (primitives) ---------- */
+const fortParts=[];
+{const concrete=new THREE.MeshStandardMaterial({color:'#A7A296',roughness:.9,flatShading:true});const earth=new THREE.MeshStandardMaterial({color:'#8A6A44',roughness:1,flatShading:true});const bag=new THREE.MeshStandardMaterial({color:'#B9A274',roughness:1,flatShading:true});const dark=new THREE.MeshStandardMaterial({color:'#2A2622'});const metal=new THREE.MeshStandardMaterial({color:'#5B5E57',metalness:.4,roughness:.6});const timber=new THREE.MeshStandardMaterial({color:'#6B4F31'});
+ FORTS.forEach((F,fi)=>{const FC=F.c;const R=.62;
+ const add=(mesh,x,z,y=0,big=false)=>{x*=R;z*=R;mesh.scale.multiplyScalar(R*1.15);mesh.position.set(FC.x+x,H(FC.x+x,FC.z+z)+y*R,FC.z+z);mesh.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(mesh);fortParts.push({m:mesh,home:mesh.position.clone(),rot:mesh.rotation.clone(),v:null,av:null,big,f:fi});return mesh};
+ for(let i=0;i<20;i++){const a=i/20*Math.PI*2;const b=new THREE.Mesh(new THREE.BoxGeometry(4.9,1.6,2),earth);b.rotation.y=-a+Math.PI/2;add(b,Math.cos(a)*15,Math.sin(a)*15,.6)}
+ for(let i=0;i<26;i++){const a=i/26*Math.PI*2;const b=new THREE.Mesh(new THREE.CapsuleGeometry(.35,.7,3,6),bag);b.rotation.set(0,-a,Math.PI/2);add(b,Math.cos(a)*13.6,Math.sin(a)*13.6,1.7)}
+ const bunk=fi===1?[[-6,-4],[6,-5],[0,7]]:[[-7,-5],[7,-6],[0,8],[-9,6]];
+ for(const [x,z] of bunk){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.8,2,10),concrete);body.position.y=1;const dome=new THREE.Mesh(new THREE.SphereGeometry(2.4,10,6,0,Math.PI*2,0,Math.PI/2),concrete);dome.position.y=2;const slit=new THREE.Mesh(new THREE.BoxGeometry(1.6,.3,.3),dark);slit.position.set(0,1.4,2.55);g.add(body,dome,slit);g.rotation.y=Math.atan2(SUMMIT.x-(FC.x+x),SUMMIT.z-(FC.z+z));add(g,x,z,0,true)}
+ add(new THREE.Mesh(new THREE.BoxGeometry(6,3,5),concrete),1,0,1.5,true);
+ add(new THREE.Mesh(new THREE.BoxGeometry(6.6,.4,5.6),metal),1,0,3.2,true);
+ add(new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,8,6),metal),3,1.5,7);
+ {const tw=new THREE.Group();for(const [x,z] of[[-1,-1],[1,-1],[1,1],[-1,1]]){const l=new THREE.Mesh(new THREE.BoxGeometry(.22,6,.22),timber);l.position.set(x*.9,3,z*.9);tw.add(l)}const deck=new THREE.Mesh(new THREE.BoxGeometry(2.6,.25,2.6),timber);deck.position.y=6;const hut=new THREE.Mesh(new THREE.ConeGeometry(1.9,1.3,4),metal);hut.position.y=7.1;hut.rotation.y=Math.PI/4;tw.add(deck,hut);add(tw,-4,-11,0,true)}
+ const wire=[];const n=30,r=19*R;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const x=FC.x+Math.cos(a)*r,z=FC.z+Math.sin(a)*r;const y=H(x,z);const post=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.4,5),timber);post.position.set(x,y+.7,z);scene.add(post);wire.push(new THREE.Vector3(x,y+1.1,z),new THREE.Vector3(x,y+.5,z))}
+ const lines=[];for(let i=0;i<n;i++){const j=(i+1)%n;lines.push(wire[i*2],wire[j*2],wire[i*2+1],wire[j*2+1])}
+ scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines),new THREE.LineBasicMaterial({color:'#3B3B36'})))})
+}
+let streamTex=null;
+/* a stream along the valley road of stage 2 */
+{const pts=[],uv=[],idx=[];const z0=SEG-2,z1=2*SEG+2,N=120;for(let i=0;i<=N;i++){const z=z0+(z1-z0)*i/N;const cx=PX(z)+STREAM;const w=stageW(z,1);for(const sx of[-1,1]){const x=cx+sx*3.4;pts.push(x,H(cx,z)+1.1*w-.6*(1-w),z);uv.push(sx<0?0:1,i/6)}if(i<N){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+ const cv=document.createElement('canvas');cv.width=64;cv.height=64;const x=cv.getContext('2d');x.fillStyle='#4F8FAE';x.fillRect(0,0,64,64);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let i=0;i<7;i++){x.beginPath();const y=i*9+3;x.moveTo(0,y);x.bezierCurveTo(20,y-4,40,y+4,64,y);x.stroke()}
+ const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;
+ const water=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,transparent:true,opacity:.86,roughness:.2,metalness:.1}));water.receiveShadow=true;scene.add(water);streamTex=tex}
+
+/* ---------- particles: smoke, fire, debris, tracers ---------- */
+const radTex=stops=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);stops.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t};
+const smokeTex=radTex([[0,'rgba(255,255,255,1)'],[.5,'rgba(255,255,255,.55)'],[1,'rgba(255,255,255,0)']]);
+const fireTex=radTex([[0,'rgba(255,250,220,1)'],[.3,'rgba(255,190,70,.95)'],[.7,'rgba(230,80,20,.45)'],[1,'rgba(200,40,0,0)']]);
+const FXL=[];const debrisGeo=new THREE.BoxGeometry(.35,.35,.35);const debrisMat=new THREE.MeshStandardMaterial({color:'#6E5434',flatShading:true});const tracerGeo=new THREE.CylinderGeometry(.06,.06,2.6,4);const tracerMat=new THREE.MeshBasicMaterial({color:'#FFD26A',fog:false});
+const spawn=(kind,pos,vel,life,size,grow,color,opacity)=>{if(FXL.length>800)return;let o;
+ if(kind==='debris'){o=new THREE.Mesh(debrisGeo,debrisMat);o.scale.setScalar(size);o.castShadow=true}
+ else{o=new THREE.Sprite(new THREE.SpriteMaterial({map:kind==='fire'?fireTex:smokeTex,color,transparent:true,opacity,depthWrite:false,blending:kind==='fire'?THREE.AdditiveBlending:THREE.NormalBlending}));o.scale.setScalar(size)}
+ o.position.copy(pos);scene.add(o);FXL.push({o,kind,vel,life,max:life,size,grow,op:opacity,spin:new THREE.Vector3(Math.random()*6,Math.random()*6,0)})};
+const ringGeo=new THREE.RingGeometry(.82,1,40);ringGeo.rotateX(-Math.PI/2);const beamGeo=new THREE.CylinderGeometry(.55,.75,9,18,1,true);beamGeo.translate(0,4.5,0);
+const fxMesh=(kind,geo,pos,color,size,grow,life,op)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide,fog:false,blending:THREE.AdditiveBlending}));m.position.copy(pos);m.scale.setScalar(size);scene.add(m);FXL.push({o:m,kind,vel:new THREE.Vector3(),life,max:life,size,grow,op})};
+const dustCol=new THREE.Color('#A08562');
+const rv=(a,b=a,c=a)=>new THREE.Vector3((Math.random()-.5)*a,Math.random()*b,(Math.random()-.5)*c);
+let shake=0;
+function explode(p,power=1,hearDist=null){
+ for(let i=0;i<7*power+3;i++)spawn('fire',p.clone().add(rv(1.2*power,.8*power)),rv(5*power,5*power,5*power),.45+Math.random()*.35,1.4*power+Math.random(),3*power,'#ffffff',1);
+ for(let i=0;i<9*power+4;i++)spawn('smoke',p.clone().add(rv(1.5*power,1)),rv(2.4,2.6*power+.6,2.4),2.6+Math.random()*2.4,1.6*power+Math.random(),1.6*power,new THREE.Color().setHSL(.08,.12,.22+Math.random()*.25),.8);
+ for(let i=0;i<8*power+2;i++)spawn('debris',p.clone().add(new THREE.Vector3(0,.4,0)),rv(9*power,9*power+4,9*power),1.8+Math.random(),.4+Math.random()*.8*power,0);
+ boomLight.position.copy(p).add(new THREE.Vector3(0,3,0));boomLight.intensity=Math.max(boomLight.intensity,60*power);
+ const d=hearDist??camera.position.distanceTo(p);sBoom(d);if(d<26)shake=Math.max(shake,.8*power*(26-d)/26)}
+function tracer(){const cp=cannon.position;const side=Math.random()<.5?-1:1;const from=new THREE.Vector3(cp.x+side*(40+Math.random()*40),cp.y+12+Math.random()*18,cp.z+60+Math.random()*60);const to=new THREE.Vector3(cp.x-side*(30+Math.random()*50),cp.y+8+Math.random()*25,cp.z-20+Math.random()*50);
+ const dir=to.clone().sub(from).normalize();const n=3+Math.floor(Math.random()*4);
+ for(let i=0;i<n;i++){const m=new THREE.Mesh(tracerGeo,tracerMat);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);m.position.copy(from).addScaledVector(dir,-i*5);scene.add(m);FXL.push({o:m,kind:'tracer',vel:dir.clone().multiplyScalar(70),life:1.6,max:1.6})}
+ sGun(n,.05)}
+function updateFX(dt){for(let i=FXL.length-1;i>=0;i--){const f=FXL[i];f.life-=dt;const o=f.o;
+ if(f.life<=0){scene.remove(o);if(o.isSprite||f.kind==='ring'||f.kind==='beam')o.material.dispose();FXL.splice(i,1);continue}
+ o.position.addScaledVector(f.vel,dt);const k=1-f.life/f.max;
+ if(f.kind==='debris'){f.vel.y-=16*dt;o.rotation.x+=f.spin.x*dt;o.rotation.y+=f.spin.y*dt;const gy=H(o.position.x,o.position.z)+.15;if(o.position.y<gy){o.position.y=gy;f.vel.multiplyScalar(.35);f.vel.y=Math.abs(f.vel.y)*.3}}
+ else if(f.kind==='fire'){f.vel.multiplyScalar(1-3*dt);o.scale.setScalar(f.size+f.grow*k);o.material.opacity=1-k}
+ else if(f.kind==='smoke'){f.vel.multiplyScalar(1-1.2*dt);f.vel.y+=.4*dt;o.scale.setScalar(f.size+f.grow*k*3);o.material.opacity=f.op*(1-k)*(k<.1?k*10:1)}
+ else if(f.kind==='trail'){o.scale.setScalar(f.size+k*1.5);o.material.opacity=f.op*(1-k)}
+ else if(f.kind==='ring'){o.scale.setScalar(f.size+f.grow*(1-Math.pow(1-k,3)));o.material.opacity=f.op*(1-k)}
+ else if(f.kind==='beam'){const w=f.size*(1-k*.8);o.scale.set(w,f.size*(1+k*.3),w);o.material.opacity=f.op*(k<.15?k/.15:1-k)}}
+ boomLight.intensity*=Math.pow(.02,dt)}
+
+/* ---------- models ---------- */
+const loader=new GLTFLoader();
+let PACK=null;
+/* when served by Google Apps Script (HtmlService), talk to the script directly */
+const GAS=(typeof google!=='undefined'&&google.script&&google.script.run)?google.script.run:null;
+const gasCall=(fn,arg)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('timeout')),25000);const r=GAS.withSuccessHandler(v=>{clearTimeout(t);res(v)}).withFailureHandler(e=>{clearTimeout(t);rej(e)});arg===undefined?r[fn]():r[fn](arg)});
+const getPack=()=>PACK||(PACK=(GAS?gasCall('getModels').then(s=>JSON.parse(s)):fetch('models.json').then(r=>r.json())).catch(()=>({})));
+const load=async k=>{try{const p=await getPack();if(!p[k])return null;const bin=Uint8Array.from(atob(p[k]),c=>c.charCodeAt(0));return await new Promise(r=>loader.parse(bin.buffer,'',g=>r(g),()=>r(null)))}catch(e){return null}};
+const people=[],extras=[];
+/* ---------- people of 1954, built from simple shapes: soldiers in quilted vests and woven helmets, and the forces that joined them ---------- */
+const GROUPS={
+ bodoi:{n:'Bộ đội',shirt:'#66703F',pants:'#5E6839',hat:'helmet',vest:true},
+ cong:{n:'Công nhân',shirt:'#3F6390',pants:'#2C3A4E',hat:'cap',buff:'Gia cố dây, sửa đường: mỗi người giảm 1% pháo trôi lùi khi trả lời sai',short:'Giảm trôi lùi'},
+ nong:{n:'Nông dân',shirt:'#6E4B2D',pants:'#2B2520',hat:'conical',buff:'Sức kéo khỏe: mỗi người kéo bằng 1,5 người',short:'Kéo khỏe hơn'},
+ tri:{n:'Trí thức',shirt:'#EEEBE3',pants:'#56575A',hat:'hair',glasses:true,buff:'Hiến kế: mỗi người cho 1 lượt Gợi ý loại bớt 1 đáp án sai',short:'+1 Gợi ý'},
+ nu:{n:'Phụ nữ',shirt:'#7C5233',pants:'#1E1C1A',hat:'scarf',buff:'Hậu phương vững: mỗi người thêm 3 giây cho mỗi câu hỏi',short:'+3 giây/câu'},
+ dantoc:{n:'Đồng bào dân tộc',shirt:'#2D3558',pants:'#242A47',hat:'turban',trim:true,buff:'Dẫn đường: mỗi người thêm 1,5 giây cho các sự cố',short:'+1,5 giây sự cố'},
+ dancong:{n:'Dân công',shirt:'#8B6542',pants:'#2B2520',hat:'conical',pack:true,buff:'Tiếp tế: mỗi người thêm 1 giây cho mỗi lượt kéo',short:'+1 giây kéo'}};
+const FORCE_KEYS=['cong','nong','tri','nu','dantoc','dancong'];
+const matCache={};const mat=(c,o={})=>{const k=c+JSON.stringify(o);return matCache[k]||(matCache[k]=new THREE.MeshStandardMaterial({color:c,roughness:.85,...o}))};
+const skinMat=mat('#D9A97E');
+const quiltTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.fillStyle='#7B7A4B';x.fillRect(0,0,128,128);
+ x.strokeStyle='rgba(40,40,20,.55)';x.lineWidth=2;for(let i=-128;i<256;i+=21){x.beginPath();x.moveTo(i,0);x.lineTo(i+128,128);x.stroke();x.beginPath();x.moveTo(i+128,0);x.lineTo(i,128);x.stroke()}
+ x.fillStyle='rgba(255,255,230,.10)';for(let i=0;i<60;i++)x.fillRect(Math.random()*128,Math.random()*128,2,2);
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2.2,1.2);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const netTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');x.fillStyle='#8C8A5C';x.fillRect(0,0,64,64);x.strokeStyle='#3E4A26';x.lineWidth=2;for(let i=0;i<64;i+=10){x.beginPath();x.moveTo(i,0);x.lineTo(i,64);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(64,i);x.stroke()}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const trimTex=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=16;const x=cv.getContext('2d');x.fillStyle='#C8302A';x.fillRect(0,0,64,16);x.fillStyle='#F2C230';for(let i=0;i<64;i+=8){x.beginPath();x.moveTo(i,8);x.lineTo(i+4,2);x.lineTo(i+8,8);x.lineTo(i+4,14);x.fill()}const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.repeat.set(4,1);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const vestMat=new THREE.MeshStandardMaterial({map:quiltTex,roughness:.95});
+const helmetMat=new THREE.MeshStandardMaterial({map:netTex,roughness:.95});
+const leafMat=mat('#4E7A28',{flatShading:true,side:THREE.DoubleSide});
+function makePerson(gk='bodoi'){const G=GROUPS[gk]||GROUPS.bodoi;const root=new THREE.Group();const body=new THREE.Group();root.add(body);
+ const M=(geo,m,par,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o};
+ const shirt=mat(G.shirt),pants=mat(G.pants);
+ const legs=[];for(const sx of[-1,1]){const g=new THREE.Group();g.position.set(sx*.085,.58,0);body.add(g);M(new THREE.BoxGeometry(.13,.5,.14),pants,g,0,-.25,0);M(new THREE.BoxGeometry(.12,.05,.21),mat('#2A2622'),g,0,-.52,.035);legs.push(g)}
+ const torso=new THREE.Group();torso.position.y=.58;body.add(torso);
+ M(new THREE.CylinderGeometry(.165,.15,.42,10),shirt,torso,0,.21,0);
+ if(G.vest){M(new THREE.CylinderGeometry(.182,.168,.34,10,1,true),vestMat,torso,0,.23,0);M(new THREE.CylinderGeometry(.158,.158,.045,10),mat('#3A3324'),torso,0,.04,0)}
+ if(G.trim)M(new THREE.CylinderGeometry(.168,.168,.06,10,1,true),new THREE.MeshStandardMaterial({map:trimTex,roughness:.9,side:THREE.DoubleSide}),torso,0,.06,0);
+ if(G.pack){M(new THREE.CylinderGeometry(.11,.08,.26,8),mat('#9C7A44'),torso,0,.26,-.2)}
+ const head=new THREE.Group();head.position.y=.56;torso.add(head);M(new THREE.SphereGeometry(.12,14,10),skinMat,head);M(new THREE.CylinderGeometry(.05,.055,.07,8),skinMat,torso,0,.45,0);
+ if(G.hat==='helmet'){const d=M(new THREE.SphereGeometry(.152,14,8,0,Math.PI*2,0,Math.PI/2),helmetMat,head,0,.02,0);d.scale.y=.85;M(new THREE.CylinderGeometry(.205,.205,.02,18),helmetMat,head,0,.025,0);
+  for(let k=0;k<4;k++){const lf=M(new THREE.ConeGeometry(.035,.2,4),leafMat,head,Math.cos(k*1.7)*.09,.16,Math.sin(k*1.7)*.09);lf.rotation.set((Math.random()-.5)*.8,0,(Math.random()-.5)*.8)}}
+ else if(G.hat==='conical'){const c=M(new THREE.ConeGeometry(.27,.16,18,1,true),mat('#E0CC92',{side:THREE.DoubleSide}),head,0,.11,0)}
+ else if(G.hat==='cap'){M(new THREE.CylinderGeometry(.13,.125,.07,14),mat('#24344E'),head,0,.095,0);M(new THREE.BoxGeometry(.16,.015,.1),mat('#24344E'),head,0,.065,.12)}
+ else if(G.hat==='scarf'){const d=M(new THREE.SphereGeometry(.13,14,8,0,Math.PI*2,0,Math.PI*.6),mat('#1B1A1A'),head,0,.005,-.005);M(new THREE.ConeGeometry(.04,.09,4),mat('#1B1A1A'),head,0,.12,.1).rotation.x=1.1}
+ else if(G.hat==='turban'){const t=M(new THREE.TorusGeometry(.115,.045,8,18),mat('#28304F'),head,0,.07,0);t.rotation.x=Math.PI/2;M(new THREE.TorusGeometry(.118,.014,6,18),mat('#C8302A'),head,0,.1,0).rotation.x=Math.PI/2}
+ else if(G.hat==='hair'){M(new THREE.SphereGeometry(.125,14,8,0,Math.PI*2,0,Math.PI*.42),mat('#1C1814'),head,0,.01,-.01)}
+ if(G.glasses){for(const sx of[-1,1]){const r=M(new THREE.TorusGeometry(.03,.007,6,12),mat('#151515'),head,sx*.045,.01,.115)}M(new THREE.BoxGeometry(.03,.006,.006),mat('#151515'),head,0,.012,.118)}
+ const arms=[];for(const sx of[-1,1]){const g=new THREE.Group();g.position.set(sx*.2,.38,0);torso.add(g);M(new THREE.CylinderGeometry(.045,.04,.4,8),shirt,g,0,-.2,0);M(new THREE.SphereGeometry(.048,8,6),skinMat,g,0,-.42,0);arms.push(g)}
+ scene.add(root);
+ return {root,body,legs,arms,torso,g:gk,anim:'idle',ts:1,ph:Math.random()*6,cur:'idle',spawn:0,from:new THREE.Vector3(),base:1,pop:1,lean:0,fallT:0,jumpT:0,rope:true}}
+const setAnim=(p,name,ts=1)=>{p.anim=name;p.ts=ts;p.cur=name};
+function animPerson(p,dt){const a=p.anim;p.ph+=dt*(a==='walk'?9:a==='jump'?7:2)*(p.ts||1);const s=Math.sin(p.ph);
+ let legA=0,armA=p.rope?-1.05:-.08,armS=0,by=0;
+ if(a==='walk'){legA=s*.62;armS=p.rope?s*.12:s*.5;by=Math.abs(Math.cos(p.ph))*.03}
+ else if(a==='jump'){by=Math.abs(Math.sin(p.ph))*.28;armA=-2.7+Math.sin(p.ph*2)*.25;legA=Math.sin(p.ph)*.2}
+ else{armS=Math.sin(p.ph)*.03;by=Math.sin(p.ph)*.006}
+ p.legs[0].rotation.x=legA;p.legs[1].rotation.x=-legA;p.arms[0].rotation.x=armA+armS;p.arms[1].rotation.x=armA-armS;p.arms[0].rotation.z=-.08;p.arms[1].rotation.z=.08;p.body.position.y=by}
+const backOut=k=>{const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+const deco=[];
+let rnd=12345;const R=()=>(rnd=rnd*16807%2147483647)/2147483647;
+const stripBase=g=>{if(g.userData.stripped||!g.index)return g;const p=g.attributes.position,idx=g.index.array,keep=[];for(let i=0;i<idx.length;i+=3){const a=idx[i],b=idx[i+1],c=idx[i+2];if(Math.max(p.getY(a),p.getY(b),p.getY(c))>0.06)keep.push(a,b,c)}g.setIndex(keep);g.userData.stripped=true;return g};
+const scatter=(gl,list,shadow=true,strip=false)=>{if(!gl||!list.length)return;gl.scene.updateMatrixWorld(true);const m=new THREE.Matrix4();
+ gl.scene.traverse(o=>{if(!o.isMesh)return;if(strip)stripBase(o.geometry);const im=new THREE.InstancedMesh(o.geometry,o.material,list.length);im.castShadow=shadow;im.receiveShadow=true;
+  list.forEach((t,i)=>{m.compose(t.p,t.q,t.s).multiply(o.matrixWorld);im.setMatrixAt(i,m)});scene.add(im)})};
+const okSpot=(x,z,minD)=>{const zc=clamp(z,-30,L+140);if(z<LZ+4&&Math.abs(x-PX(zc))<minD)return false;for(const f of FORTS)if(Math.hypot(x-f.x,z-f.z)<20)return false;if(stageW(zc,1)>.2&&Math.abs(x-PX(zc)-STREAM)<5.5)return false;if(Math.hypot(x-SUMMIT.x,z-SUMMIT.z)<13)return false;return true};
+const spot=(minD,maxD,z0,z1)=>{for(let k=0;k<40;k++){const z=z0+R()*(z1-z0);const side=R()<.5?-1:1;const d=minD+R()*(maxD-minD);const x=PX(clamp(z,-30,L+140))+side*d;if(okSpot(x,z,minD))return new THREE.Vector3(x,H(x,z),z)}return null};
+const tf=(p,s0,s1)=>({p,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(0,R()*6.28,0)),s:new THREE.Vector3().setScalar(s0+R()*(s1-s0))});
+const many=(n,minD,maxD,s0,s1,z0,z1,dy=0)=>{const out=[];for(let i=0;i<n;i++){const p=spot(minD,maxD,z0,z1);if(p){p.y+=dy;out.push(tf(p,s0,s1))}}return out};
+const tint=(gl,col)=>{if(gl)gl.scene.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.set(col)}})};
+async function buildWorld(){
+ const [forest,trees,cloud,grass,grassS]=await Promise.all(['decoration-forest','grass-trees-tall','cloud','grass','grass-small'].map(load));
+ tint(grass,'#B9D46A');tint(grassS,'#B9D46A');
+ scatter(trees,[...many(300,5.6,60,3.6,5.4,-25,SEG+10,-.15),...many(190,5.6,60,3.6,5.4,SEG+10,2*SEG,-.15),...many(110,5.6,60,3.2,4.8,2*SEG,L+110,-.15)],true,true);
+ scatter(forest,many(110,10,85,.9,1.3,-25,L+110,-.3),true,true);
+ scatter(grass,many(1000,3.2,18,.9,1.5,-20,L+60),false);
+ scatter(grassS,many(1400,2.8,26,1,1.8,-20,L+60),false);
+ {const geo=new THREE.DodecahedronGeometry(.5,0);const mat=new THREE.MeshStandardMaterial({color:'#B3A88F',flatShading:true,roughness:1});const list=[...many(260,2.7,9,1,1,-20,L+30),...many(220,3,22,1,1,2*SEG,L+20)];const im=new THREE.InstancedMesh(geo,mat,list.length);const m=new THREE.Matrix4();list.forEach((t,i)=>{t.s.set(.4+R()*.9,.3+R()*.5,.4+R()*.9);m.compose(t.p,t.q,t.s);im.setMatrixAt(i,m)});im.castShadow=true;im.receiveShadow=true;scene.add(im)}
+ {const geo=new THREE.CircleGeometry(1,12);geo.rotateX(-Math.PI/2);const mat=new THREE.MeshStandardMaterial({color:'#4A3A28',roughness:1,transparent:true,opacity:.8,depthWrite:false});const list=many(110,6,40,1.2,2.6,-10,L);const im=new THREE.InstancedMesh(geo,mat,list.length);const m=new THREE.Matrix4();list.forEach((t,i)=>{t.p.y+=.08;m.compose(t.p,t.q,t.s);im.setMatrixAt(i,m)});scene.add(im)}
+ {const sp=SUMMIT;const mat=new THREE.MeshStandardMaterial({color:'#C8B07A',roughness:1,flatShading:true});const geo=new THREE.CapsuleGeometry(.28,.55,3,6);geo.rotateZ(Math.PI/2);const n=20;const im=new THREE.InstancedMesh(geo,mat,n*2);const m=new THREE.Matrix4(),q=new THREE.Quaternion();
+  const face=Math.atan2(FORT.x-sp.x,FORT.z-sp.z);
+  for(let i=0;i<n*2;i++){const k=i%n,row=Math.floor(i/n);const a=face-Math.PI*.55+k/(n-1)*Math.PI*1.1;const x=sp.x+Math.sin(a)*3.4,z=sp.z+Math.cos(a)*3.4;q.setFromEuler(new THREE.Euler(0,a+Math.PI/2,0));m.compose(new THREE.Vector3(x,H(x,z)+.25+row*.42,z),q,new THREE.Vector3(1,1,1));im.setMatrixAt(i,m)}im.castShadow=true;im.receiveShadow=true;scene.add(im)}
+ if(cloud)for(let i=0;i<30;i++){const c=cloud.scene.clone(true);c.scale.setScalar(5+R()*7);c.position.set(-120+R()*240,70+R()*30,-40+R()*(L+260));c.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.fog=false;o.material.color.set('#FFFFFF');o.material.emissive=new THREE.Color('#5A6E80')}});deco.push(c);scene.add(c)}
+ buildHaze();
+ people.push(makePerson('bodoi'));people[0].spawn=1;
+ $('loading').hidden=true;
+}
+
+/* ---------- per-frame layout ---------- */
+let shown=0,snapCam=true,recoilT=0,celebrate=false,slideT=0,heaveT=0,slideDust=0,duckT=0;
+const tmp=new THREE.Vector3();
+const inFire=()=>['arrive','fire','finale','win'].includes(S.stage);
+function placeAll(dt,t){
+ let cp,dir;
+ if(inFire()){cp=SUMMIT.clone();const want=(S.stage==='win'||S.stage==='finale'?FORTS[FORTS.length-1].c:curFort().c).clone().sub(SUMMIT).setY(0).normalize();if(!fireDir)fireDir=want.clone();fireDir.lerp(want,Math.min(1,dt*2.2)).normalize();dir=fireDir.clone();cannon.position.copy(cp).addScaledVector(dir,-recoilT*.6);cannon.lookAt(tmp.copy(cannon.position).add(dir));recoilT=Math.max(0,recoilT-dt*2.5);gun.position.z=-recoilT*.5;
+  setRope(null);const back=dir.clone().negate(),side=new THREE.Vector3(dir.z,0,-dir.x);
+  people.forEach((p,i)=>{const row=Math.floor(i/4),col=i%4;const pos=cp.clone().addScaledVector(back,3+row*1.4).addScaledVector(side,(col-1.5)*1.3+(row%2)*.4);pos.y=H(pos.x,pos.z);p.spawn=1;p.fallT=0;p.jumpT=0;if(p.pop<1){p.pop=1;p.root.scale.setScalar(p.base)}p.root.position.copy(pos);p.root.lookAt(pos.x+dir.x,pos.y,pos.z+dir.z);p.rope=false;setAnim(p,celebrate?'jump':'idle')})}
+ else{slideT=Math.max(0,slideT-dt);heaveT=Math.max(0,heaveT-dt);duckT=Math.max(0,duckT-dt);fireDir=null;shown+=(S.pos-shown)*Math.min(1,dt*(slideT>0?1.25:3));const cz=curZ();cp=pathPt(cz);dir=pathDir(cz);
+  cannon.position.copy(cp);cannon.lookAt(tmp.copy(cp).add(dir));gun.position.z=0;if(Math.abs(fordTilt)>.001)cannon.rotateZ(fordTilt);
+  if(slideT>0){const k=Math.min(1,slideT);cannon.rotateZ(Math.sin(t*34)*.045*k);cannon.rotateX(-.06*k);slideDust-=dt;
+   if(slideDust<=0){slideDust=.045;for(let j=0;j<2;j++){const sd=j?1:-1;const wp=cp.clone().addScaledVector(new THREE.Vector3(dir.z,0,-dir.x),sd*1.1);wp.y=H(wp.x,wp.z)+.25;spawn('smoke',wp,rv(1.4,1.3,1.4).addScaledVector(dir,2.2),1.3+Math.random()*.6,.6+Math.random()*.5,1.1,dustCol,.75)}
+    const vp=people[Math.floor(Math.random()*people.length)];if(vp){const fp=vp.root.position.clone();fp.y+=.15;spawn('smoke',fp,rv(1.2,.8,1.2).addScaledVector(dir,1.4),.9,.35,.7,dustCol,.6)}}}
+  for(const w of wheels)w.rotation.x=-cz*1.4;
+  const front=new THREE.Vector3(0,.5,1.9).applyQuaternion(cannon.quaternion).add(cp);const pts=[front];
+  people.forEach((p,i)=>{const z=cz+3+i*1.35;const side=i%2?.55:-.55;const pp=pathPt(z);const d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();
+   const target=pp.clone().addScaledVector(nrm,side);target.y=H(target.x,target.z);
+   let lt=S.stage==='pull'?.3:0;
+   if(p.spawn<1){
+    if(p.pop<1){p.pop=Math.min(1,p.pop+dt/.45);p.root.scale.setScalar(p.base*Math.max(.001,backOut(p.pop)));p.root.position.copy(p.from);p.root.lookAt(target.x,p.from.y,target.z);setAnim(p,'jump',1.3)}
+    else{p.spawn=Math.min(1,p.spawn+dt/1.5);const e=sstep(p.spawn);p.root.position.lerpVectors(p.from,target,e);p.root.position.y=H(p.root.position.x,p.root.position.z)+Math.abs(Math.sin(e*Math.PI*5))*.22;p.root.lookAt(target.x,p.root.position.y,target.z);setAnim(p,'walk',2.4);lt=.22;
+     if(Math.random()<dt*12){const fp=p.root.position.clone();fp.y+=.12;spawn('smoke',fp,rv(.7,.5,.7),.8,.3,.8,dustCol,.55)}
+     if(p.spawn>=1){p.jumpT=.6;heaveT=.75;grabFX(target)}}}
+   else{p.rope=true;p.root.position.copy(target);p.root.lookAt(tmp.copy(target).add(d).setY(target.y));
+    let an=(Math.abs(S.pos-shown)>.05||S.stage==='pull')?'walk':'idle',ts=1;
+    if(slideT>0){an='walk';ts=-1.6;lt=-.45}
+    if(heaveT>0)lt=.5;
+    if(duckT>0){lt=1.15;an='idle'}
+    if(p.jumpT>0){p.jumpT-=dt;an='jump'}
+    if(p.fallT>0){p.fallT-=dt;an='idle'}
+    setAnim(p,an,ts)}
+   p.lean+=(lt-p.lean)*Math.min(1,dt*9);p.root.rotateX(p.lean);
+   if(p.fallT>0){const f=p.fallT/1.8;const k=f>.45?sstep(Math.min(1,(1-f)/.22)):sstep(f/.45);p.root.rotateX(-1.25*k)}
+   const hand=pathPt(z).addScaledVector(nrm,side*.35);hand.y=H(hand.x,hand.z)+.75;pts.push(hand)});
+  setRope(pts)}
+ const fwd=dir.clone();const side=new THREE.Vector3(fwd.z,0,-fwd.x).normalize();let camPos,look;
+ if(inFire()){const fc=(S.stage==='finale'||S.stage==='win'?FORTS[FORTS.length-1].c:curFort().c).clone().add(new THREE.Vector3(0,2,0));
+  if(S.stage==='win'){const a=t*.12;camPos=new THREE.Vector3(FORT.x+Math.cos(a)*62,FORT.y+34,FORT.z+Math.sin(a)*62);look=FORT.clone().add(new THREE.Vector3(0,2,0))}
+  else{camPos=cp.clone().addScaledVector(fwd,-9).addScaledVector(side,2).add(new THREE.Vector3(0,19,0));look=cp.clone().lerp(fc,.72)}}
+ else{const span=Math.min(people.length*1.35,16);camPos=cp.clone().addScaledVector(fwd,-8-span*.35).addScaledVector(side,-2.5).add(new THREE.Vector3(0,4.5+span*.28,0));look=cp.clone().addScaledVector(fwd,6+span*.5).add(new THREE.Vector3(0,2.6,0))}
+ camPos.y=Math.max(camPos.y,H(camPos.x,camPos.z)+2.5);
+ if(snapCam){camera.position.copy(camPos);snapCam=false}else camera.position.lerp(camPos,Math.min(1,dt*(inFire()?1.4:2.2)));
+ if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-dt*1.6)}
+ camera.lookAt(look);
+ const sc=inFire()?SUMMIT.clone().lerp(FORT,.5):cp;sun.position.copy(sc).add(new THREE.Vector3(-40,70,-25));sun.target.position.copy(sc)}
+let flagRise=0;
+function waveFlag(t,dt){const a=flagCloth.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=flagBase[i*3];a.setZ(i,Math.sin(x*2.2-t*4)*.18*(x+1.5)/3)}a.needsUpdate=true;
+ if(S.stage==='win'||S.stage==='finale')flagRise=Math.min(1,flagRise+dt/2.5);flagCloth.position.y=1.6+flagRise*3.6}
+
+/* ---------- ambient battle while climbing ---------- */
+let nextBoom=3,nextTracer=1.5;
+const smokers=[];let nextDust=0;
+function addSmoker(p,dur){if(smokers.length>16)smokers.shift();smokers.push({p:p.clone(),t:dur,max:dur,acc:0})}
+function battleSpot(close){const cp=cannon.position;const side=Math.random()<.5?-1:1;const z=cp.z+(close?3+Math.random()*12:8+Math.random()*70);const x=PX(clamp(z,-30,L+140))+side*(close?7.5+Math.random()*5:11+Math.random()*38);return new THREE.Vector3(x,H(x,z),z)}
+function ambient(dt){const climbing=['quiz','pull','wait','event','inter'].includes(S.stage),firing=['arrive','fire'].includes(S.stage);
+ /* smoke columns from burning craters, and dust kicked up on the road keep drifting whatever the stage */
+ for(let i=smokers.length-1;i>=0;i--){const k=smokers[i];k.t-=dt;k.acc+=dt;if(k.t<=0){smokers.splice(i,1);continue}if(k.acc>.28){k.acc=0;const f=k.t/k.max;spawn('smoke',k.p.clone().add(rv(1.4,.5,1.4)),new THREE.Vector3(.9+Math.random()*.6,2.2+Math.random()*1.6,.3),6+Math.random()*3,2,4.2,new THREE.Color().setHSL(.07,.08,.16+Math.random()*.16),.55*f+.15)}}
+ if(!climbing&&!firing)return;
+ nextBoom-=dt;nextTracer-=dt;nextDust-=dt;
+ if(nextBoom<=0){nextBoom=(firing?1.4:.55)+Math.random()*(firing?2:1.1);
+  const close=Math.random()<.28;const p=battleSpot(close);explode(p,close?1.05:.75+Math.random()*.7);
+  for(let i=0;i<5;i++)spawn('smoke',p.clone().add(rv(4,.4,4)),rv(3,1,3),4+Math.random()*3,2.2,3.5,new THREE.Color('#9b8668'),.55);
+  if(Math.random()<.6)addSmoker(p,14+Math.random()*14);
+  if(Math.random()<.35){const n=2+Math.floor(Math.random()*3);for(let j=1;j<=n;j++)setTimeout(()=>{const q=p.clone().add(new THREE.Vector3((Math.random()-.5)*16,0,(Math.random()-.5)*16));q.y=H(q.x,q.z);explode(q,.7+Math.random()*.4)},j*(140+Math.random()*260))}}
+ if(nextTracer<=0){nextTracer=.25+Math.random()*.6;tracer();if(Math.random()<.4)setTimeout(tracer,120)}
+ if(climbing&&nextDust<=0){nextDust=S.stage==='pull'?.12:.6;const cp=cannon.position;for(let i=0;i<(S.stage==='pull'?2:1);i++)spawn('smoke',cp.clone().add(rv(3,.2,3)),rv(1.2,.6,1.2),2.6+Math.random()*1.5,.9,2.2,new THREE.Color('#c9a77a'),.45)}}
+/* a standing layer of battlefield haze far around the valley */
+function buildHaze(){for(let i=0;i<90;i++){const z=-30+Math.random()*(L+150),x=(Math.random()<.5?-1:1)*(30+Math.random()*100);if(Math.abs(x-PX(clamp(z,-30,L+140)))<28)continue;const m=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:new THREE.Color().setHSL(.08,.1,.55+Math.random()*.15),transparent:true,opacity:.22+Math.random()*.12,depthWrite:false}));m.scale.set(30+Math.random()*30,10+Math.random()*10,1);m.position.set(x,H(x,z)+4+Math.random()*6,z);m.userData.dx=(Math.random()-.5)*.8;scene.add(m);haze.push(m)}}
+const haze=[];
+
+/* ---------- finale: aim and fire at three strongholds in turn ---------- */
+const shells=[];
+const AIM_T=[.95,.8,.66];
+const vFlag=flag.clone(true);vFlag.visible=false;scene.add(vFlag);
+let fireDir=null;
+function flash(o){const f=$('flash');f.style.transition='none';f.style.opacity=o;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0})}
+const curFort=()=>FORTS[Math.min(S.ft||0,FORTS.length-1)];
+function startAim(){if(S.stage!=='fire')return;S.aim={ph:'dir',n:Math.random(),dir:1,zc:.25+Math.random()*.5,o1:0};const F=curFort();
+ $('fireMsg').textContent='MỤC TIÊU '+(S.ft+1)+'/3: CỨ ĐIỂM '+F.name.toUpperCase();$('hpBar').style.width=S.fhp[S.ft]+'%';setAimUI()}
+function setAimUI(){const A=S.aim;$('aimLab').textContent=A.ph==='dir'?'HƯỚNG':'TẦM XA';$('aimZone').style.left=((A.zc-.09)*100)+'%';$('aimZone').style.width='18%';
+ $('fireBtn').textContent=A.ph==='dir'?'CHỐT HƯỚNG':'BẮN!';$('fireSub').textContent=A.ph==='dir'?'Bấm (hoặc Space) khi kim trắng nằm trong ô xanh để chốt hướng bắn':'Chốt tầm xa: bấm khi kim nằm trong ô xanh để khai hỏa';$('fireBtn').disabled=false}
+function updateAim(dt){const A=S.aim;if(S.stage!=='fire'||!A||A.ph==='fly')return;A.n+=A.dir*dt/AIM_T[S.ft];if(A.n>1){A.n=1;A.dir=-1}if(A.n<0){A.n=0;A.dir=1}$('aimNeedle').style.left=(A.n*100)+'%'}
+function fire(){if(S.stage!=='fire'||!S.aim||S.aim.ph==='fly')return;const A=S.aim;const o=(A.n-A.zc)/.09;
+ if(A.ph==='dir'){A.o1=o;A.ph='rng';A.zc=.22+Math.random()*.56;A.n=Math.random()<.5?0:1;A.dir=A.n?-1:1;beep(Math.abs(o)<=1?660:300,.08,'square',.06);setAimUI();return}
+ A.ph='fly';$('fireBtn').disabled=true;shoot(A.o1,o)}
+function shoot(o1,o2){S.shots++;const m=new THREE.Vector3();muzzle.getWorldPosition(m);recoilT=1;const F=curFort();
+ const aim=F.c.clone().sub(m).normalize();
+ for(let i=0;i<6;i++)spawn('fire',m.clone(),rv(2,2,2).add(aim.clone().multiplyScalar(6)),.25,1.2,2.5,'#ffffff',1);
+ for(let i=0;i<8;i++)spawn('smoke',m.clone(),rv(1.5,1.5,1.5),2.2,1,2,new THREE.Color('#d8d3c8'),.7);
+ boomLight.position.copy(m);boomLight.intensity=70;sCannon();shake=Math.max(shake,.5);flash(.25);
+ const err=Math.max(Math.abs(o1),Math.abs(o2));const q=err<=1?2:err<=2.2?1:0;
+ const d=F.c.clone().sub(SUMMIT).setY(0).normalize(),sd=new THREE.Vector3(d.z,0,-d.x);const k=q===2?1.2:q===1?4:7.5;
+ const tgt=F.c.clone().addScaledVector(sd,clamp(o1,-4,4)*k).addScaledVector(d,clamp(o2,-4,4)*k);tgt.y=H(tgt.x,tgt.z)+.3;
+ const shell=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),new THREE.MeshStandardMaterial({color:'#222'}));shell.position.copy(m);scene.add(shell);shells.push({o:shell,a:m.clone(),b:tgt,t:0,dur:1.8,q,f:S.ft});
+ setTimeout(()=>sWhistle(1.0),600)}
+function updateShells(dt){for(let i=shells.length-1;i>=0;i--){const s=shells[i];s.t+=dt/s.dur;const k=Math.min(1,s.t);s.o.position.lerpVectors(s.a,s.b,k);s.o.position.y+=Math.sin(k*Math.PI)*16;
+ if(Math.random()<.8)spawn('trail',s.o.position.clone(),new THREE.Vector3(0,.3,0),1.2,.5,0,new THREE.Color('#e9e4da'),.6);
+ if(k>=1){scene.remove(s.o);shells.splice(i,1);hit(s)}}}
+function blow(p,from,power){p.v=p.m.position.clone().sub(from).setY(0).normalize().multiplyScalar(6+Math.random()*8*power).add(new THREE.Vector3(0,9+Math.random()*9*power,0));p.av=new THREE.Vector3(Math.random()*4,Math.random()*4,Math.random()*4)}
+function hit(s){const pt=s.b,fi=s.f,F=FORTS[fi];explode(pt,s.q?1.6:1.1,camera.position.distanceTo(pt)*.6);flash(.15);
+ if(s.q)for(const p of fortParts){if(p.v||p.f!==fi)continue;if(p.m.position.distanceTo(pt)<(s.q===2?(p.big?4.5:6):3))blow(p,pt,1)}
+ const dmg=s.q===2?Math.round(40+Math.min(S.pullers,14)*1.5):s.q===1?16:0;const pts=s.q===2?40:s.q===1?15:0;const add=Math.max(0,Math.min(pts,400-S.fireBonus));S.fireBonus+=add;S.score+=add;hud();
+ S.fhp[fi]=Math.max(0,S.fhp[fi]-dmg);$('hpBar').style.width=S.fhp[fi]+'%';
+ const above=()=>F.c.clone().add(new THREE.Vector3(0,9,0));
+ if(s.q===2){tag3d('TRÚNG ĐÍCH! +'+add,above,1.6);$('fireSub').textContent='Trúng đích! Cứ điểm '+F.name+' còn '+S.fhp[fi]+'% sức chống cự'}
+ else if(s.q===1){tag3d('TRÚNG GẦN +'+add,above,1.6);$('fireSub').textContent='Đạn rơi gần mục tiêu, chỉnh lại cho chính xác hơn!'}
+ else{tag3d('TRƯỢT!',above,1.4,'bad');$('fireSub').textContent='Trượt mục tiêu! Canh kim vào giữa ô xanh.'}
+ if(S.fhp[fi]<=0&&S.stage==='fire')fortDown(fi);else if(S.stage==='fire')setTimeout(startAim,800)}
+function updateFort(dt){for(const p of fortParts){if(!p.v||p.settled)continue;p.v.y-=18*dt;p.m.position.addScaledVector(p.v,dt);p.m.rotation.x+=p.av.x*dt;p.m.rotation.y+=p.av.y*dt;p.m.rotation.z+=p.av.z*dt;const gy=H(p.m.position.x,p.m.position.z);if(p.m.position.y<gy-.3){p.m.position.y=gy-.3;p.settled=true}}}
+function fortDown(fi){const F=FORTS[fi];S.aim={ph:'fly'};$('fireBtn').disabled=true;$('fireSub').textContent='Cứ điểm '+F.name+' đã bị tiêu diệt!';
+ for(let i=0;i<6;i++)setTimeout(()=>{const a=Math.random()*Math.PI*2,r=Math.random()*8;const pt=F.c.clone().add(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r));pt.y=H(pt.x,pt.z);explode(pt,1.6,45);for(const p of fortParts)if(!p.v&&p.f===fi&&p.m.position.distanceTo(pt)<8)blow(p,pt,1.3)},i*240);
+ setTimeout(()=>{for(const p of fortParts)if(!p.v&&p.f===fi)blow(p,F.c,1.1);for(let i=0;i<14;i++)spawn('smoke',F.c.clone().add(rv(12,2,12)),new THREE.Vector3(0,2+Math.random()*2,0),7+Math.random()*4,4,4,new THREE.Color('#3a3530'),.75);addSmoker(F.c,40)},1500);
+ tag3d('ĐÃ TIÊU DIỆT '+F.name.toUpperCase()+'!',()=>F.c.clone().add(new THREE.Vector3(0,10,0)),2.6);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.12),600+i*140));
+ setTimeout(()=>{S.ft++;if(S.ft>=FORTS.length)finale();else{toast('Chuyển mục tiêu: cứ điểm '+FORTS[S.ft].name);startAim()}},2600)}
+function finale(){S.stage='finale';$('fire').hidden=true;S.tEnd=performance.now();const F=FORTS[FORTS.length-1];
+ vFlag.position.set(F.c.x,F.c.y-6.6,F.c.z);vFlag.visible=true;vFlag.userData.rise=0;
+ setTimeout(()=>{celebrate=true;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.35,'triangle',.14),i*160))},600);
+ setTimeout(win,4600)}
+function updateVFlag(dt){if(!vFlag.visible)return;const F=FORTS[FORTS.length-1];vFlag.userData.rise=Math.min(1,(vFlag.userData.rise||0)+dt/2.2);vFlag.position.y=F.c.y-6.6+sstep(vFlag.userData.rise)*6.6}
+
+/* ---------- UI flow ---------- */
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function hud(){const p=inFire()?100:Math.min(100,S.pos);$('bar').style.width=p.toFixed(1)+'%';$('pct').textContent=Math.round(p)+'%';$('nPull').textContent=S.pullers;$('nQ').textContent=Math.min(S.qi,NQ)+'/'+NQ;$('nScore').textContent=S.score;
+ const f=$('forces');f.textContent='';if(S.g)for(const k of FORCE_KEYS){if(!S.g[k])continue;const e=document.createElement('span');e.style.setProperty('--pc',GROUPS[k].shirt);e.textContent=GROUPS[k].n+' '+S.g[k];f.append(e)}f.hidden=!f.children.length}
+const tags=[];
+function tag3d(text,get,dur,cls=''){const e=document.createElement('div');e.className='tag3d '+cls;e.textContent=text;$('app').append(e);tags.push({e,get,life:dur,max:dur})}
+function updateTags(dt){if(!tags.length)return;camera.updateMatrixWorld();const w=innerWidth,h=innerHeight;
+ for(let i=tags.length-1;i>=0;i--){const g=tags[i];g.life-=dt;if(g.life<=0){g.e.remove();tags.splice(i,1);continue}
+  const p=g.get().project(camera);const k=1-g.life/g.max;if(p.z>1){g.e.style.opacity=0;continue}
+  g.e.style.left=((p.x+1)/2*w).toFixed(1)+'px';g.e.style.top=((1-p.y)/2*h-k*26).toFixed(1)+'px';g.e.style.opacity=Math.min(1,g.life/.4,k*10).toFixed(2)}}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function show(id){for(const k of['intro','quiz','pull','ev','inter','arrive','fire','win'])$(k).hidden=k!==id}
+function resetWorld(){while(people.length>1){const p=people.pop();scene.remove(p.root)}for(const p of extras)scene.remove(p.root);extras.length=0;vFlag.visible=false;fireDir=null;fordTilt=0;waterK=0;nightK=0;flareOn=0;$('evDrop').textContent='';document.querySelectorAll('.combo').forEach(e=>e.remove());for(const g of tags)g.e.remove();tags.length=0;slideT=0;heaveT=0;duckT=0;E=null;PL=null;plane.visible=false;rainK=0;camoK=0;skyK=0;if(people[0]){people[0].fallT=0;people[0].jumpT=0}shown=0;celebrate=false;flagRise=0;recoilT=0;
+ for(const p of fortParts){p.v=null;p.settled=false;p.av=null;p.settled=false;p.m.position.copy(p.home);p.m.rotation.copy(p.rot)}
+ for(const f of FXL)scene.remove(f.o);FXL.length=0;smokers.length=0;for(const s of shells)scene.remove(s.o);shells.length=0}
+const STAGE_LAB=['Chặng 1/3 · Kéo pháo vào trận địa','Chặng 2/3 · Kéo pháo ra, theo đường ven suối','Chặng 3/3 · Vượt đèo vào trận địa mới'];
+const INTER=[
+ {ey:'Ngày 26/1/1954 · Chặng 2/3',h:'Lệnh kéo pháo ra',
+  p:'Pháo vừa vào trận địa thì Đại tướng Võ Nguyên Giáp quyết định hoãn trận đánh, chuyển phương châm từ “đánh nhanh giải quyết nhanh” sang “đánh chắc tiến chắc”, vì nhiều trận địa còn nằm trên vùng trống trải, dễ bị địch quan sát. Mệnh lệnh mới: kéo pháo ra, về nơi tập kết. Quân lệnh như sơn, cả đội lại nối dây, đưa pháo ra theo con đường ven suối.',
+  q:'“Đoàn kết là một lực lượng vô địch của chúng ta để khắc phục khó khăn, giành lấy thắng lợi.” — Hồ Chí Minh',go:'Bắt đầu chặng 2: Kéo pháo ra'},
+ {ey:'Tháng 2 – tháng 3/1954 · Chặng 3/3',h:'Kéo pháo vào trận địa mới',
+  p:'Trên đường kéo pháo ra, rạng sáng 1/2/1954, khi khẩu pháo cao xạ 37 ly bị tuột dốc, anh Tô Vĩnh Diện đã lấy thân mình chèn pháo. Sau đó công binh mở thêm đường mới, xây hầm pháo kiên cố trên sườn núi bao quanh lòng chảo. Giờ là lúc đưa pháo vượt đèo, vào vị trí mới theo cách “lên cao, vào gần, bắn thẳng”.',
+  q:'“Lực lượng toàn dân là lực lượng vĩ đại hơn hết. Không ai thắng được lực lượng đó.” — Hồ Chí Minh',go:'Bắt đầu chặng 3: Vượt đèo'}];
+function setStageLabel(){$('pctLab').textContent=STAGE_LAB[Math.min(S.st||0,2)]}
+function start(){resetWorld();
+ const pick=shuffle(QB.map((q,i)=>i)).slice(0,NQ);const stEv=pickEvents();
+ S={stage:'quiz',qi:0,st:0,stQ:0,pullers:1,pos:0,right:0,score:0,order:pick.map(i=>({i,perm:shuffle([0,1,2,3])})),lastTap:0,pullEnd:0,pullSec:PULL_SEC,final:false,
+  stEv,stEvDone:[0,0,0],evs:stEv.flat(),evNext:0,evOk:0,qStart:0,qTime:QSEC,t0:performance.now(),ft:0,fhp:[100,100,100],fireBonus:0,shots:0,aim:null,
+  g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0},hints:0,c1:false,c2:false};
+ $('who').textContent=P.name+' · '+P.id;$('hpBar').style.width='100%';setStageLabel();hud();askQ()}
+const quotaEnd=()=>Math.min(NQ,PER_ST*(S.st+1));
+function dueEvent(){const list=S.stEv[S.st]||[],n=S.stEvDone[S.st]||0;if(n>=list.length)return null;if(S.qi>=quotaEnd()||S.stQ>=(n+1)*2)return list[n];return null}
+function askQ(){const ev=dueEvent();if(ev){S.stEvDone[S.st]++;S.evNext++;runEvent(ev,askQ);return}
+ if(S.qi>=quotaEnd()){finalPush();return}
+ S.stage='quiz';hud();show('quiz');const it=S.order[S.qi],q=QB[it.i];
+ $('qno').textContent='Câu '+(S.qi+1)+'/'+NQ+' · Chặng '+(S.st+1);$('qtext').textContent=q.q;$('fb').hidden=true;$('picks').hidden=true;$('next').hidden=false;
+ const box=$('opts');box.textContent='';it.perm.forEach((oi,k)=>{const b=document.createElement('button');b.className='opt';b.dataset.oi=oi;const tag=document.createElement('b');tag.textContent='ABCD'[k];const sp=document.createElement('span');sp.textContent=q.o[oi];b.append(tag,sp);b.onclick=()=>answer(b);box.append(b)});
+ S.qTime=QSEC+Math.min(12,3*S.g.nu);updHint();S.qStart=performance.now()}
+function updHint(){const b=$('hintBtn');b.hidden=!(S.hints>0)||S.stage!=='quiz';b.textContent='Gợi ý ('+S.hints+')'}
+$('hintBtn').onclick=()=>{if(S.hints<=0||S.stage!=='quiz'||!$('fb').hidden)return;const wrong=[...$('opts').children].filter(b=>b.dataset.oi!=='0'&&!b.disabled);if(wrong.length<=1)return;
+ const b=wrong[Math.floor(Math.random()*wrong.length)];b.disabled=true;b.classList.add('gone');S.hints--;updHint();beep(740,.1,'triangle',.08)};
+function answer(btn){if(S.stage!=='quiz'||!$('fb').hidden)return;const it=S.order[S.qi],q=QB[it.i];const ok=!!btn&&btn.dataset.oi==='0';
+ const left=Math.max(0,S.qTime-(performance.now()-S.qStart)/1000);
+ for(const b of $('opts').children){b.disabled=true;if(b.dataset.oi==='0')b.classList.add('ok')}
+ if(btn&&!ok)btn.classList.add('bad');S.qi++;S.stQ++;
+ const gain=ok?100+Math.round(50*left/S.qTime):0;S.score+=gain;$('hintBtn').hidden=true;
+ const t=$('fbtext');t.textContent='';const st=document.createElement('strong');st.style.color=ok?'var(--ok)':'var(--bad)';const pen=Math.max(2,5-S.g.cong);
+ st.textContent=ok?'Chính xác! +'+gain+' điểm. ':(btn?'Chưa đúng, pháo trôi lùi '+pen+'%! ':'Hết giờ, pháo trôi lùi '+pen+'%! ');t.append(st,document.createTextNode(q.e));
+ $('fb').hidden=false;
+ if(ok){S.right++;beep(660,.15);setTimeout(()=>beep(880,.25),120);buildPicks()}
+ else{slideBack(pen);beep(140,.4,'sawtooth',.12);$('picks').hidden=true;$('next').hidden=false;$('next').textContent=S.qi>=quotaEnd()?'Tiếp tục':'Câu tiếp theo';$('next').onclick=askQ}
+ requestAnimationFrame(()=>$('fb').scrollIntoView({block:'nearest'}));hud()}
+function buildPicks(){const box=$('picks');box.textContent='';box.hidden=false;$('next').hidden=true;
+ const h=document.createElement('p');h.className='pickh';h.textContent='Chọn lực lượng tham gia kéo pháo (phím 1–3):';box.append(h);
+ const row=document.createElement('div');row.className='pickrow';box.append(row);
+ shuffle(FORCE_KEYS.slice()).slice(0,3).forEach((k,i)=>{const G=GROUPS[k];const b=document.createElement('button');b.className='pick';b.dataset.k=k;b.style.setProperty('--pc',G.shirt);
+  const n=document.createElement('b');n.textContent=(i+1)+'. '+G.n;const d=document.createElement('span');d.textContent=G.short;const c=document.createElement('small');c.textContent='Đang có: '+S.g[k];b.title=G.buff;b.append(n,d,c);b.onclick=()=>choosePick(k);row.append(b)})}
+function choosePick(k){if($('picks').hidden||S.stage!=='quiz')return;$('picks').hidden=true;addPuller(k);$('next').hidden=false;$('next').textContent='Kéo pháo!';$('next').onclick=startPull;$('next').focus({preventScroll:true})}
+function appearFX(pos){const g=pos.clone();g.y+=.1;fxMesh('ring',ringGeo,g,'#F6C342',.5,3.4,1,.95);fxMesh('ring',ringGeo,g,'#FFF3C4',.3,2,.6,.8);fxMesh('beam',beamGeo,pos,'#FFD66B',1,0,.9,.55);
+ for(let i=0;i<10;i++)spawn('smoke',pos.clone().add(rv(1.4,.4,1.4)),rv(3,1.6,3),1.1+Math.random()*.6,.5+Math.random()*.4,1,dustCol,.6);
+ for(let i=0;i<9;i++)spawn('fire',pos.clone().add(rv(.9,.6,.9)),new THREE.Vector3((Math.random()-.5)*1.5,2.5+Math.random()*3,(Math.random()-.5)*1.5),.7,.4,.05,'#ffffff',1)}
+function grabFX(pos){const g=pos.clone();g.y+=.08;fxMesh('ring',ringGeo,g,'#F6C342',.3,1.6,.5,.8);for(let i=0;i<6;i++)spawn('smoke',pos.clone().add(new THREE.Vector3(0,.15,0)),rv(2.4,.6,2.4),.8,.35,.7,dustCol,.6);beep(392,.09,'square',.06);setTimeout(()=>beep(523,.12,'square',.06),90)}
+function slideBack(n=5,label){S.pos=Math.max(0,S.pos-n);slideT=1.7;heaveT=0;shake=.7;noise(1.3,700,.28);noise(.5,2400,.08,'bandpass',.1);
+ const up=people.filter(p=>p.spawn>=1&&p.fallT<=0);if(up.length){const v=up[Math.floor(Math.random()*up.length)];v.fallT=1.8;thump(110,.25,.35,.35)}
+ tag3d(label||('TUỘT DỐC! −'+n+'%'),()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.9,'bad')}
+function comboMsg(h,sub){const e=document.createElement('div');e.className='combo';const b=document.createElement('b');b.textContent=h;const s2=document.createElement('span');s2.textContent=sub;e.append(b,s2);$('app').append(e);setTimeout(()=>e.remove(),3600);
+ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.12),i*120));heaveT=1}
+function addPuller(gk){S.pullers++;S.g[gk]++;if(gk==='tri')S.hints++;const G=GROUPS[gk];
+ if(people.length>=MAX_P){heaveT=.8;tag3d('+1 '+G.n.toUpperCase(),()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.8)}
+ else{const p=makePerson(gk);const cz=curZ();const z=cz+3+people.length*1.35;const pp=pathPt(z);const s=people.length%2?1:-1;const d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();p.from.copy(pp).addScaledVector(nrm,s*7);p.from.y=H(p.from.x,p.from.z);p.root.position.copy(p.from);p.pop=0;p.root.scale.setScalar(.001);people.push(p);appearFX(p.from);tag3d('+1 '+G.n.toUpperCase(),()=>p.root.position.clone().add(new THREE.Vector3(0,2.1,0)),2.5)}
+ toast(G.n+': '+G.short);
+ if(!S.c1&&S.g.cong&&S.g.nong&&S.g.tri){S.c1=true;S.score+=150;S.pos=Math.min(99,S.pos+3);setTimeout(()=>comboMsg('LIÊN MINH CÔNG – NÔNG – TRÍ THỨC','Nền tảng của khối đại đoàn kết toàn dân tộc · +150 điểm'),500)}
+ if(!S.c2&&FORCE_KEYS.every(k=>S.g[k]>0)){S.c2=true;S.score+=200;setTimeout(()=>comboMsg('TOÀN DÂN ĐOÀN KẾT','Đủ 6 lực lượng cùng kéo pháo · +200 điểm'),S.c1?4000:500)}
+ hud()}
+const effPull=()=>Math.min(S.pullers+.5*S.g.nong,18);
+function startPull(){S.stage='pull';show('pull');$('pullMsg').textContent='CẢ LỚP CÙNG KÉO!';S.pullSec=PULL_SEC+Math.min(4,S.g.dancong);
+ $('pullSub').textContent=S.pullers+' người trên dây · sức kéo ×'+effPull().toLocaleString('vi-VN')+' · '+S.pullSec+' giây';S.pullEnd=performance.now()+S.pullSec*1000}
+function finalPush(){S.final=true;S.stage='pull';show('pull');$('pullMsg').textContent=S.st<NST-1?'DỒN SỨC VỀ CUỐI CHẶNG!':'DỒN SỨC LẦN CUỐI!';$('pullSub').textContent=S.st<NST-1?'Kéo đến khi pháo tới cuối chặng '+(S.st+1):'Kéo đến khi pháo lên đỉnh, vào trận địa';S.pullEnd=Infinity}
+function tap(){if(S.stage!=='pull')return;const now=performance.now();if(now-S.lastTap<85)return;S.lastTap=now;
+ const mult=S.final&&S.qi>=NQ?2:1;S.pos=Math.min(100,S.pos+STEPS[S.st]*effPull()*mult);hud();beep(220+S.pullers*12,.06,'square',.05);
+ const b=$('pullBtn');b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),70);
+ if(Math.random()<.35){const e=document.createElement('div');e.className='pop';e.textContent='HÒ DÔ!';e.style.left=(20+Math.random()*60)+'%';e.style.top=(35+Math.random()*25)+'%';$('app').append(e);setTimeout(()=>e.remove(),800)}
+ if(S.pos>=100)stageDone()}
+function endPull(){if(S.stage!=='pull')return;S.stage='wait';show('none');toast('Hết giờ! Chặng '+(S.st+1)+': pháo đã đi '+Math.round(S.pos)+'% đường');setTimeout(askQ,1400)}
+function stageDone(){if(S.stage!=='pull')return;S.final=false;
+ if(S.st>=NST-1){arrive();return}
+ S.stage='inter';const I=INTER[S.st];$('iEy').textContent=I.ey;$('iH').textContent=I.h;$('iP').textContent=I.p;$('iQ').textContent=I.q;$('iGo').textContent=I.go;show('inter');hud();
+ [392,523,659].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.1),i*140))}
+$('iGo').onclick=()=>{if(S.stage!=='inter')return;S.st++;S.pos=0;shown=0;S.stQ=0;setStageLabel();hud();askQ()};
+function arrive(){S.stage='arrive';show('arrive');hud();toast('Pháo đã vào trận địa mới!')}
+function toFire(){S.stage='fire';show('fire');S.ft=0;S.fhp=[100,100,100];startAim()}
+async function win(){S.stage='win';show('win');const secs=((S.tEnd||performance.now())-S.t0)/1000;
+ $('wWho').textContent=P.name+' · '+P.id;$('wScore').textContent=S.score;$('wRight').textContent=S.right+'/'+NQ;$('wPull').textContent=S.pullers;$('wTime').textContent=fmtT(secs);$('wEv').textContent=(S.evOk||0)+'/'+((S.evs||[]).length);
+ const rec={name:P.name,mssv:P.id,score:S.score,right:S.right,total:NQ,forces:Object.values(S.g).reduce((a,b)=>a+b,0),secs:Math.round(secs),shots:S.shots,events:S.evOk||0,at:new Date().toISOString()};
+ $('wSaved').textContent='Đang lưu điểm…';const ok=await saveRec(rec);setTimeout(()=>{if(S.stage==='win'&&$('board').hidden&&$('podium').hidden)openPodium(P.id)},3200);
+ $('wSaved').textContent=ok==='api'?'Đã gửi điểm lên bảng xếp hạng chung.':ok==='db'?'Đã lưu điểm vào bảng điểm.':ok==='local'?'Đã lưu điểm trên máy này (chưa lưu được lên bảng điểm chung).':'Chưa lưu được điểm.'}
+
+/* ---------- scores: each player sees only their own; the full board is owner-only behind a PIN ---------- */
+let DB=null,USER=null,isOwner=false,DL=null,dbReady=false,unlocked=false,mode='me',meId='',rows=[],unsub=null;
+const LKEY='kp_scores_v1';
+const localRows=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}};
+const saveLocal=rec=>{try{const a=localRows();a.push({...rec,id:'l'+Date.now()});localStorage.setItem(LKEY,JSON.stringify(a.slice(-500)));return true}catch(e){return false}};
+const SCORE_API=String(window.KP_SCORE_API||'').trim();const USE_API=!!(GAS||SCORE_API);
+async function apiCall(body){if(GAS){const j=await gasCall(body?'saveScore':'getBoard',body?JSON.stringify(body):undefined);if(!j||!j.ok)throw new Error((j&&j.error)||'api');return Array.isArray(j.board)?j.board:[]}const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+ try{const r=await fetch(SCORE_API+(body?'':(SCORE_API.includes('?')?'&':'?')+'api=board&t='+Date.now()),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal}:{cache:'no-store',signal:ctl.signal});const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.error)||'api');return Array.isArray(j.board)?j.board:[]}finally{clearTimeout(tm)}}
+let apiBoardCache=null;
+async function saveRec(rec){let r='';if(USE_API){try{apiBoardCache=await apiCall(rec);r='api'}catch(e){}}if(!r&&DB){try{await DB.collection('plays').add(rec);r='db'}catch(e){}}if(saveLocal(rec)&&!r)r='local';return r}
+(async()=>{try{const c=window.claude;if(c&&c.use){[DB,USER,DL]=await Promise.all([c.use('db'),c.use('user'),c.use('downloads')]);isOwner=USER?((await USER.isOwner())??false):false}}catch(e){DB=null}finally{dbReady=true;$('adminBoard').hidden=!(isOwner&&DB)}})();
+const fmtAt=x=>x?new Date(x).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
+function setHead(cols){const tr=document.createElement('tr');cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.append(th)});$('bHead').textContent='';$('bHead').append(tr)}
+async function openMine(id){mode='me';meId=id;if(unsub){unsub();unsub=null}$('board').hidden=false;$('csv').hidden=true;$('bTitle').textContent='Điểm của tôi';
+ let r=localRows().filter(x=>String(x.mssv).toUpperCase()===id);
+ if(!r.length&&DB&&isOwner){try{const s=await DB.collection('plays').where('mssv','==',id).limit(200).get();r=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}}
+ rows=r;renderBoard()}
+function openAll(){mode='all';$('board').hidden=false;$('bTitle').textContent='Bảng điểm chung';$('csv').hidden=!DL;
+ if(!DB){rows=localRows();renderBoard();return}
+ if(unsub)return;$('bNote').textContent='Đang tải…';const timer=setTimeout(()=>{$('bNote').textContent='Bảng điểm tải chậm, thử mở lại sau.'},10000);
+ unsub=DB.collection('plays').orderBy('score','desc').limit(500).onSnapshot(s=>{clearTimeout(timer);rows=s.docs.map(d=>({id:d.id,...d.data()}));if(mode==='all')renderBoard()},e=>{clearTimeout(timer);$('bNote').textContent='Không tải được bảng điểm.';unsub=null})}
+const sorted=()=>rows.slice().sort((a,b)=>(b.score||0)-(a.score||0)||(a.secs||0)-(b.secs||0));
+function renderBoard(){const tb=$('bRows');tb.textContent='';
+ if(mode==='me'){setHead(['Lần','Điểm','Đúng','Thời gian','Lúc chơi']);const r=rows.slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const best=r.reduce((m,x)=>Math.max(m,x.score||0),0);$('bNote').textContent=r.length?(r[0].name||'')+' · '+meId+' · '+r.length+' lượt · điểm cao nhất '+best:'Chưa có lượt chơi nào của MSSV '+meId+' trên máy này.';
+  r.forEach((x,i)=>{const tr=document.createElement('tr');if((x.score||0)===best&&best>0)tr.className='top';[i+1,x.score??0,(x.right??0)+'/'+(x.total??NQ),fmtT(x.secs||0),fmtAt(x.at)].forEach((v,k)=>{const td=document.createElement('td');td.textContent=String(v);if(k<4)td.className='n';tr.append(td)});tb.append(tr)});return}
+ setHead(['#','Họ và tên','MSSV','Điểm','Đúng','Thời gian','Lúc chơi','']);const r=sorted();
+ $('bNote').textContent=r.length?r.length+' lượt chơi · chỉ bạn xem được bảng này':'Chưa có lượt chơi nào.';
+ r.forEach((x,i)=>{const tr=document.createElement('tr');if(i<3)tr.className='top';
+  [i+1,x.name||'',x.mssv||'',x.score??0,(x.right??0)+'/'+(x.total??NQ),fmtT(x.secs||0),fmtAt(x.at)].forEach((v,k)=>{const td=document.createElement('td');td.textContent=String(v);if(k===0||k===3||k===4||k===5)td.className='n';tr.append(td)});
+  const td=document.createElement('td');if(DB&&x.id&&!String(x.id).startsWith('l')){const b=document.createElement('button');b.className='del';b.textContent='Xóa';b.onclick=async()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Chắc chắn?';return}b.disabled=true;try{await DB.doc('plays/'+x.id).delete()}catch(e){b.textContent='Lỗi'}};td.append(b)}tr.append(td);tb.append(tr)})}
+function closeBoard(){$('board').hidden=true;if(mode==='all'){unlocked=false;if(unsub){unsub();unsub=null}}}
+$('csv').onclick=async()=>{if(!DL||mode!=='all')return;const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Hạng','Họ và tên','MSSV','Điểm','Câu đúng','Tổng câu','Thời gian (giây)','Số phát bắn','Lúc chơi'].map(esc).join(',')];sorted().forEach((x,i)=>lines.push([i+1,x.name,x.mssv,x.score,x.right,x.total,x.secs,x.shots,x.at].map(esc).join(',')));
+ try{await DL.save({filename:'bang-diem-keo-phao.csv',data:'﻿'+lines.join('\n')})}catch(e){toast('Chưa tải được file')}};
+/* PIN gate for the full board */
+async function hashPin(p){const s='kp-pin:'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return 'x'+h}}
+let pinHash=null,pinLoaded=false;
+async function openPin(){if(!(isOwner&&DB))return;$('pinCard').hidden=false;$('pinErr').textContent='';$('pinIn').value='';$('pinMsg').textContent='Đang kiểm tra…';
+ if(!pinLoaded){try{const d=await DB.doc('config/admin').get();pinHash=d.exists?(d.data().pinHash||null):null;pinLoaded=true}catch(e){$('pinMsg').textContent='Không kết nối được, thử lại sau.';return}}
+ $('pinMsg').textContent=pinHash?'Nhập mã PIN để xem bảng điểm chung.':'Lần đầu: đặt mã PIN (4–8 chữ số) để chỉ bạn mở được bảng điểm chung.';$('pinIn').focus()}
+$('pinForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('pinIn').value.trim();if(!/^\d{4,8}$/.test(v)){$('pinErr').textContent='Mã PIN gồm 4–8 chữ số.';return}
+ const h=await hashPin(v);
+ if(!pinHash){try{await DB.doc('config/admin').set({pinHash:h,setAt:new Date().toISOString()});pinHash=h}catch(err){$('pinErr').textContent='Chưa lưu được mã PIN.';return}}
+ else if(h!==pinHash){$('pinErr').textContent='Sai mã PIN.';$('pinIn').value='';return}
+ unlocked=true;$('pinCard').hidden=true;openAll()});
+$('pinCancel').onclick=()=>{$('pinCard').hidden=true};
+$('adminBoard').onclick=openPin;
+$('openBoard').onclick=()=>{const id=($('fId').value.trim()||P.id).toUpperCase().replace(/\s+/g,'');if(!/^[A-Z0-9]{5,12}$/.test(id)){$('err').textContent='Nhập MSSV để xem điểm của bạn.';$('fId').focus();return}$('err').textContent='';openMine(id)};
+$('winBoard').onclick=()=>openMine(P.id);$('closeBoard').onclick=closeBoard;
+/* top-3 podium: each student's best run, ranked by score then time */
+async function loadAll(){if(USE_API){try{const b=await apiCall(null);apiBoardCache=b;return {r:b,src:'api'}}catch(e){if(apiBoardCache)return {r:apiBoardCache,src:'api'}}}let r=null,src='local';if(DB&&isOwner){try{const s=await Promise.race([DB.collection('plays').orderBy('score','desc').limit(500).get(),new Promise((_,j)=>setTimeout(()=>j(0),8000))]);r=s.docs.map(d=>d.data());src='db'}catch(e){r=null}}if(!r)r=localRows();return {r,src}}
+function bestPer(r){const m=new Map();for(const x of r){const k=String(x.mssv||'').toUpperCase();if(!k)continue;const p=m.get(k);const better=!p||(x.score||0)>(p.score||0)||((x.score||0)===(p.score||0)&&(x.secs||1e9)<(p.secs||1e9));if(better)m.set(k,x)}
+ return [...m.values()].sort((a,b)=>(b.score||0)-(a.score||0)||(a.secs||1e9)-(b.secs||1e9))}
+function confetti(){const cs=['#F6C342','#D7261E','#FFFFFF','#6FB03A','#F29D38'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='confetti';e.style.left=(Math.random()*100)+'%';e.style.background=cs[i%cs.length];e.style.animationDuration=(2.2+Math.random()*2.2)+'s';e.style.animationDelay=(Math.random()*.9)+'s';e.style.transform='rotate('+(Math.random()*180)+'deg)';$('app').append(e);setTimeout(()=>e.remove(),5500)}}
+let lbTimer=null,lbMe='',lbSig='';
+function renderTable(list,me){const tb=$('lbRows');tb.textContent='';let mine=null;
+ list.forEach((x,i)=>{const tr=document.createElement('tr');const isMe=me&&String(x.mssv).toUpperCase()===me;if(isMe){tr.className='me';mine=tr}else if(i<3)tr.className='top';
+  [[i+1,'rk'],[x.name||'—','nm2'],[x.mssv||'',''],[x.score??0,'n']].forEach(([v,c])=>{const td=document.createElement('td');td.textContent=String(v);if(c)td.className=c;tr.append(td)});tb.append(tr)});
+ if(!list.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=4;td.textContent='Chưa có ai chơi.';tr.append(td);tb.append(tr)}
+ return mine}
+async function refreshLB(){if($('podium').hidden){clearInterval(lbTimer);lbTimer=null;return}const {r}=await loadAll();if($('podium').hidden)return;const list=bestPer(r);const sig=list.map(x=>x.mssv+':'+x.score).join('|');if(sig===lbSig)return;lbSig=sig;drawLB(list,lbMe,'api',false)}
+async function openPodium(me){lbMe=me||'';$('podium').hidden=false;$('pods').textContent='';$('myRank').textContent='';$('lbRows').textContent='';$('podNote').textContent='Đang tải bảng xếp hạng…';
+ const {r,src}=await loadAll();const list=bestPer(r);if($('podium').hidden)return;lbSig=list.map(x=>x.mssv+':'+x.score).join('|');drawLB(list,me,src,true);
+ if(src==='api'&&!lbTimer)lbTimer=setInterval(refreshLB,8000)}
+function drawLB(list,me,src,first){const box=$('pods');box.textContent='';$('myRank').textContent='';
+ const mk=(x,rank)=>{const d=document.createElement('div');d.className='pod r'+rank+(x?'':' empty')+(x&&me&&String(x.mssv).toUpperCase()===me?' me':'');
+  const md=document.createElement('div');md.className='medal';md.textContent=rank;const nm=document.createElement('div');nm.className='nm';nm.textContent=x?(x.name||'—'):'Còn trống';d.append(md,nm);
+  if(x){const id=document.createElement('div');id.className='id';id.textContent=x.mssv||'';const pt=document.createElement('div');pt.className='pts';pt.textContent=String(x.score??0);const sm=document.createElement('small');sm.textContent='điểm';pt.append(sm);
+   const mt=document.createElement('div');mt.className='meta';mt.textContent=(x.right??0)+'/'+(x.total??NQ)+' câu đúng · '+fmtT(x.secs||0);d.append(id,pt,mt)}
+  const st=document.createElement('div');st.className='step';st.textContent=rank;d.append(st);return d};
+ box.append(mk(list[1],2),mk(list[0],1),mk(list[2],3));if(!first)box.querySelectorAll('.pod').forEach(p=>p.style.animation='none'),box.querySelectorAll('.pod').forEach(p=>p.style.opacity=1);
+ const mine=renderTable(list,me);if(mine&&first)setTimeout(()=>{const w=$('lbWrap');w.scrollTop=Math.max(0,mine.offsetTop-w.clientHeight/2)},400);
+ if(me){const i=list.findIndex(x=>String(x.mssv).toUpperCase()===me);if(i>=0){const b=document.createElement('span');b.className='myrank';b.textContent=(list[i].name||me)+': hạng '+(i+1)+' / '+list.length+' người chơi';$('myRank').append(b)}}
+ $('podNote').textContent=list.length?(list.length+' người đã tham gia · tính lượt cao điểm nhất của mỗi MSSV, bằng điểm thì ai nhanh hơn xếp trên.'+(src==='api'?' Bảng tự cập nhật.':src==='db'?'':' Chỉ gồm các lượt chơi trên máy này.')):'Chưa có lượt chơi nào.';
+ if(list.length&&first){confetti();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,i===3?.5:.18,'triangle',.12),900+i*140))}}
+function closePodium(){$('podium').hidden=true;clearInterval(lbTimer);lbTimer=null;document.querySelectorAll('.confetti').forEach(e=>e.remove())}
+$('podClose').onclick=closePodium;$('winTop').onclick=()=>openPodium(P.id);$('openTop').onclick=()=>openPodium(($('fId').value.trim()||'').toUpperCase().replace(/\s+/g,''));
+
+/* ---------- events ---------- */
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim().replace(/\s+/g,' ');const id=$('fId').value.trim().toUpperCase().replace(/\s+/g,'');
+ if(n.length<2){$('err').textContent='Nhập họ và tên trước khi chơi.';$('fName').focus();return}
+ if(!/^[A-Z0-9]{5,12}$/.test(id)){$('err').textContent='MSSV gồm chữ và số, ví dụ SE123456.';$('fId').focus();return}
+ $('err').textContent='';P.name=n;P.id=id;ac();beep(440,.1);document.activeElement&&document.activeElement.blur();start()});
+$('toFire').onclick=toFire;
+$('nextPlayer').onclick=()=>{closeBoard();closePodium();P.name='';P.id='';S={...S,stage:'intro',st:0,pos:0,pullers:1,score:0,qi:0,g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0}};setStageLabel();resetWorld();hud();$('fName').value='';$('fId').value='';$('who').textContent='Đại đoàn kết · 1954';show('intro');$('fName').focus()};
+$('pullBtn').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+$('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
+const typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT';
+addEventListener('keyup',e=>{if(typing())return;if(e.code==='Space')e.preventDefault();if(S.stage==='event'){const k=evKey(e);if(k)evPress(k,false)}});
+addEventListener('keydown',e=>{if(typing())return;
+ if(S.stage==='event'){const k=evKey(e);if(k||e.code==='Space')e.preventDefault();if(k&&!e.repeat)evPress(k,true);return}
+ if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(S.stage==='pull')tap();else if(S.stage==='fire')fire();return}
+ if(S.stage==='quiz'&&!$('picks').hidden){const k='123'.indexOf(e.key);const bs=$('picks').querySelectorAll('.pick');if(k>=0&&bs[k]){e.preventDefault();bs[k].click()}return}
+ if(S.stage==='inter'&&e.key==='Enter'){e.preventDefault();$('iGo').click();return}
+ if(e.key==='Escape'&&!$('podium').hidden){closePodium();return}
+ if(e.key==='Escape'&&!$('board').hidden){closeBoard();return}
+ if(S.stage==='quiz'&&$('fb').hidden){const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());if(k>=0&&$('opts').children[k]&&!$('opts').children[k].disabled){e.preventDefault();answer($('opts').children[k])}}
+ else if(S.stage==='quiz'&&e.key==='Enter'&&document.activeElement!==$('next')){e.preventDefault();$('next').click()}
+ else if(S.stage==='arrive'&&e.key==='Enter'){e.preventDefault();toFire()}});
+
+/* ---------- mini events on the road: no question, only an action ---------- */
+const EV_INFO={
+ plane:{t:'MÁY BAY TRINH SÁT!',s:'GIỮ nút NGỤY TRANG (hoặc giữ Space) cho đầy thanh xanh trước khi máy bay bay tới. Thả tay là lá ngụy trang rơi.',dur:5},
+ rain:{t:'MƯA RỪNG, ĐƯỜNG TRƠN!',s:'Bấm LUÂN PHIÊN TRÁI – PHẢI (phím ← →) để bám chân. Bấm một bên hai lần là trượt.',dur:7},
+ shell:{t:'PHÁO ĐỊCH BẮN CHẶN!',s:'Nghe tiếng rít… Khi nút chuyển đỏ NẰM XUỐNG! thì bấm ngay (hoặc Space). Bấm sớm là lộ vị trí!',dur:5.5},
+ wedge:{t:'PHÁO TUỘT DỐC, CHÈN PHÁO!',s:'Như anh Tô Vĩnh Diện năm xưa, phải chèn pháo thật đúng lúc: bấm CHÈN (hoặc Space) khi kim trắng nằm trong ô xanh. Có 2 lần chèn.',dur:6.5},
+ ford:{t:'NƯỚC SUỐI DÂNG, PHÁO CHAO ĐẢO!',s:'Bấm ◀ / ▶ (phím ← →) để kéo kim về giữa ô xanh, giữ pháo thăng bằng cho tới khi đầy thanh dưới.',dur:9},
+ flare:{t:'ĐỊCH BẮN PHÁO SÁNG!',s:'Trời TỐI: bấm liên tục TIẾN LÊN (Space) để kéo pháo. Pháo sáng BÙNG LÊN: dừng tay ngay, bấm là bị lộ (lộ 2 lần là thất bại).',dur:10},
+ supply:{t:'DÂN CÔNG TIẾP TẾ!',s:'Bấm vào các gói gạo, đạn, thuốc đang rơi xuống để chuyển cho bộ đội (Space: hứng gói thấp nhất). Hứng đủ 8 gói.',dur:9}};
+const EV_PTS=80;
+let E=null,PL=null,camoK=0,rainK=0,skyK=0,waterK=0,nightK=0,flareOn=0,fordTilt=0;
+function pickEvents(){return [shuffle(['plane','rain','shell']).slice(0,2),shuffle(['wedge','ford']),shuffle(['flare','supply'])]}
+const evKey=e=>{if(!E)return null;if(E.type==='rain'||E.type==='ford'){if(e.code==='ArrowLeft'||e.code==='KeyA')return 'L';if(e.code==='ArrowRight'||e.code==='KeyD')return 'R';return null}return (e.code==='Space'||e.code==='Enter')?'main':null};
+const alarm=()=>{for(let i=0;i<3;i++){setTimeout(()=>beep(880,.12,'square',.07),i*300);setTimeout(()=>beep(620,.12,'square',.07),i*300+150)}};
+const sDrone=dur=>{const a=ac();if(!a||muted)return;const t=a.currentTime,end=t+dur+3;const f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=520;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.16,t+dur);g.gain.exponentialRampToValueAtTime(.001,end);f.connect(g).connect(master);
+ for(const b of[68,71.5]){const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(b*1.3,t+dur);o.frequency.linearRampToValueAtTime(b*.85,end);o.connect(f);o.start(t);o.stop(end)}};
+/* enemy plane, camouflage leaves, rain, flood water, parachute flare */
+const plane=new THREE.Group();{const m=new THREE.MeshStandardMaterial({color:'#5F6B72',roughness:.55,metalness:.25});const add=(g,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;plane.add(o);return o};
+ const body=add(new THREE.CylinderGeometry(.5,.28,7,12),0,0,0);body.rotation.x=Math.PI/2;add(new THREE.BoxGeometry(11,.14,1.5),0,0,.6);add(new THREE.BoxGeometry(3.4,.1,.9),0,.1,-3.1);add(new THREE.BoxGeometry(.12,1.3,.9),0,.65,-3.1);
+ for(const x of[-2.4,2.4]){const n=add(new THREE.CylinderGeometry(.32,.36,1.6,10),x,-.1,1.1);n.rotation.x=Math.PI/2}
+ plane.visible=false;scene.add(plane)}
+const camo=new THREE.Group();{const g=new THREE.IcosahedronGeometry(.55,0);const ms=['#4E7A28','#5F8E31','#3F6A22'].map(c=>new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.9}));
+ for(let i=0;i<16;i++){const o=new THREE.Mesh(g,ms[i%3]);o.position.set((Math.random()-.5)*2.6,.5+Math.random()*1.1,-2.2+Math.random()*4);o.rotation.set(Math.random()*3,Math.random()*3,0);o.userData.s=.7+Math.random()*.6;o.castShadow=true;camo.add(o)}
+ camo.visible=false;cannon.add(camo)}
+const RN=1700,rainGeo=new THREE.BufferGeometry(),rainArr=new Float32Array(RN*6);
+for(let i=0;i<RN;i++){const x=(Math.random()-.5)*44,y=Math.random()*36,z=(Math.random()-.5)*44;rainArr.set([x,y,z,x+.3,y+2.2,z],i*6)}
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainArr,3));
+const rainMat=new THREE.LineBasicMaterial({color:'#F2F7FF',transparent:true,opacity:0,fog:false,depthWrite:false});const rain=new THREE.LineSegments(rainGeo,rainMat);rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+const wedgeGeo=new THREE.BoxGeometry(.5,.45,.8),wedgeMat=new THREE.MeshStandardMaterial({color:'#7A5532',roughness:1,flatShading:true});
+const fordWater=new THREE.Mesh(new THREE.CircleGeometry(8,36),new THREE.MeshStandardMaterial({color:'#5A8FAF',transparent:true,opacity:0,roughness:.15,metalness:.1,depthWrite:false}));fordWater.rotation.x=-Math.PI/2;fordWater.visible=false;scene.add(fordWater);
+const flareL=new THREE.PointLight('#FFF1C4',0,110,1.1);scene.add(flareL);
+const flareS=new THREE.Sprite(new THREE.SpriteMaterial({map:fireTex,color:'#ffffff',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,fog:false}));flareS.scale.setScalar(5);scene.add(flareS);
+function runEvent(type,cb){S.stage='event';const I=EV_INFO[type];const bonus=Math.min(4.5,1.5*S.g.dantoc);
+ E={type,phase:'brief',t:0,brief:3.2,dur:I.dur+bonus,prog:0,held:false,cb,tries:2,needle:type==='ford'?.5:0,ndir:1,v:0,zone:[0,0],last:'',sig:false,sigAt:1.3+Math.random()*2.3,sigT:0,acc:0,lit:false,litT:0,strikes:0,lastP:0,spawnT:0,caught:0};
+ $('evTag').textContent='SỰ CỐ '+S.evNext+'/'+S.evs.length+' · KHÔNG CẦN TRẢ LỜI, CHỈ CẦN THAO TÁC'+(bonus?' · +'+bonus.toLocaleString('vi-VN')+' giây nhờ đồng bào dẫn đường':'');
+ const m=$('evMsg');m.textContent=I.t;m.className='amsg';$('evSub').textContent=I.s;$('evBar').style.width='0%';
+ const gauge=type==='wedge'||type==='ford';$('evGauge').hidden=type==='shell'||type==='supply';$('evFill').hidden=gauge;$('evZone').hidden=$('evNeedle').hidden=!gauge;$('evFill').style.width='0%';
+ $('evProgWrap').hidden=type!=='ford';$('evProg').style.width='0%';$('evDrop').hidden=type!=='supply';$('evDrop').textContent='';
+ if(type==='wedge'){const a=.18+Math.random()*.5;E.zone=[a,a+.17];$('evZone').style.left=(a*100)+'%';$('evZone').style.width='17%';$('evNeedle').style.left='0%'}
+ if(type==='ford'){E.zone=[.38,.62];$('evZone').style.left='38%';$('evZone').style.width='24%';$('evNeedle').style.left='50%'}
+ const box=$('evBtns');box.textContent='';
+ const mk=(txt,id)=>{const b=document.createElement('button');b.className='bigbtn';b.textContent=txt;b.dataset.k=id;b.disabled=true;box.append(b);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();evPress(id,true)});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>evPress(id,false))};
+ if(type==='plane')mk('GIỮ ĐỂ NGỤY TRANG','main');else if(type==='wedge')mk('CHÈN PHÁO!','main');else if(type==='rain'||type==='ford'){mk('◀ TRÁI','L');mk('PHẢI ▶','R')}
+ else if(type==='flare')mk('TIẾN LÊN!','main');else if(type==='shell')mk('Chờ tiếng rít…','main');
+ show('ev');alarm();hud();
+ if(type==='rain'){thump(45,2.2,.5,.2);noise(2.4,220,.45,'lowpass',.2)}
+ if(type==='supply')spawnPorters()}
+const evBtn=k=>$('evBtns').querySelector('[data-k="'+k+'"]');
+const hitBtn=k=>{const b=evBtn(k);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),80)}};
+function evPress(k,down){if(!E)return;
+ if(E.phase!=='go'){return}
+ if(E.type==='plane'){E.held=down&&k==='main';return}
+ if(!down)return;hitBtn(k);
+ if(E.type==='wedge'){const n=E.needle;if(n>=E.zone[0]&&n<=E.zone[1]){placeWedges();evDone(true,'Đã chèn chặt bánh pháo, pháo đứng vững!')}
+  else{E.tries--;beep(150,.25,'sawtooth',.1);slideT=Math.max(slideT,.8);S.pos=Math.max(0,S.pos-1);hud();tag3d('TRƯỢT! −1%',()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.2,'bad');
+   if(E.tries<=0)evDone(false,'Chèn hụt cả hai lần, pháo trôi xuống dốc!');else $('evSub').textContent='Hụt rồi! Còn 1 lần chèn, canh kim vào ô xanh.'}}
+ else if(E.type==='rain'){if(k!==E.last){E.prog=Math.min(1,E.prog+.08);beep(k==='L'?300:360,.05,'square',.05);const v=people[Math.floor(Math.random()*people.length)];if(v){const fp=v.root.position.clone();fp.y+=.15;spawn('smoke',fp,rv(1,.6,1),.7,.3,.6,dustCol,.55)}}
+  else{E.prog=Math.max(0,E.prog-.06);beep(120,.12,'sawtooth',.08);shake=Math.max(shake,.25)}E.last=k}
+ else if(E.type==='ford'){E.v+=k==='L'?-.42:.42;beep(k==='L'?320:380,.05,'square',.05);for(let i=0;i<4;i++){const w=cannon.position.clone().add(rv(3,.2,3));w.y=fordWater.position.y+.1;spawn('smoke',w,rv(1.5,2.5,1.5),.7,.3,.6,new THREE.Color('#DDEFFA'),.7)}}
+ else if(E.type==='flare'){const now=performance.now();if(now-E.lastP<85)return;E.lastP=now;
+  if(E.lit){E.strikes++;E.prog=Math.max(0,E.prog-.15);shake=Math.max(shake,.4);beep(130,.3,'sawtooth',.1);tag3d('BỊ LỘ!',()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.2,'bad');const p=battleSpot(true);explode(p,.9);
+   if(E.strikes>=2)evDone(false,'Bị lộ hai lần, địch dồn pháo vào đội kéo!');else $('evSub').textContent='Bị lộ 1 lần! Pháo sáng bùng lên thì phải dừng tay.'}
+  else{E.prog=Math.min(1,E.prog+.055);beep(240,.05,'square',.05);heaveT=.3;if(E.prog>=1)evDone(true,'Lợi dụng bóng tối, cả đội đưa pháo qua được đoạn đường bị soi sáng!')}}
+ else if(E.type==='supply'){catchLowest()}
+ else if(E.type==='shell'){if(!E.sig)evDone(false,'Bấm sớm quá, địch phát hiện vị trí!');else{const ms=Math.round((E.t-E.sigT)*1000);duckT=1.6;evDone(true,'Nằm xuống kịp lúc! Phản xạ '+ms+' ms.')}}}
+/* supply drop: packages fall in the panel; catch them */
+const PKG=['Gạo','Đạn','Thuốc','Cơm nắm','Muối'];
+function dropPkg(){const box=$('evDrop');const b=document.createElement('button');b.className='pkg';b.type='button';b.textContent=PKG[Math.floor(Math.random()*PKG.length)];b.style.left=(4+Math.random()*78)+'%';b.style.animationDuration=(1.7+Math.random()*.6)+'s';
+ b.addEventListener('pointerdown',e=>{e.preventDefault();catchPkg(b)});b.addEventListener('animationend',()=>b.remove());box.append(b)}
+function catchPkg(b){if(!E||E.type!=='supply'||E.phase!=='go'||!b.isConnected)return;b.remove();E.caught++;E.prog=E.caught/8;$('evFill').style.width=Math.min(100,E.prog*100)+'%';beep(520+E.caught*30,.07,'triangle',.08);
+ const v=people[Math.floor(Math.random()*people.length)];if(v){const p=v.root.position.clone().add(new THREE.Vector3(0,3,0));spawn('debris',p,new THREE.Vector3(0,-2,0),1.2,.9,0)}
+ $('evMsg').textContent='DÂN CÔNG TIẾP TẾ! '+E.caught+'/8';if(E.caught>=8)evDone(true,'Đủ gạo, đạn, thuốc men. Có hậu phương vững chắc, tiền tuyến thêm sức mạnh!')}
+function catchLowest(){const box=$('evDrop');const r0=box.getBoundingClientRect();let best=null,by=-1;for(const b of box.children){const y=b.getBoundingClientRect().top-r0.top;if(y>r0.height*.3&&y>by){by=y;best=b}}if(best)catchPkg(best)}
+function spawnPorters(){for(let i=0;i<3;i++){const p=makePerson(i===1?'nu':'dancong');p.rope=false;const z=curZ()-6-i*2.2;const pp=pathPt(z),d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();p.from.copy(pp).addScaledVector(nrm,2.6+i*.4);p.to=pathPt(curZ()+3+i*2).addScaledVector(nrm,2.4+i*.4);p.k=0;p.root.position.copy(p.from);setAnim(p,'walk',1);extras.push(p)}}
+function updatePorters(dt){for(let i=extras.length-1;i>=0;i--){const p=extras[i];p.k=Math.min(1,(p.k||0)+dt/7);const pos=p.from.clone().lerp(p.to,p.k);pos.y=H(pos.x,pos.z);p.root.position.copy(pos);p.root.lookAt(p.to.x,pos.y,p.to.z);setAnim(p,p.k<1?'walk':'idle',1);
+ if(!E||E.type!=='supply'){p.fade=(p.fade||0)+dt;if(p.fade>2.5){scene.remove(p.root);extras.splice(i,1)}}}}
+function placeWedges(){const d=pathDir(curZ());const v=new THREE.Vector3();for(const w of wheels){w.getWorldPosition(v);v.addScaledVector(d,-.75);v.y=H(v.x,v.z)+.2;const o=new THREE.Mesh(wedgeGeo,wedgeMat);o.position.copy(v);o.lookAt(v.clone().add(d));o.castShadow=true;scene.add(o);FXL.push({o,kind:'prop',vel:new THREE.Vector3(),life:4,max:4})}
+ thump(170,.18,.6);noise(.12,900,.25)}
+function bombNear(n,dist){for(let i=0;i<n;i++)setTimeout(()=>{const cp=cannon.position,d=pathDir(curZ());const side=i%2?1:-1;const p=cp.clone().addScaledVector(new THREE.Vector3(d.z,0,-d.x),side*(dist+Math.random()*3)).addScaledVector(d,(Math.random()-.3)*8);p.y=H(p.x,p.z);explode(p,1.1);addSmoker(p,10)},i*260)}
+function evDone(ok,msg){if(!E||E.phase==='done')return;E.phase='done';E.held=false;E.lit=false;
+ $('evBtns').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.remove('alert')});$('evDrop').textContent='';
+ const m=$('evMsg');m.textContent=ok?'VƯỢT QUA! +'+EV_PTS+' điểm':'THẤT BẠI!';m.className='amsg '+(ok?'good':'bad');$('evSub').textContent=msg;
+ const above=()=>cannon.position.clone().add(new THREE.Vector3(0,3.4,0));
+ if(ok){S.evOk++;S.score+=EV_PTS;S.pos=Math.min(99,S.pos+2);heaveT=.9;tag3d('VƯỢT QUA! +2%',above,1.8);beep(660,.15);setTimeout(()=>beep(880,.25),130)}
+ else{const n=E.type==='wedge'||E.type==='supply'?3:5;
+  if(E.type==='shell'){const cp=cannon.position;const p=cp.clone().add(new THREE.Vector3((Math.random()<.5?-1:1)*5,0,2));p.y=H(p.x,p.z);explode(p,1.3);addSmoker(p,14);setTimeout(()=>slideBack(n),150)}
+  else if(E.type==='plane'||E.type==='flare'){bombNear(3,4.5);setTimeout(()=>slideBack(n),300)}
+  else if(E.type==='ford')slideBack(n,'PHÁO CHAO ĐẢO! −'+n+'%');
+  else if(E.type==='supply')slideBack(n,'THIẾU TIẾP TẾ! −'+n+'%');
+  else slideBack(n)}
+ if(PL)PL.hit=!ok;
+ if(E.type==='shell'&&ok)setTimeout(()=>{const p=battleSpot(true);explode(p,1.1);addSmoker(p,10)},350);
+ hud();const cb=E.cb;setTimeout(()=>{E=null;if(S.stage==='event')cb()},2600)}
+function updateEvent(dt){updatePorters(dt);
+ waterK+=((E&&E.type==='ford'?1:0)-waterK)*Math.min(1,dt*1.5);fordWater.visible=waterK>.02;if(fordWater.visible){fordWater.position.set(cannon.position.x,H(cannon.position.x,cannon.position.z)+.1+waterK*.42,cannon.position.z);fordWater.material.opacity=.72*waterK}
+ fordTilt+=((E&&E.type==='ford'&&E.phase!=='done'?(E.needle-.5)*.7:0)-fordTilt)*Math.min(1,dt*6);
+ nightK+=((E&&E.type==='flare'?1:0)-nightK)*Math.min(1,dt*1.4);flareOn+=((E&&E.type==='flare'&&E.lit?1:0)-flareOn)*Math.min(1,dt*7);
+ hemi.intensity=1.5*(1-.72*nightK)+.6*flareOn*nightK;sun.intensity=2.8*(1-.88*nightK);
+ if(nightK>.01){const d=pathDir(curZ());const fp=cannon.position.clone().addScaledVector(d,16).add(new THREE.Vector3(5,18-(E&&E.lit?E.litT*2.2:0),0));flareL.position.copy(fp);flareS.position.copy(fp);flareL.intensity=flareOn*nightK*260;flareS.material.opacity=flareOn*nightK}else{flareL.intensity=0;flareS.material.opacity=0}
+ $('dim').style.opacity=Math.max(rainK*.85,nightK*(.74-.58*flareOn)).toFixed(2);
+ if(!E)return;E.t+=dt;
+ if(E.phase==='brief'){$('evBar').style.width=Math.min(100,E.t/E.brief*100)+'%';
+  if(E.t>=E.brief){E.phase='go';E.t=0;$('evBtns').querySelectorAll('button').forEach(b=>b.disabled=false);beep(990,.15,'square',.08);
+   if(E.type==='plane'){sDrone(E.dur);PL={u:0,dur:E.dur,hit:null,dropped:false}}
+   if(E.type==='shell')$('evMsg').textContent='Chờ… đừng bấm vội!';
+   if(E.type==='flare'){E.lit=false;E.litT=0;E.next=1.4+Math.random()*1.2}}
+  return}
+ if(E.phase!=='go')return;
+ $('evBar').style.width=Math.max(0,(1-E.t/E.dur)*100)+'%';
+ if(E.type==='plane'){E.prog=clamp(E.prog+(E.held?dt/2.2:-dt/1.4),0,1);$('evFill').style.width=(E.prog*100)+'%';if(E.prog>=1)evDone(true,'Ngụy trang xong, máy bay bay qua không phát hiện ra pháo!')}
+ else if(E.type==='wedge'){E.needle+=E.ndir*dt/.8;if(E.needle>1){E.needle=1;E.ndir=-1}if(E.needle<0){E.needle=0;E.ndir=1}$('evNeedle').style.left=(E.needle*100)+'%';S.pos=Math.max(0,S.pos-dt*.45);slideT=Math.max(slideT,.3);E.acc+=dt;if(E.acc>.5){E.acc=0;hud()}}
+ else if(E.type==='rain'){E.prog=Math.max(0,E.prog-dt*.07);$('evFill').style.width=(E.prog*100)+'%';E.acc+=dt;if(E.acc>.9){E.acc=0;noise(1.3,2600,.07,'highpass')}if(E.prog>=1)evDone(true,'Cả đội bám chắc chân, vượt qua đoạn đường trơn!')}
+ else if(E.type==='ford'){E.acc+=dt;if(E.acc>.35){E.acc=0;E.v+=(Math.random()-.5)*.5;noise(.6,900,.05)}E.v+=(E.needle-.5)*1.6*dt;E.v*=Math.pow(.55,dt);E.needle+=E.v*dt;
+  if(E.needle<=0||E.needle>=1){E.needle=.5;E.v=0;S.pos=Math.max(0,S.pos-1);hud();shake=.5;beep(140,.25,'sawtooth',.1);tag3d('NGHIÊNG! −1%',()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.2,'bad')}
+  $('evNeedle').style.left=(E.needle*100)+'%';const inZ=E.needle>=E.zone[0]&&E.needle<=E.zone[1];if(inZ)E.prog=Math.min(1,E.prog+dt/3.6);$('evProg').style.width=(E.prog*100)+'%';$('evGauge').classList.toggle('inzone',inZ);
+  if(E.prog>=1)evDone(true,'Pháo giữ thăng bằng, vượt suối an toàn!')}
+ else if(E.type==='flare'){E.next-=dt;if(E.lit)E.litT+=dt;if(E.next<=0){E.lit=!E.lit;E.litT=0;E.next=E.lit?1.2+Math.random()*.8:1.3+Math.random()*1.1;const b=evBtn('main');
+   if(E.lit){b.textContent='DỪNG LẠI!';b.classList.add('alert');$('evMsg').textContent='PHÁO SÁNG! DỪNG TAY!';noise(.8,1800,.12,'highpass');beep(1200,.12,'square',.06)}else{b.textContent='TIẾN LÊN!';b.classList.remove('alert');$('evMsg').textContent='TRỜI TỐI, TIẾN LÊN!'}}
+  $('evFill').style.width=(E.prog*100)+'%'}
+ else if(E.type==='supply'){E.spawnT-=dt;if(E.spawnT<=0){E.spawnT=.42+Math.random()*.2;dropPkg()}}
+ else if(E.type==='shell'){if(!E.sig&&E.t>=E.sigAt-.9&&!E.whist){E.whist=true;sWhistle(.9)}
+  if(!E.sig&&E.t>=E.sigAt){E.sig=true;E.sigT=E.t;$('evMsg').textContent='NẰM XUỐNG!';const b=evBtn('main');b.textContent='NẰM XUỐNG!';b.classList.add('alert')}
+  if(E.sig&&E.t-E.sigT>.85)evDone(false,'Chậm mất rồi!')}
+ if(E&&E.phase==='go'&&E.t>=E.dur)evDone(false,{plane:'Chưa ngụy trang xong, máy bay phát hiện và ném bom!',rain:'Trượt chân, cả đội tuột dốc!',ford:'Nước xiết, pháo chao đảo trôi lùi!',flare:'Không kịp qua đoạn đường bị soi sáng!',supply:'Chưa nhận đủ tiếp tế, cả đội đuối sức!'}[E.type]||'Hết giờ!')}
+function updatePlane(dt){skyK+=((PL&&PL.u<1.25?1:0)-skyK)*Math.min(1,dt*1.5);const want=(E&&E.type==='plane')?E.prog:0;camoK+=((E&&E.type==='plane'&&E.phase==='done'&&PL&&!PL.hit?1:want)-camoK)*Math.min(1,dt*6);
+ camo.visible=camoK>.02;if(camo.visible)for(const o of camo.children)o.scale.setScalar(o.userData.s*camoK);
+ if(!PL)return;PL.u+=dt/PL.dur;const cp=cannon.position,d=pathDir(curZ());const sd=new THREE.Vector3(d.z,0,-d.x);
+ const A=cp.clone().addScaledVector(d,75).addScaledVector(sd,-12);A.y=H(A.x,A.z)+5.5;const B=cp.clone().addScaledVector(d,3).addScaledVector(sd,5).add(new THREE.Vector3(0,6,0)),C=cp.clone().addScaledVector(d,-110).addScaledVector(sd,26).add(new THREE.Vector3(0,24,0));
+ const pos=PL.u<=1?A.lerp(B,PL.u):B.clone().lerp(C,Math.min(1,PL.u-1));const nxt=PL.u<=1?B:C;
+ plane.visible=true;plane.position.copy(pos);plane.lookAt(nxt);plane.rotateZ(Math.sin(PL.u*3)*.12);
+ if(PL.u>=1&&!PL.dropped){PL.dropped=true;if(PL.hit===false){for(let i=0;i<2;i++)setTimeout(()=>{const p=battleSpot(false);explode(p,1);addSmoker(p,10)},i*300)}}
+ if(PL.u>2.1){plane.visible=false;PL=null}}
+function updateRain(dt){const tgt=(E&&E.type==='rain')?1:0;rainK+=(tgt-rainK)*Math.min(1,dt*1.8);rain.visible=rainK>.02;if(streamTex)streamTex.offset.y-=dt*.25;if(!rain.visible)return;
+ rainMat.opacity=.8*rainK;rain.position.set(camera.position.x,camera.position.y-16,camera.position.z);const a=rainArr;for(let i=0;i<RN;i++){let y=a[i*6+1]-dt*36;if(y<0)y+=36;a[i*6+1]=y;a[i*6+4]=y+2.2}rainGeo.attributes.position.needsUpdate=true}
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();
+const baseFov=()=>innerWidth<700?62:50;
+/* slide the rendered view so the cannon and soldiers stay clear of whichever panel is open */
+let offX=0,offY=0;const foc=new THREE.Vector3();
+function viewShift(dt){const w=innerWidth,h=innerHeight;const vis=id=>!$(id).hidden;let fx0=0,fx1=w,fy0=$('pct').getBoundingClientRect().bottom+12,fy1=h,on=true;
+ if(vis('quiz')){const r=$('quiz').getBoundingClientRect();if(r.left>w*.4)fx1=r.left;else fy1=r.top}
+ else if(vis('pull')||vis('fire')||vis('ev')){const r=$(vis('pull')?'pull':vis('ev')?'ev':'fire').getBoundingClientRect();fy1=r.top-6}
+ else if(vis('intro')){const r=$('intro').getBoundingClientRect();if(r.right<w*.62)fx0=r.right;else on=false}
+ else if(S.stage==='wait')return;
+ else on=false;
+ let tx=0,ty=0;
+ if(on&&fy1-fy0>60&&fx1-fx0>60){
+  if(inFire())foc.copy(SUMMIT).lerp(S.stage==='win'||S.stage==='finale'?FORT:curFort().c,.82);else{foc.copy(pathPt(curZ()+1.5+Math.min(people.length,8)*.55));foc.y+=.8+skyK*1.4}
+  camera.updateMatrixWorld();const p=foc.project(camera);const sx=(p.x+1)/2*w+offX,sy=(1-p.y)/2*h+offY;
+  tx=clamp(sx-(fx0+fx1)/2,-w*.38,w*.38);ty=clamp(sy-(fy0+fy1)/2,-h*.3,h*.3)}
+ offX+=(tx-offX)*Math.min(1,dt*2.5);offY+=(ty-offY)*Math.min(1,dt*2.5);camera.setViewOffset(w,h,offX,offY,w,h)}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=baseFov();camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+function loop(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(S.stage==='pull'&&S.pullEnd!==Infinity){const left=(S.pullEnd-performance.now())/1000;$('timeBar').style.width=Math.max(0,left/S.pullSec*100)+'%';if(left<=0)endPull()}else if(S.stage==='pull')$('timeBar').style.width='100%';
+ if(S.stage==='quiz'&&$('fb').hidden){const left=S.qTime-(performance.now()-S.qStart)/1000;$('qTimeBar').style.width=Math.max(0,left/S.qTime*100)+'%';if(left<=0)answer(null)}
+ for(const p of people)animPerson(p,dt*(S.stage==='pull'?1.6:1));for(const p of extras)animPerson(p,dt);
+ for(const c of deco)c.position.x+=dt*.6;
+ for(const m of haze)m.position.x+=m.userData.dx*dt;
+ updateEvent(dt);updatePlane(dt);updateRain(dt);updateAim(dt);updateVFlag(dt);ambient(dt);updateShells(dt);updateFort(dt);updateFX(dt);
+ {const tf=(S.stage==='fire'||S.stage==='finale'||S.stage==='arrive')?baseFov()*.72:baseFov();if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix()}}
+ placeAll(dt,t);waveFlag(t,dt);viewShift(dt);updateTags(dt);renderer.render(scene,camera);requestAnimationFrame(loop)}
+hud();
+buildWorld().then(()=>{loop()});
+}
+</script>
+
+</html>
