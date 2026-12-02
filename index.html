@@ -232,7 +232,7 @@ tr.top td{background:#FFF6DA}
   <ul class="rules">
    <li><b class="k">3</b><span>chặng theo đúng hành trình năm 1954: kéo pháo vào, lệnh kéo pháo ra, rồi vượt đèo vào trận địa mới.</span></li>
    <li><b class="k">15</b><span>câu hỏi về vai trò của đại đoàn kết toàn dân tộc, mỗi chặng 5 câu, mỗi lượt một bộ câu khác. Trả lời càng nhanh càng nhiều điểm.</span></li>
-   <li><b class="k">✓</b><span>Đúng: chọn một <b>lực lượng</b> (công nhân, nông dân, trí thức, phụ nữ, đồng bào dân tộc, dân công) vào dây kéo, mỗi lực lượng có một ưu thế riêng. Rồi bấm <b>KÉO</b> (hoặc Space) liên tục.</span></li>
+   <li><b class="k">✓</b><span>Đúng: thêm <b>1 chiến sĩ bộ đội</b> vào dây kéo, và chọn thêm một <b>lực lượng nhân dân</b> (công nhân, nông dân, trí thức, phụ nữ, đồng bào dân tộc, dân công), mỗi lực lượng có một ưu thế riêng. Rồi bấm <b>KÉO</b> (hoặc Space) liên tục.</span></li>
    <li><b class="k">✗</b><span>Sai hoặc hết giờ: pháo trôi lùi một đoạn.</span></li>
    <li><b class="k">!</b><span>Mỗi chặng có 2 <b>sự cố</b>: không cần trả lời, chỉ cần thao tác nhanh và đúng lúc. Cuối cùng: ngắm bắn 3 cứ điểm Him Lam, Độc Lập, Bản Kéo.</span></li>
   </ul>
@@ -242,7 +242,6 @@ tr.top td{background:#FFF6DA}
   </form>
   <p class="err" id="err"></p>
   <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn ghost" id="openTop" type="button">Bảng xếp hạng</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
-  <p class="credit">Cây, cỏ, mây: Kenney (kenney.nl), CC0. Người (áo trấn thủ, mũ nan ngụy trang…), pháo (theo mẫu lựu pháo 105 ly), cứ điểm, địa hình và âm thanh dựng bằng code. Phím tắt: 1–4 chọn đáp án, Enter tiếp tục, Space kéo / bắn.</p>
  </section>
 
  <section class="card guide" id="guide" hidden aria-labelledby="gTitle">
@@ -271,9 +270,10 @@ tr.top td{background:#FFF6DA}
     </ul>
    </article>
    <article class="gpage" data-p="2" hidden>
-    <h2>3. Chọn lực lượng vào dây kéo</h2>
-    <p>Mỗi câu trả lời <b>đúng</b> cho bạn chọn <b>1 trong 3 lực lượng</b> (bấm thẻ hoặc phím <kbd>1</kbd>–<kbd>3</kbd>). Người đó chạy tới nắm dây cùng anh bộ đội. Mỗi lực lượng có một ưu thế:</p>
+    <h2>3. Chiến sĩ và lực lượng nhân dân</h2>
+    <p>Mỗi câu trả lời <b>đúng</b>: <b>1 chiến sĩ bộ đội</b> (áo trấn thủ, mũ nan) chạy tới nắm dây, đồng thời bạn chọn thêm <b>1 trong 3 lực lượng nhân dân</b> cùng kéo (bấm thẻ hoặc phím <kbd>1</kbd>–<kbd>3</kbd>). Quân với dân một ý chí. Mỗi lực lượng nhân dân có một ưu thế:</p>
     <table class="gtable"><tbody>
+     <tr><th style="--pc:#66703F">Bộ đội</th><td>Tự động có thêm 1 chiến sĩ sau mỗi câu đúng: lực lượng chủ lực kéo pháo.</td></tr>
      <tr><th style="--pc:#3F6390">Công nhân</th><td>Mỗi người giảm 1% mức pháo trôi lùi khi trả lời sai (thấp nhất còn 2%).</td></tr>
      <tr><th style="--pc:#6E4B2D">Nông dân</th><td>Kéo khỏe: mỗi người tính như 1,5 người.</td></tr>
      <tr><th style="--pc:#C9C6BE">Trí thức</th><td>Mỗi người cho 1 lượt <b>Gợi ý</b>: loại bớt 1 đáp án sai.</td></tr>
@@ -465,9 +465,9 @@ const QB=[
  {q:'Theo Hồ Chí Minh, muốn có sức mạnh để thắng kẻ thù, khối đại đoàn kết cần có điều kiện nào?',o:['Được tổ chức thành lực lượng thống nhất, có Đảng lãnh đạo bằng đường lối đúng đắn','Chỉ cần đông đảo về số lượng','Chỉ cần có vũ khí hiện đại','Chỉ cần nhận được sự ủng hộ từ bên ngoài'],e:'Đoàn kết tự phát chưa thành sức mạnh; phải được giác ngộ, tổ chức và lãnh đạo thì mới thành lực lượng vô địch.'},
  {q:'“Đại đoàn kết toàn dân tộc là vấn đề có ý nghĩa chiến lược” nghĩa là gì?',o:['Là vấn đề cơ bản, nhất quán, lâu dài, xuyên suốt tiến trình cách mạng','Là vấn đề chỉ đặt ra khi bắt đầu một chiến dịch','Là vấn đề do riêng ngành quân sự đảm nhiệm','Là vấn đề có thể thay đổi tùy theo từng hội nghị'],e:'Tính chiến lược thể hiện ở chỗ đại đoàn kết là nhất quán, lâu dài, quyết định thành bại của cách mạng.'}
 ];
-const NQ=15,QSEC=25,PULL_SEC=6,STEPS=[.15,.075,.052],MAX_P=14,PER_ST=5;
+const NQ=15,QSEC=25,PULL_SEC=6,STEPS=[.095,.048,.034],MAX_P=20,PER_ST=5;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let S={stage:'intro',st:0,stQ:0,g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0},hints:0,qi:0,pullers:1,pos:0,right:0,score:0,order:[],lastTap:0,pullEnd:0,final:false,qStart:0,t0:0,hp:100,shots:0,lastShot:0};
+let S={stage:'intro',st:0,stQ:0,g:{bodoi:1,cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0},hints:0,qi:0,pullers:1,pos:0,right:0,score:0,order:[],lastTap:0,pullEnd:0,final:false,qStart:0,t0:0,hp:100,shots:0,lastShot:0};
 const P={name:'',id:''};
 
 /* ---------- audio (synthesised in the browser) ---------- */
@@ -660,7 +660,7 @@ const load=async k=>{try{const p=await getPack();if(!p[k])return null;const bin=
 const people=[],extras=[];
 /* ---------- people of 1954, built from simple shapes: soldiers in quilted vests and woven helmets, and the forces that joined them ---------- */
 const GROUPS={
- bodoi:{n:'Bộ đội',shirt:'#66703F',pants:'#5E6839',hat:'helmet',vest:true},
+ bodoi:{n:'Bộ đội',shirt:'#66703F',pants:'#5E6839',hat:'helmet',vest:true,buff:'Chiến sĩ chủ lực kéo pháo',short:'Chủ lực kéo pháo'},
  cong:{n:'Công nhân',shirt:'#3F6390',pants:'#2C3A4E',hat:'cap',buff:'Gia cố dây, sửa đường: mỗi người giảm 1% pháo trôi lùi khi trả lời sai',short:'Giảm trôi lùi'},
  nong:{n:'Nông dân',shirt:'#6E4B2D',pants:'#2B2520',hat:'conical',buff:'Sức kéo khỏe: mỗi người kéo bằng 1,5 người',short:'Kéo khỏe hơn'},
  tri:{n:'Trí thức',shirt:'#EEEBE3',pants:'#56575A',hat:'hair',glasses:true,buff:'Hiến kế: mỗi người cho 1 lượt Gợi ý loại bớt 1 đáp án sai',short:'+1 Gợi ý'},
@@ -862,7 +862,7 @@ function updateVFlag(dt){if(!vFlag.visible)return;const F=FORTS[FORTS.length-1];
 /* ---------- UI flow ---------- */
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
 function hud(){const p=inFire()?100:Math.min(100,S.pos);$('bar').style.width=p.toFixed(1)+'%';$('pct').textContent=Math.round(p)+'%';$('nPull').textContent=S.pullers;$('nQ').textContent=Math.min(S.qi,NQ)+'/'+NQ;$('nScore').textContent=S.score;
- const f=$('forces');f.textContent='';if(S.g)for(const k of FORCE_KEYS){if(!S.g[k])continue;const e=document.createElement('span');e.style.setProperty('--pc',GROUPS[k].shirt);e.textContent=GROUPS[k].n+' '+S.g[k];f.append(e)}f.hidden=!f.children.length}
+ const f=$('forces');f.textContent='';if(S.g)for(const k of ['bodoi',...FORCE_KEYS]){if(!S.g[k])continue;const e=document.createElement('span');e.style.setProperty('--pc',GROUPS[k].shirt);e.textContent=GROUPS[k].n+' '+S.g[k];f.append(e)}f.hidden=!f.children.length||S.stage==='intro'||S.stage==='guide'}
 const tags=[];
 function tag3d(text,get,dur,cls=''){const e=document.createElement('div');e.className='tag3d '+cls;e.textContent=text;$('app').append(e);tags.push({e,get,life:dur,max:dur})}
 function updateTags(dt){if(!tags.length)return;camera.updateMatrixWorld();const w=innerWidth,h=innerHeight;
@@ -887,7 +887,7 @@ function start(){resetWorld();
  const pick=shuffle(QB.map((q,i)=>i)).slice(0,NQ);const stEv=pickEvents();
  S={stage:'quiz',qi:0,st:0,stQ:0,pullers:1,pos:0,right:0,score:0,order:pick.map(i=>({i,perm:shuffle([0,1,2,3])})),lastTap:0,pullEnd:0,pullSec:PULL_SEC,final:false,
   stEv,stEvDone:[0,0,0],evs:stEv.flat(),evNext:0,evOk:0,qStart:0,qTime:QSEC,t0:performance.now(),ft:0,fhp:[100,100,100],fireBonus:0,shots:0,aim:null,
-  g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0},hints:0,c1:false,c2:false};
+  g:{bodoi:1,cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0},hints:0,c1:false,c2:false};
  $('who').textContent=P.name+' · '+P.id;$('hpBar').style.width='100%';setStageLabel();hud();askQ()}
 const quotaEnd=()=>Math.min(NQ,PER_ST*(S.st+1));
 function dueEvent(){const list=S.stEv[S.st]||[],n=S.stEvDone[S.st]||0;if(n>=list.length)return null;if(S.qi>=quotaEnd()||S.stQ>=(n+1)*2)return list[n];return null}
@@ -906,13 +906,13 @@ function answer(btn){if(S.stage!=='quiz'||!$('fb').hidden)return;const it=S.orde
  if(btn&&!ok)btn.classList.add('bad');S.qi++;S.stQ++;
  const gain=ok?100+Math.round(50*left/S.qTime):0;S.score+=gain;$('hintBtn').hidden=true;
  const t=$('fbtext');t.textContent='';const st=document.createElement('strong');st.style.color=ok?'var(--ok)':'var(--bad)';const pen=Math.max(2,5-S.g.cong);
- st.textContent=ok?'Chính xác! +'+gain+' điểm. ':(btn?'Chưa đúng, pháo trôi lùi '+pen+'%! ':'Hết giờ, pháo trôi lùi '+pen+'%! ');t.append(st,document.createTextNode(q.e));
+ st.textContent=ok?'Chính xác! +'+gain+' điểm, thêm 1 chiến sĩ bộ đội. ':(btn?'Chưa đúng, pháo trôi lùi '+pen+'%! ':'Hết giờ, pháo trôi lùi '+pen+'%! ');t.append(st,document.createTextNode(q.e));
  $('fb').hidden=false;
- if(ok){S.right++;beep(660,.15);setTimeout(()=>beep(880,.25),120);buildPicks()}
+ if(ok){S.right++;beep(660,.15);setTimeout(()=>beep(880,.25),120);addPuller('bodoi');buildPicks()}
  else{slideBack(pen);beep(140,.4,'sawtooth',.12);$('picks').hidden=true;$('next').hidden=false;$('next').textContent=S.qi>=quotaEnd()?'Tiếp tục':'Câu tiếp theo';$('next').onclick=askQ}
  requestAnimationFrame(()=>$('fb').scrollIntoView({block:'nearest'}));hud()}
 function buildPicks(){const box=$('picks');box.textContent='';box.hidden=false;$('next').hidden=true;
- const h=document.createElement('p');h.className='pickh';h.textContent='Chọn lực lượng tham gia kéo pháo (phím 1–3):';box.append(h);
+ const h=document.createElement('p');h.className='pickh';h.textContent='Thêm 1 chiến sĩ! Chọn thêm 1 lực lượng nhân dân cùng kéo pháo (phím 1–3):';box.append(h);
  const row=document.createElement('div');row.className='pickrow';box.append(row);
  shuffle(FORCE_KEYS.slice()).slice(0,3).forEach((k,i)=>{const G=GROUPS[k];const b=document.createElement('button');b.className='pick';b.dataset.k=k;b.style.setProperty('--pc',G.shirt);
   const n=document.createElement('b');n.textContent=(i+1)+'. '+G.n;const d=document.createElement('span');d.textContent=G.short;const c=document.createElement('small');c.textContent='Đang có: '+S.g[k];b.title=G.buff;b.append(n,d,c);b.onclick=()=>choosePick(k);row.append(b)})}
@@ -927,9 +927,10 @@ function slideBack(n=5,label){S.pos=Math.max(0,S.pos-n);slideT=1.7;heaveT=0;shak
 function comboMsg(h,sub){const e=document.createElement('div');e.className='combo';const b=document.createElement('b');b.textContent=h;const s2=document.createElement('span');s2.textContent=sub;e.append(b,s2);$('app').append(e);setTimeout(()=>e.remove(),3600);
  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.12),i*120));heaveT=1}
 function addPuller(gk){S.pullers++;S.g[gk]++;if(gk==='tri')S.hints++;const G=GROUPS[gk];
- if(people.length>=MAX_P){heaveT=.8;tag3d('+1 '+G.n.toUpperCase(),()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.8)}
- else{const p=makePerson(gk);const cz=curZ();const z=cz+3+people.length*1.35;const pp=pathPt(z);const s=people.length%2?1:-1;const d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();p.from.copy(pp).addScaledVector(nrm,s*7);p.from.y=H(p.from.x,p.from.z);p.root.position.copy(p.from);p.pop=0;p.root.scale.setScalar(.001);people.push(p);appearFX(p.from);tag3d('+1 '+G.n.toUpperCase(),()=>p.root.position.clone().add(new THREE.Vector3(0,2.1,0)),2.5)}
- toast(G.n+': '+G.short);
+ const lab=gk==='bodoi'?'+1 CHIẾN SĨ':'+1 '+G.n.toUpperCase();
+ if(people.length>=MAX_P){heaveT=.8;tag3d(lab,()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.8)}
+ else{const p=makePerson(gk);const cz=curZ();const z=cz+3+people.length*1.35;const pp=pathPt(z);const s=people.length%2?1:-1;const d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();p.from.copy(pp).addScaledVector(nrm,s*7);p.from.y=H(p.from.x,p.from.z);p.root.position.copy(p.from);p.pop=0;p.root.scale.setScalar(.001);people.push(p);appearFX(p.from);tag3d(lab,()=>p.root.position.clone().add(new THREE.Vector3(0,2.1,0)),2.5)}
+ if(gk!=='bodoi')toast(G.n+': '+G.short);
  if(!S.c1&&S.g.cong&&S.g.nong&&S.g.tri){S.c1=true;S.score+=150;S.pos=Math.min(99,S.pos+3);setTimeout(()=>comboMsg('LIÊN MINH CÔNG – NÔNG – TRÍ THỨC','Nền tảng của khối đại đoàn kết toàn dân tộc · +150 điểm'),500)}
  if(!S.c2&&FORCE_KEYS.every(k=>S.g[k]>0)){S.c2=true;S.score+=200;setTimeout(()=>comboMsg('TOÀN DÂN ĐOÀN KẾT','Đủ 6 lực lượng cùng kéo pháo · +200 điểm'),S.c1?4000:500)}
  hud()}
@@ -1042,7 +1043,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').va
 /* ---------- rules guide: every page must be read before the game starts ---------- */
 const GP=[...document.querySelectorAll('#guide .gpage')];const GMIN=4000;let gi=0,gSeen=0,gTimer=null;
 {const d=$('gDots');GP.forEach(()=>d.append(document.createElement('i')))}
-function openGuide(){S.stage='guide';gi=0;gSeen=0;$('gAgree').checked=false;show('guide');gShow()}
+function openGuide(){S.stage='guide';gi=0;gSeen=0;$('gAgree').checked=false;show('guide');hud();gShow()}
 function gShow(){GP.forEach((p,i)=>p.hidden=i!==gi);$('gStep').textContent=(gi+1)+'/'+GP.length;[...$('gDots').children].forEach((e,i)=>e.className=i===gi?'on':i<=gSeen?'done':'');
  $('gBody').scrollTop=0;$('gBack').disabled=gi===0;const last=gi===GP.length-1;$('gNext').hidden=last;$('gGo').hidden=!last;
  clearTimeout(gTimer);if(gi>=gSeen&&!last){$('gNext').disabled=true;let left=Math.ceil(GMIN/1000);$('gNext').textContent='Đọc kỹ… '+left;const tick=()=>{left--;if(left<=0){$('gNext').disabled=false;$('gNext').textContent='Tiếp theo →';gSeen=Math.max(gSeen,gi+1)}else{$('gNext').textContent='Đọc kỹ… '+left;gTimer=setTimeout(tick,1000)}};gTimer=setTimeout(tick,1000)}
@@ -1054,7 +1055,7 @@ $('gNext').onclick=()=>{if($('gNext').disabled)return;gi=Math.min(GP.length-1,gi
 $('gBack').onclick=()=>{if(gi===0)return;gi--;gShow()};
 $('gGo').onclick=()=>{if(!$('gAgree').checked||S.stage!=='guide')return;clearTimeout(gTimer);beep(660,.12);start()};
 $('toFire').onclick=toFire;
-$('nextPlayer').onclick=()=>{closeBoard();closePodium();P.name='';P.id='';S={...S,stage:'intro',st:0,pos:0,pullers:1,score:0,qi:0,g:{cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0}};setStageLabel();resetWorld();hud();$('fName').value='';$('fId').value='';$('who').textContent='Đại đoàn kết · 1954';show('intro');$('fName').focus()};
+$('nextPlayer').onclick=()=>{closeBoard();closePodium();P.name='';P.id='';S={...S,stage:'intro',st:0,pos:0,pullers:1,score:0,qi:0,g:{bodoi:1,cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0}};setStageLabel();resetWorld();hud();$('fName').value='';$('fId').value='';$('who').textContent='Đại đoàn kết · 1954';show('intro');$('fName').focus()};
 $('pullBtn').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
 const typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT';
