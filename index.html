@@ -774,6 +774,18 @@ async function buildWorld(){
 let shown=0,snapCam=true,recoilT=0,celebrate=false,slideT=0,heaveT=0,slideDust=0,duckT=0;
 const tmp=new THREE.Vector3();
 const inFire=()=>['arrive','fire','finale','win'].includes(S.stage);
+/* team formation: rope pullers in front, pushers at both wheels and behind the trail */
+const ROLE_ORDER=['rope','sideL','sideR','rear','rope','rear','sideL','sideR','rope','rear','rope','rope'];
+const LOCAL={sideL:[[-1.62,.2],[-1.68,-.95]],sideR:[[1.62,.2],[1.68,-.95]],rear:[[-.48,-3.05],[.48,-3.05],[0,-3.75]]};
+const ROPE_BASE=ROLE_ORDER.filter(r=>r==='rope').length;
+function slotOf(i){if(i<ROLE_ORDER.length){const r=ROLE_ORDER[i];let n=0;for(let j=0;j<i;j++)if(ROLE_ORDER[j]===r)n++;return {r,n}}return {r:'rope',n:ROPE_BASE+(i-ROLE_ORDER.length)}}
+function ropeCount(){let c=0;for(let i=0;i<people.length;i++)if(slotOf(i).r==='rope')c++;return c}
+const _fw=new THREE.Vector3();
+function slotTarget(i,cz){const s=slotOf(i);
+ if(s.r==='rope'){const z=cz+3+s.n*1.35;const pp=pathPt(z),d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();const side=s.n%2?.55:-.55;const t=pp.clone().addScaledVector(nrm,side);t.y=H(t.x,t.z);const hand=pp.clone().addScaledVector(nrm,side*.35);hand.y=H(hand.x,hand.z)+.75;return {t,d,rope:true,hand,nrm,out:s.n%2?1:-1}}
+ const [lx,lz]=LOCAL[s.r][s.n];const v=new THREE.Vector3(lx,0,lz).applyQuaternion(cannon.quaternion).add(cannon.position);v.y=H(v.x,v.z);
+ const d=_fw.set(0,0,1).applyQuaternion(cannon.quaternion).setY(0).normalize().clone();const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();
+ return {t:v,d,rope:false,nrm,out:s.r==='sideL'?1:s.r==='sideR'?-1:(s.n%2?1:-1)}}
 function placeAll(dt,t){
  let cp,dir;
  if(inFire()){cp=SUMMIT.clone();const want=(S.stage==='win'||S.stage==='finale'?FORTS[FORTS.length-1].c:curFort().c).clone().sub(SUMMIT).setY(0).normalize();if(!fireDir)fireDir=want.clone();fireDir.lerp(want,Math.min(1,dt*2.2)).normalize();dir=fireDir.clone();cannon.position.copy(cp).addScaledVector(dir,-recoilT*.6);cannon.lookAt(tmp.copy(cannon.position).add(dir));recoilT=Math.max(0,recoilT-dt*2.5);gun.position.z=-recoilT*.5;
@@ -786,31 +798,30 @@ function placeAll(dt,t){
     const vp=people[Math.floor(Math.random()*people.length)];if(vp){const fp=vp.root.position.clone();fp.y+=.15;spawn('smoke',fp,rv(1.2,.8,1.2).addScaledVector(dir,1.4),.9,.35,.7,dustCol,.6)}}}
   for(const w of wheels)w.rotation.x=-cz*1.4;
   const front=new THREE.Vector3(0,.5,1.9).applyQuaternion(cannon.quaternion).add(cp);const pts=[front];
-  people.forEach((p,i)=>{const z=cz+3+i*1.35;const side=i%2?.55:-.55;const pp=pathPt(z);const d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();
-   const target=pp.clone().addScaledVector(nrm,side);target.y=H(target.x,target.z);
-   let lt=S.stage==='pull'?.3:0;
-   if(p.spawn<1){
-    if(p.pop<1){p.pop=Math.min(1,p.pop+dt/.45);p.root.scale.setScalar(p.base*Math.max(.001,backOut(p.pop)));p.root.position.copy(p.from);p.root.lookAt(target.x,p.from.y,target.z);setAnim(p,'jump',1.3)}
-    else{p.spawn=Math.min(1,p.spawn+dt/1.5);const e=sstep(p.spawn);p.root.position.lerpVectors(p.from,target,e);p.root.position.y=H(p.root.position.x,p.root.position.z)+Math.abs(Math.sin(e*Math.PI*5))*.22;p.root.lookAt(target.x,p.root.position.y,target.z);setAnim(p,'walk',2.4);lt=.22;
-     if(Math.random()<dt*12){const fp=p.root.position.clone();fp.y+=.12;spawn('smoke',fp,rv(.7,.5,.7),.8,.3,.8,dustCol,.55)}
-     if(p.spawn>=1){p.jumpT=.6;heaveT=.75;grabFX(target)}}}
-   else{p.rope=true;p.root.position.copy(target);p.root.lookAt(tmp.copy(target).add(d).setY(target.y));
-    let an=(Math.abs(S.pos-shown)>.05||S.stage==='pull')?'walk':'idle',ts=1;
-    if(slideT>0){an='walk';ts=-1.6;lt=-.45}
-    if(heaveT>0)lt=.5;
-    if(duckT>0){lt=1.15;an='idle'}
-    if(p.jumpT>0){p.jumpT-=dt;an='jump'}
-    if(p.fallT>0){p.fallT-=dt;an='idle'}
-    setAnim(p,an,ts)}
-   p.lean+=(lt-p.lean)*Math.min(1,dt*9);p.root.rotateX(p.lean);
-   if(p.fallT>0){const f=p.fallT/1.8;const k=f>.45?sstep(Math.min(1,(1-f)/.22)):sstep(f/.45);p.root.rotateX(-1.25*k)}
-   const hand=pathPt(z).addScaledVector(nrm,side*.35);hand.y=H(hand.x,hand.z)+.75;pts.push(hand)});
+   people.forEach((p,i)=>{const sl=slotTarget(i,cz);const target=sl.t,d=sl.d;
+    let lt=S.stage==='pull'?(sl.rope?.3:.4):(sl.rope?0:.15);
+    if(p.spawn<1){
+     if(p.pop<1){p.pop=Math.min(1,p.pop+dt/.45);p.root.scale.setScalar(p.base*Math.max(.001,backOut(p.pop)));p.root.position.copy(p.from);p.root.lookAt(target.x,p.from.y,target.z);setAnim(p,'jump',1.3)}
+     else{p.spawn=Math.min(1,p.spawn+dt/1.5);const e=sstep(p.spawn);p.root.position.lerpVectors(p.from,target,e);p.root.position.y=H(p.root.position.x,p.root.position.z)+Math.abs(Math.sin(e*Math.PI*5))*.22;p.root.lookAt(target.x,p.root.position.y,target.z);setAnim(p,'walk',2.4);lt=.22;
+      if(Math.random()<dt*12){const fp=p.root.position.clone();fp.y+=.12;spawn('smoke',fp,rv(.7,.5,.7),.8,.3,.8,dustCol,.55)}
+      if(p.spawn>=1){p.jumpT=.6;heaveT=.75;grabFX(target)}}}
+    else{p.rope=true;p.root.position.copy(target);p.root.lookAt(tmp.copy(target).add(d).setY(target.y));
+     let an=(Math.abs(S.pos-shown)>.05||S.stage==='pull')?'walk':'idle',ts=1;
+     if(slideT>0){an='walk';ts=-1.6;lt=-.45}
+     if(heaveT>0)lt=sl.rope?.5:.65;
+     if(duckT>0){lt=1.15;an='idle'}
+     if(p.jumpT>0){p.jumpT-=dt;an='jump'}
+     if(p.fallT>0){p.fallT-=dt;an='idle'}
+     setAnim(p,an,ts)}
+    p.lean+=(lt-p.lean)*Math.min(1,dt*9);p.root.rotateX(p.lean);
+    if(p.fallT>0){const f=p.fallT/1.8;const k=f>.45?sstep(Math.min(1,(1-f)/.22)):sstep(f/.45);p.root.rotateX(-1.25*k)}
+    if(sl.rope)pts.push(sl.hand)});
   setRope(pts)}
  const fwd=dir.clone();const side=new THREE.Vector3(fwd.z,0,-fwd.x).normalize();let camPos,look;
  if(inFire()){const fc=(S.stage==='finale'||S.stage==='win'?FORTS[FORTS.length-1].c:curFort().c).clone().add(new THREE.Vector3(0,2,0));
   if(S.stage==='win'){const a=t*.12;camPos=new THREE.Vector3(FORT.x+Math.cos(a)*62,FORT.y+34,FORT.z+Math.sin(a)*62);look=FORT.clone().add(new THREE.Vector3(0,2,0))}
   else{camPos=cp.clone().addScaledVector(fwd,-9).addScaledVector(side,2).add(new THREE.Vector3(0,19,0));look=cp.clone().lerp(fc,.72)}}
- else{const span=Math.min(people.length*1.35,16);camPos=cp.clone().addScaledVector(fwd,-8-span*.35).addScaledVector(side,-2.5).add(new THREE.Vector3(0,4.5+span*.28,0));look=cp.clone().addScaledVector(fwd,6+span*.5).add(new THREE.Vector3(0,2.6,0))}
+ else{const span=Math.min(ropeCount()*1.35+2,16);camPos=cp.clone().addScaledVector(fwd,-10-span*.35).addScaledVector(side,-2.5).add(new THREE.Vector3(0,5.5+span*.28,0));look=cp.clone().addScaledVector(fwd,6+span*.5).add(new THREE.Vector3(0,2.6,0))}
  camPos.y=Math.max(camPos.y,H(camPos.x,camPos.z)+2.5);
  if(snapCam){camera.position.copy(camPos);snapCam=false}else camera.position.lerp(camPos,Math.min(1,dt*(inFire()?1.4:2.2)));
  if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake;shake=Math.max(0,shake-dt*1.6)}
@@ -961,7 +972,7 @@ function comboMsg(h,sub){const e=document.createElement('div');e.className='comb
 function addPuller(gk){S.pullers++;S.g[gk]++;if(gk==='tri')S.hints++;const G=GROUPS[gk];
  const lab=gk==='bodoi'?'+1 CHIẾN SĨ':'+1 '+G.n.toUpperCase();
  if(people.length>=MAX_P){heaveT=.8;tag3d(lab,()=>cannon.position.clone().add(new THREE.Vector3(0,3.2,0)),1.8)}
- else{const p=makePerson(gk);const cz=curZ();const z=cz+3+people.length*1.35;const pp=pathPt(z);const s=people.length%2?1:-1;const d=pathDir(z);const nrm=new THREE.Vector3(d.z,0,-d.x).normalize();p.from.copy(pp).addScaledVector(nrm,s*7);p.from.y=H(p.from.x,p.from.z);p.root.position.copy(p.from);p.pop=0;p.root.scale.setScalar(.001);people.push(p);appearFX(p.from);tag3d(lab,()=>p.root.position.clone().add(new THREE.Vector3(0,2.1,0)),2.5)}
+ else{const p=makePerson(gk);const cz=curZ();const sl=slotTarget(people.length,cz);p.from.copy(sl.t).addScaledVector(sl.nrm,-sl.out*6.5).addScaledVector(sl.d,sl.rope?0:2);p.from.y=H(p.from.x,p.from.z);p.root.position.copy(p.from);p.pop=0;p.root.scale.setScalar(.001);people.push(p);appearFX(p.from);tag3d(lab,()=>p.root.position.clone().add(new THREE.Vector3(0,2.1,0)),2.5)}
  if(gk!=='bodoi')toast(G.n+': '+G.short);
  if(!S.c1&&S.g.cong&&S.g.nong&&S.g.tri){S.c1=true;S.score+=150;S.pos=Math.min(99,S.pos+3);setTimeout(()=>comboMsg('LIÊN MINH CÔNG – NÔNG – TRÍ THỨC','Nền tảng của khối đại đoàn kết toàn dân tộc · +150 điểm'),500)}
  if(!S.c2&&FORCE_KEYS.every(k=>S.g[k]>0)){S.c2=true;S.score+=200;setTimeout(()=>comboMsg('TOÀN DÂN ĐOÀN KẾT','Đủ 6 lực lượng cùng kéo pháo · +200 điểm'),S.c1?4000:500)}
@@ -1279,7 +1290,7 @@ function viewShift(dt){const w=innerWidth,h=innerHeight;const vis=id=>!$(id).hid
  else on=false;
  let tx=0,ty=0;
  if(on&&fy1-fy0>60&&fx1-fx0>60){
-  if(inFire())foc.copy(SUMMIT).lerp(S.stage==='win'||S.stage==='finale'?FORT:curFort().c,.82);else{foc.copy(pathPt(curZ()+1.5+Math.min(people.length,8)*.55));foc.y+=.8+skyK*1.4}
+  if(inFire())foc.copy(SUMMIT).lerp(S.stage==='win'||S.stage==='finale'?FORT:curFort().c,.82);else{foc.copy(pathPt(curZ()+1.5+Math.min(ropeCount()+2,8)*.55));foc.y+=.8+skyK*1.4}
   camera.updateMatrixWorld();const p=foc.project(camera);const sx=(p.x+1)/2*w+offX,sy=(1-p.y)/2*h+offY;
   tx=clamp(sx-(fx0+fx1)/2,-w*.38,w*.38);ty=clamp(sy-(fy0+fy1)/2,-h*.3,h*.3)}
  offX+=(tx-offX)*Math.min(1,dt*2.5);offY+=(ty-offY)*Math.min(1,dt*2.5);camera.setViewOffset(w,h,offX,offY,w,h)}
