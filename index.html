@@ -96,7 +96,7 @@ h1{font:900 clamp(28px,3.6vw,42px)/1.05 Montserrat,sans-serif;letter-spacing:-.0
 @keyframes blink{50%{filter:brightness(1.4)}}
 .amsg.good{color:#CFF59A}.amsg.bad{color:#FFD4C8}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,40,56,.6),rgba(40,52,64,.3));opacity:0;pointer-events:none}
-.podium{left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px 22px 16px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.podium{z-index:25;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px 22px 16px;text-align:center;display:flex;flex-direction:column;gap:6px}
 .podium .scroll{flex:1 1 auto;min-height:120px;text-align:left}
 .podium td.nm2{white-space:normal;min-width:140px;font-weight:600}
 .podium tr.me td{background:#FFE3DC;font-weight:800;color:var(--red)}
@@ -118,7 +118,7 @@ h1{font:900 clamp(28px,3.6vw,42px)/1.05 Montserrat,sans-serif;letter-spacing:-.0
 .pod.me .step{box-shadow:inset 0 0 0 5px var(--red)}.pod.me .nm{color:var(--red)}
 .r3{animation-delay:.15s}.r2{animation-delay:.5s}.r1{animation-delay:.9s}
 .myrank{display:inline-block;flex:none;background:var(--red);color:var(--cream);font:800 15px Montserrat,sans-serif;border:2px solid var(--gold);border-radius:12px;padding:8px 14px;margin:2px 0 8px}
-.confetti{position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+.confetti{z-index:30;position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
 @keyframes podUp{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-width:700px){.pods{gap:8px}.pod .step{font-size:26px}.r1 .step{height:70px}.r2 .step{height:50px}.r3 .step{height:36px}.pod .meta{display:none}.pod .pts{font-size:20px}.pod .nm{font-size:14px}.pod .medal{width:44px;height:44px;font-size:20px}}
@@ -162,6 +162,28 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid #D9B9AE
 .gagree input{width:22px;height:22px;accent-color:var(--red)}
 .gnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gnav .btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
 @media(max-width:700px){.guide{padding:14px 14px 12px}.gtable th{white-space:normal;width:34%}.gpage p,.gpage li,.gpage td{font-size:14px}}
+.reveal{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;padding:clamp(14px,3vh,34px) 16px 16px;background:radial-gradient(ellipse at 50% 18%,#C8261E 0%,#7A0D0F 45%,#2B0506 100%);color:var(--cream);overflow:hidden}
+.reveal::before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 110%,rgba(255,220,120,.07) 0deg 8deg,transparent 8deg 20deg);animation:rays 30s linear infinite;pointer-events:none}
+@keyframes rays{to{transform:rotate(360deg)}}
+.rv-top{position:relative;text-align:center}.rv-top h1{font:900 clamp(26px,4.4vw,56px)/1.1 Montserrat,sans-serif;color:var(--gold);margin:8px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.35)}.rv-top p{font-weight:600;opacity:.9;margin:0}
+.rv-stage{position:relative;flex:1;width:min(1100px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,26px);align-items:end;min-height:0;margin-top:10px}
+.rv-col{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;min-height:0}
+.rv-bar{border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:10px;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.9,.3,1.15);box-shadow:inset 0 -18px 30px rgba(0,0,0,.18)}
+.rv-bar span{font:900 clamp(40px,7vw,96px)/1 Montserrat,sans-serif;color:rgba(255,255,255,.92);text-shadow:0 4px 0 rgba(0,0,0,.2)}
+.r1 .rv-bar{height:56%;background:linear-gradient(#FFE07A,#D49A12)}.r2 .rv-bar{height:40%;background:linear-gradient(#EEF2F6,#94A1AE)}.r3 .rv-bar{height:28%;background:linear-gradient(#F2B985,#A85B24)}
+.rv-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 8px 12px;opacity:0;transform:translateY(24px) scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.4)}
+.rv-name{font:900 clamp(18px,2.8vw,38px)/1.15 Montserrat,sans-serif;color:#fff;overflow-wrap:anywhere;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.r1 .rv-name{color:var(--gold);font-size:clamp(22px,3.4vw,46px)}
+.rv-id{font-weight:700;opacity:.85;letter-spacing:.05em}.rv-pts{font:900 clamp(18px,2.4vw,32px) Montserrat,sans-serif;color:var(--gold)}
+.rv-col.up .rv-bar{transform:scaleY(1)}.rv-col.up .rv-card{opacity:1;transform:none}
+.rv-col.roll .rv-bar{transform:scaleY(.18);animation:shakeBar .12s infinite alternate}.rv-col.roll .rv-card{opacity:1;transform:none}.rv-col.roll .rv-name{animation:blinkQ .3s steps(2) infinite}
+@keyframes shakeBar{from{transform:scaleY(.16) translateX(-2px)}to{transform:scaleY(.2) translateX(2px)}}
+@keyframes blinkQ{50%{opacity:.35}}
+.rv-col.empty .rv-name{opacity:.6}
+.r1.up .rv-bar{box-shadow:0 0 60px rgba(255,214,90,.75),inset 0 -18px 30px rgba(0,0,0,.18)}
+.rv-ctrl{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.rv-ctrl .btn{min-width:150px}
+@media(max-width:700px){.rv-ctrl .btn{min-width:0}}
 @keyframes pop{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-70px) scale(1.15)}}
 .story{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));padding:24px 26px;text-align:center}
 .story p{color:var(--body);margin:8px 0 16px}
@@ -241,7 +263,7 @@ tr.top td{background:#FFF6DA}
    <label>Mã số sinh viên<input id="fId" maxlength="12" placeholder="SE123456"></label>
   </form>
   <p class="err" id="err"></p>
-  <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn ghost" id="openTop" type="button">Bảng xếp hạng</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
+  <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn gold" id="openReveal" type="button" hidden>Công bố Top 3</button><button class="btn ghost" id="openTop" type="button" hidden>Bảng xếp hạng đầy đủ</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
  </section>
 
  <section class="card guide" id="guide" hidden aria-labelledby="gTitle">
@@ -379,7 +401,17 @@ tr.top td{background:#FFF6DA}
   <p class="quote">“Đoàn kết, đoàn kết, đại đoàn kết.<br>Thành công, thành công, đại thành công.”</p>
   <p>— Hồ Chí Minh</p>
   <p class="saved" id="wSaved">Đang lưu điểm…</p>
-  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" id="winTop">Bảng xếp hạng</button><button class="btn" id="nextPlayer">Người chơi tiếp theo</button><button class="btn ghost" id="winBoard">Điểm của tôi</button></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="playAgain">Chơi lại lượt mới</button><button class="btn ghost" id="winBoard">Điểm của tôi</button></div>
+ </section>
+
+ <section class="reveal" id="reveal" hidden aria-live="polite">
+  <div class="rv-top"><span class="eyebrow">Kéo pháo Điện Biên · Kết quả chung cuộc</span><h1 id="rvH">Ai sẽ đứng trên bục vinh quang?</h1><p id="rvSub"></p></div>
+  <div class="rv-stage" id="rvStage">
+   <div class="rv-col r2" data-r="2"><div class="rv-card"><b class="rv-name"></b><span class="rv-id"></span><span class="rv-pts"></span></div><div class="rv-bar"><span>2</span></div></div>
+   <div class="rv-col r1" data-r="1"><div class="rv-card"><b class="rv-name"></b><span class="rv-id"></span><span class="rv-pts"></span></div><div class="rv-bar"><span>1</span></div></div>
+   <div class="rv-col r3" data-r="3"><div class="rv-card"><b class="rv-name"></b><span class="rv-id"></span><span class="rv-pts"></span></div><div class="rv-bar"><span>3</span></div></div>
+  </div>
+  <div class="rv-ctrl"><button class="btn ghost" id="rvClose" type="button">Đóng</button><button class="btn ghost" id="rvFull" type="button">Bảng xếp hạng đầy đủ</button><button class="btn gold" id="rvNext" type="button">Công bố hạng 3</button></div>
  </section>
 
  <section class="card board" id="board" hidden>
@@ -954,8 +986,7 @@ function toFire(){S.stage='fire';show('fire');S.ft=0;S.fhp=[100,100,100];startAi
 async function win(){S.stage='win';show('win');const secs=((S.tEnd||performance.now())-S.t0)/1000;
  $('wWho').textContent=P.name+' · '+P.id;$('wScore').textContent=S.score;$('wRight').textContent=S.right+'/'+NQ;$('wPull').textContent=S.pullers;$('wTime').textContent=fmtT(secs);$('wEv').textContent=(S.evOk||0)+'/'+((S.evs||[]).length);
  const rec={name:P.name,mssv:P.id,score:S.score,right:S.right,total:NQ,forces:Object.values(S.g).reduce((a,b)=>a+b,0),secs:Math.round(secs),shots:S.shots,events:S.evOk||0,at:new Date().toISOString()};
- $('wSaved').textContent='Đang lưu điểm…';const ok=await saveRec(rec);setTimeout(()=>{if(S.stage==='win'&&$('board').hidden&&$('podium').hidden)openPodium(P.id)},3200);
- $('wSaved').textContent=ok==='api'?'Đã gửi điểm lên bảng xếp hạng chung.':ok==='db'?'Đã lưu điểm vào bảng điểm.':ok==='local'?'Đã lưu điểm trên máy này (chưa lưu được lên bảng điểm chung).':'Chưa lưu được điểm.'}
+ $('wSaved').textContent='Đang lưu điểm…';const ok=await saveRec(rec); $('wSaved').textContent=ok==='api'?'Đã gửi điểm lên bảng xếp hạng chung. Top 3 của lớp sẽ được công bố trên màn hình chung.':ok==='db'?'Đã lưu điểm vào bảng điểm.':ok==='local'?'Đã lưu điểm trên máy này (chưa lưu được lên bảng điểm chung).':'Chưa lưu được điểm.'}
 
 /* ---------- scores: each player sees only their own; the full board is owner-only behind a PIN ---------- */
 let DB=null,USER=null,isOwner=false,DL=null,dbReady=false,unlocked=false,mode='me',meId='',rows=[],unsub=null;
@@ -967,7 +998,7 @@ async function apiCall(body){if(GAS){const j=await gasCall(body?'saveScore':'get
  try{const r=await fetch(SCORE_API+(body?'':(SCORE_API.includes('?')?'&':'?')+'api=board&t='+Date.now()),body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal}:{cache:'no-store',signal:ctl.signal});const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.error)||'api');return Array.isArray(j.board)?j.board:[]}finally{clearTimeout(tm)}}
 let apiBoardCache=null;
 async function saveRec(rec){let r='';if(USE_API){try{apiBoardCache=await apiCall(rec);r='api'}catch(e){}}if(!r&&DB){try{await DB.collection('plays').add(rec);r='db'}catch(e){}}if(saveLocal(rec)&&!r)r='local';return r}
-(async()=>{try{const c=window.claude;if(c&&c.use){[DB,USER,DL]=await Promise.all([c.use('db'),c.use('user'),c.use('downloads')]);isOwner=USER?((await USER.isOwner())??false):false}}catch(e){DB=null}finally{dbReady=true;$('adminBoard').hidden=!(isOwner&&DB)}})();
+(async()=>{try{const c=window.claude;if(c&&c.use){[DB,USER,DL]=await Promise.all([c.use('db'),c.use('user'),c.use('downloads')]);isOwner=USER?((await USER.isOwner())??false):false}}catch(e){DB=null}finally{dbReady=true;$('adminBoard').hidden=!(isOwner&&DB);setTimeout(()=>setHost(HOST||isOwner),0)}})();
 const fmtAt=x=>x?new Date(x).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
 function setHead(cols){const tr=document.createElement('tr');cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;tr.append(th)});$('bHead').textContent='';$('bHead').append(tr)}
 async function openMine(id){mode='me';meId=id;if(unsub){unsub();unsub=null}$('board').hidden=false;$('csv').hidden=true;$('bTitle').textContent='Điểm của tôi';
@@ -1033,7 +1064,33 @@ function drawLB(list,me,src,first){const box=$('pods');box.textContent='';$('myR
  $('podNote').textContent=list.length?(list.length+' người đã tham gia · tính lượt cao điểm nhất của mỗi MSSV, bằng điểm thì ai nhanh hơn xếp trên.'+(src==='api'?' Bảng tự cập nhật.':src==='db'?'':' Chỉ gồm các lượt chơi trên máy này.')):'Chưa có lượt chơi nào.';
  if(list.length&&first){confetti();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,i===3?.5:.18,'triangle',.12),900+i*140))}}
 function closePodium(){$('podium').hidden=true;clearInterval(lbTimer);lbTimer=null;document.querySelectorAll('.confetti').forEach(e=>e.remove())}
-$('podClose').onclick=closePodium;$('winTop').onclick=()=>openPodium(P.id);$('openTop').onclick=()=>openPodium(($('fId').value.trim()||'').toUpperCase().replace(/\s+/g,''));
+$('podClose').onclick=closePodium;$('openTop').onclick=()=>openPodium('');
+/* ---------- host only: Kahoot-style reveal of the top 3 (open the page with ?host, or as the owner on Claude) ---------- */
+const HOST=/[?&]host\b/i.test(location.search);
+function setHost(on){$('openReveal').hidden=$('openTop').hidden=!on}
+setHost(HOST);
+let RV={list:[],step:0,busy:false};
+const drum=dur=>{const a=ac();if(!a||muted)return;for(let t=0;t<dur;t+=.055)noise(.045,1700+Math.random()*600,.05+.17*(t/dur),'bandpass',t)};
+const crash=d=>{noise(1.4,5200,.26,'highpass',d);thump(70,.6,.5,d)};
+async function openReveal(){closePodium();const R=$('reveal');R.hidden=false;RV={list:[],step:0,busy:true};
+ for(const c of document.querySelectorAll('.rv-col')){c.className='rv-col r'+c.dataset.r;c.querySelector('.rv-name').textContent='?';c.querySelector('.rv-id').textContent='';c.querySelector('.rv-pts').textContent=''}
+ $('rvH').textContent='Ai sẽ đứng trên bục vinh quang?';$('rvSub').textContent='Đang tải kết quả…';$('rvNext').disabled=true;$('rvNext').textContent='Công bố hạng 3';
+ const {r}=await loadAll();RV.list=bestPer(r);RV.busy=false;
+ $('rvSub').textContent=RV.list.length?RV.list.length+' người đã tham gia · tính lượt cao điểm nhất của mỗi MSSV':'Chưa có ai chơi.';
+ RV.step=0;nextRevealLabel()}
+const RV_ORDER=[3,2,1];
+function nextRevealLabel(){const b=$('rvNext');if(RV.step>=3){b.textContent='Xem bảng xếp hạng đầy đủ';b.disabled=false;return}
+ const rank=RV_ORDER[RV.step];b.textContent=rank===1?'Công bố QUÁN QUÂN':'Công bố hạng '+rank;b.disabled=!RV.list.length}
+function revealNext(){if(RV.busy)return;if(RV.step>=3){openPodium('');return}
+ const rank=RV_ORDER[RV.step],x=RV.list[rank-1],col=document.querySelector('.rv-col.r'+rank);RV.busy=true;$('rvNext').disabled=true;
+ const roll=rank===1?3.2:1.8;col.classList.add('roll');$('rvH').textContent=rank===1?'Và quán quân là…':'Hạng '+rank+' thuộc về…';drum(roll);
+ setTimeout(()=>{col.classList.remove('roll');if(x){col.querySelector('.rv-name').textContent=x.name||'—';col.querySelector('.rv-id').textContent=x.mssv||'';col.querySelector('.rv-pts').textContent=(x.score??0)+' điểm'}else{col.classList.add('empty');col.querySelector('.rv-name').textContent='Còn trống'}
+  col.classList.add('up');crash(0);
+  if(rank===1){$('rvH').textContent=x?'Chúc mừng '+x.name+'!':'Chưa có quán quân';confetti();setTimeout(confetti,900);[523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>beep(f,i===4?.7:.22,'triangle',.14),300+i*150))}
+  else{$('rvH').textContent='Hạng '+rank+(x?': '+x.name:'');[440,554,659].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle',.11),200+i*120))}
+  RV.step++;RV.busy=false;nextRevealLabel()},roll*1000)}
+$('openReveal').onclick=openReveal;$('rvNext').onclick=revealNext;$('rvFull').onclick=()=>openPodium('');
+$('rvClose').onclick=()=>{$('reveal').hidden=true;document.querySelectorAll('.confetti').forEach(e=>e.remove())};
 
 /* ---------- events ---------- */
 $('form').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim().replace(/\s+/g,' ');const id=$('fId').value.trim().toUpperCase().replace(/\s+/g,'');
@@ -1055,12 +1112,13 @@ $('gNext').onclick=()=>{if($('gNext').disabled)return;gi=Math.min(GP.length-1,gi
 $('gBack').onclick=()=>{if(gi===0)return;gi--;gShow()};
 $('gGo').onclick=()=>{if(!$('gAgree').checked||S.stage!=='guide')return;clearTimeout(gTimer);beep(660,.12);start()};
 $('toFire').onclick=toFire;
-$('nextPlayer').onclick=()=>{closeBoard();closePodium();P.name='';P.id='';S={...S,stage:'intro',st:0,pos:0,pullers:1,score:0,qi:0,g:{bodoi:1,cong:0,nong:0,tri:0,nu:0,dantoc:0,dancong:0}};setStageLabel();resetWorld();hud();$('fName').value='';$('fId').value='';$('who').textContent='Đại đoàn kết · 1954';show('intro');$('fName').focus()};
+$('playAgain').onclick=()=>{closeBoard();closePodium();if(!P.name){show('intro');return}beep(440,.1);start()};
 $('pullBtn').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
 $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
 const typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT';
 addEventListener('keyup',e=>{if(typing())return;if(e.code==='Space')e.preventDefault();if(S.stage==='event'){const k=evKey(e);if(k)evPress(k,false)}});
 addEventListener('keydown',e=>{if(typing())return;
+ if(!$('reveal').hidden){if(e.code==='Space'||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();if(!$('podium').hidden)return;revealNext()}else if(e.key==='Escape'){if(!$('podium').hidden)closePodium();else $('rvClose').click()}return}
  if(S.stage==='event'){const k=evKey(e);if(k||e.code==='Space')e.preventDefault();if(k&&!e.repeat)evPress(k,true);return}
  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(S.stage==='pull')tap();else if(S.stage==='fire')fire();return}
  if(S.stage==='quiz'&&!$('picks').hidden){const k='123'.indexOf(e.key);const bs=$('picks').querySelectorAll('.pick');if(k>=0&&bs[k]){e.preventDefault();bs[k].click()}return}
