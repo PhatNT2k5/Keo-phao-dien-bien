@@ -1152,7 +1152,7 @@ function drawLive(j){const now=j.now||Date.now(),m=new Map();
  for(const b of (j.board||[])){const k=String(b.mssv||'').toUpperCase();if(k)m.set(k,{id:k,name:b.name||'',best:b.score||0,cur:null,lv:null})}
  for(const x of (j.live||[])){const k=String(x.id||'').toUpperCase();if(!k)continue;const e=m.get(k)||{id:k,name:x.n||'',best:0,cur:null,lv:null};if(x.n)e.name=x.n;e.lv=x;
   e.age=now-(x.t||0);e.playing=!x.done&&e.age<LV_OFF;e.cur=x.sc||0;m.set(k,e)}
- const list=[...m.values()].map(e=>{e.rs=Math.max(e.best||0,e.playing?e.cur:0);return e}).sort((a,b)=>b.rs-a.rs||(b.playing?0:1)-(a.playing?0:1)||a.name.localeCompare(b.name,'vi'));
+ const list=[...m.values()].filter(e=>e.best>0||(e.lv&&(e.lv.done||e.age<600000))).map(e=>{e.rs=Math.max(e.best||0,e.cur||0);return e}).sort((a,b)=>b.rs-a.rs||(b.playing?0:1)-(a.playing?0:1)||a.name.localeCompare(b.name,'vi'));
  const nPlay=list.filter(e=>e.playing).length,nDone=list.filter(e=>e.best>0||(e.lv&&e.lv.done)).length;
  $('lvPlay').textContent=nPlay;$('lvDone').textContent=nDone;$('lvAll').textContent=list.length;
  $('lvNote').textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN')+' · xếp theo điểm cao nhất của mỗi MSSV · tự làm mới mỗi 3 giây';
