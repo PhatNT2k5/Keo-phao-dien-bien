@@ -181,6 +181,27 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid #D9B9AE
 @keyframes blinkQ{50%{opacity:.35}}
 .rv-col.empty .rv-name{opacity:.6}
 .r1.up .rv-bar{box-shadow:0 0 60px rgba(255,214,90,.75),inset 0 -18px 30px rgba(0,0,0,.18)}
+.live{position:absolute;inset:0;z-index:19;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,2.4vh,26px) 16px 14px;background:radial-gradient(ellipse at 50% 0%,#8E1016 0%,#4A0709 55%,#1E0304 100%);color:var(--cream);overflow:hidden}
+.lv-top{width:min(1100px,100%);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lv-top h1{font:900 clamp(24px,3.6vw,46px)/1.1 Montserrat,sans-serif;color:var(--gold);margin:8px 0 0;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.lv-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF4A3D;margin-right:7px;vertical-align:1px;animation:lvPulse 1.2s ease-in-out infinite}
+@keyframes lvPulse{50%{opacity:.25;transform:scale(.7)}}
+.lv-stats{display:flex;gap:8px;flex-wrap:wrap}.lv-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;text-align:center;min-width:86px}
+.lv-stat b{display:block;font:900 clamp(20px,2.4vw,30px)/1 Montserrat,sans-serif;color:#fff}.lv-stat span{font-size:12px;font-weight:700;opacity:.8;text-transform:uppercase;letter-spacing:.04em}
+.lv-note{width:min(1100px,100%);font-size:13px;font-weight:600;opacity:.75;margin:8px 0 6px;min-height:1.2em}
+.lv-list{position:relative;flex:1;width:min(1100px,100%);overflow-y:auto;overflow-x:hidden;min-height:0;border-radius:14px}
+.lv-row{position:absolute;left:0;right:0;top:0;height:58px;display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1.3fr) 108px 96px;align-items:center;gap:12px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);transition:transform .7s cubic-bezier(.25,.9,.3,1),background .4s}
+.lv-row.t1{background:linear-gradient(90deg,rgba(246,195,66,.32),rgba(246,195,66,.08))}.lv-row.t2{background:linear-gradient(90deg,rgba(220,228,236,.26),rgba(220,228,236,.06))}.lv-row.t3{background:linear-gradient(90deg,rgba(214,132,70,.3),rgba(214,132,70,.07))}
+.lv-row.flash{animation:lvFlash 1.1s}@keyframes lvFlash{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.lv-rk{font:900 24px/1 Montserrat,sans-serif;text-align:center;color:#fff;position:relative}.t1 .lv-rk{color:var(--gold)}
+.lv-mv{position:absolute;right:-4px;top:-10px;font-size:11px;font-weight:900;animation:lvMv 2.4s forwards}.lv-mv.up{color:#7BE08F}.lv-mv.dn{color:#FF8A80}@keyframes lvMv{70%{opacity:1}100%{opacity:0}}
+.lv-who{min-width:0}.lv-who b{display:block;font:800 clamp(15px,1.6vw,20px)/1.2 Montserrat,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv-who span{font-size:12px;font-weight:700;opacity:.7;letter-spacing:.04em}
+.lv-trk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.lv-seg{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}.lv-seg i{display:block;height:100%;width:0;background:var(--gold);transition:width .8s}.lv-seg.f i{background:#FF7A3D}
+.lv-trk-l{grid-column:1/-1;font-size:11.5px;font-weight:700;opacity:.8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-chip{justify-self:start;font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.16);white-space:nowrap}.lv-chip.play{background:#1E7B46;color:#fff}.lv-chip.fire{background:#E2571F;color:#fff}.lv-chip.done{background:var(--gold);color:var(--ink)}.lv-chip.off{background:rgba(255,255,255,.1);opacity:.7}
+.lv-sc{text-align:right}.lv-sc b{display:block;font:900 clamp(20px,2.2vw,28px)/1 Montserrat,sans-serif;color:var(--gold)}.lv-sc span{font-size:11.5px;font-weight:700;opacity:.75}
+.lv-empty{text-align:center;padding:40px 10px;font-weight:700;opacity:.8}
+@media(max-width:760px){.lv-row{grid-template-columns:34px minmax(0,1fr) 78px;height:72px;gap:8px;padding:0 10px}.lv-chip{display:none}.lv-trk{grid-column:2;grid-row:2}.lv-row{grid-template-rows:auto auto;align-content:center}.lv-sc{grid-row:1/3;grid-column:3}.lv-rk{grid-row:1/3}.lv-trk-l{display:none}}
 .rv-ctrl{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .rv-ctrl .btn{min-width:150px}
 @media(max-width:700px){.rv-ctrl .btn{min-width:0}}
@@ -263,7 +284,7 @@ tr.top td{background:#FFF6DA}
    <label>Mã số sinh viên<input id="fId" maxlength="12" placeholder="SE123456"></label>
   </form>
   <p class="err" id="err"></p>
-  <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn gold" id="openReveal" type="button" hidden>Công bố Top 3</button><button class="btn ghost" id="openTop" type="button" hidden>Bảng xếp hạng đầy đủ</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
+  <div class="row"><button class="btn" id="start" type="submit" form="form">Bắt đầu kéo pháo</button><button class="btn ghost" id="openBoard" type="button">Điểm của tôi</button><button class="btn gold" id="openReveal" type="button" hidden>Công bố Top 3</button><button class="btn ghost" id="openLive" type="button" hidden>Theo dõi trực tiếp</button><button class="btn ghost" id="openTop" type="button" hidden>Bảng xếp hạng đầy đủ</button><button class="linkbtn" id="adminBoard" type="button" hidden>Bảng điểm chung</button></div>
  </section>
 
  <section class="card guide" id="guide" hidden aria-labelledby="gTitle">
@@ -412,6 +433,14 @@ tr.top td{background:#FFF6DA}
    <div class="rv-col r3" data-r="3"><div class="rv-card"><b class="rv-name"></b><span class="rv-id"></span><span class="rv-pts"></span></div><div class="rv-bar"><span>3</span></div></div>
   </div>
   <div class="rv-ctrl"><button class="btn ghost" id="rvClose" type="button">Đóng</button><button class="btn ghost" id="rvFull" type="button">Bảng xếp hạng đầy đủ</button><button class="btn gold" id="rvNext" type="button">Công bố hạng 3</button></div>
+ </section>
+
+ <section class="live" id="live" hidden aria-live="off">
+  <div class="lv-top"><div><span class="eyebrow"><span class="lv-dot"></span>Trực tiếp · Kéo pháo Điện Biên</span><h1>Bảng xếp hạng trực tiếp</h1></div>
+   <div class="lv-stats"><div class="lv-stat"><b id="lvPlay">0</b><span>Đang chơi</span></div><div class="lv-stat"><b id="lvDone">0</b><span>Đã xong</span></div><div class="lv-stat"><b id="lvAll">0</b><span>Tham gia</span></div></div></div>
+  <p class="lv-note" id="lvNote">Đang kết nối…</p>
+  <div class="lv-list" id="lvList"></div>
+  <div class="rv-ctrl"><button class="btn ghost" id="lvClose" type="button">Đóng</button><button class="btn gold" id="lvReveal" type="button">Công bố Top 3</button></div>
  </section>
 
  <section class="card board" id="board" hidden>
@@ -1078,7 +1107,7 @@ function closePodium(){$('podium').hidden=true;clearInterval(lbTimer);lbTimer=nu
 $('podClose').onclick=closePodium;$('openTop').onclick=()=>openPodium('');
 /* ---------- host only: Kahoot-style reveal of the top 3 (open the page with ?host, or as the owner on Claude) ---------- */
 const HOST=/[?&]host\b/i.test(location.search);
-function setHost(on){$('openReveal').hidden=$('openTop').hidden=!on}
+function setHost(on){$('openReveal').hidden=$('openTop').hidden=!on;$('openLive').hidden=!(on&&USE_API)}
 setHost(HOST);
 let RV={list:[],step:0,busy:false};
 const drum=dur=>{const a=ac();if(!a||muted)return;for(let t=0;t<dur;t+=.055)noise(.045,1700+Math.random()*600,.05+.17*(t/dur),'bandpass',t)};
@@ -1102,6 +1131,50 @@ function revealNext(){if(RV.busy)return;if(RV.step>=3){openPodium('');return}
   RV.step++;RV.busy=false;nextRevealLabel()},roll*1000)}
 $('openReveal').onclick=openReveal;$('rvNext').onclick=revealNext;$('rvFull').onclick=()=>openPodium('');
 $('rvClose').onclick=()=>{$('reveal').hidden=true;document.querySelectorAll('.confetti').forEach(e=>e.remove())};
+
+/* ---------- live tracking: each device sends a small heartbeat; the host screen ranks everyone in real time ---------- */
+const LIVE_STAGES=new Set(['quiz','pull','wait','event','inter','arrive','fire','finale']);let lvLast=0,lvSig='';
+function liveBeat(){if(!USE_API||!P.id||!LIVE_STAGES.has(S.stage))return;const now=Date.now();
+ const d={type:'live',name:P.name,mssv:P.id,st:S.st,pos:Math.round(Math.min(100,S.pos||0)),score:S.score,right:S.right,qi:Math.min(S.qi,NQ),stage:S.stage,ft:S.ft||0};
+ const sig=[d.st,d.pos,d.score,d.qi,d.stage,d.ft].join('|');if(now-lvLast<4000||(sig===lvSig&&now-lvLast<15000))return;lvLast=now;lvSig=sig;
+ try{if(GAS)gasCall('liveUpdate',JSON.stringify(d)).catch(()=>{});else fetch(SCORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}).catch(()=>{})}catch(e){}}
+setInterval(liveBeat,1000);
+let LV={timer:null,prev:new Map(),fails:0,busy:false};const LV_OFF=45000;
+async function liveFetch(){if(GAS)return await gasCall('getLive');const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+ try{const r=await fetch(SCORE_API+(SCORE_API.includes('?')?'&':'?')+'api=live&t='+Date.now(),{cache:'no-store',signal:ctl.signal});return await r.json()}finally{clearTimeout(tm)}}
+function openLive(){closePodium();$('live').hidden=false;$('lvNote').textContent='Đang kết nối…';LV.prev=new Map();$('lvList').textContent='';pollLive();clearInterval(LV.timer);LV.timer=setInterval(pollLive,3000)}
+function closeLive(){$('live').hidden=true;clearInterval(LV.timer);LV.timer=null}
+async function pollLive(){if($('live').hidden||LV.busy)return;LV.busy=true;
+ try{const j=await liveFetch();if(!j||!j.ok)throw 0;LV.fails=0;if(!$('live').hidden)drawLive(j)}
+ catch(e){LV.fails++;if(LV.fails>1)$('lvNote').textContent='Mất kết nối máy chủ, đang thử lại…'}finally{LV.busy=false}}
+function lvProg(x){if(x.done)return [1,1,1,1];if(x.sg==='fire'||x.sg==='finale')return [1,1,1,(x.ft||0)/3];const st=Math.min(3,x.st||0),p=(x.pos||0)/100;return [0,1,2,3].map(i=>i<st?1:i===st?p:0)}
+function drawLive(j){const now=j.now||Date.now(),m=new Map();
+ for(const b of (j.board||[])){const k=String(b.mssv||'').toUpperCase();if(k)m.set(k,{id:k,name:b.name||'',best:b.score||0,cur:null,lv:null})}
+ for(const x of (j.live||[])){const k=String(x.id||'').toUpperCase();if(!k)continue;const e=m.get(k)||{id:k,name:x.n||'',best:0,cur:null,lv:null};if(x.n)e.name=x.n;e.lv=x;
+  e.age=now-(x.t||0);e.playing=!x.done&&e.age<LV_OFF;e.cur=x.sc||0;m.set(k,e)}
+ const list=[...m.values()].map(e=>{e.rs=Math.max(e.best||0,e.playing?e.cur:0);return e}).sort((a,b)=>b.rs-a.rs||(b.playing?0:1)-(a.playing?0:1)||a.name.localeCompare(b.name,'vi'));
+ const nPlay=list.filter(e=>e.playing).length,nDone=list.filter(e=>e.best>0||(e.lv&&e.lv.done)).length;
+ $('lvPlay').textContent=nPlay;$('lvDone').textContent=nDone;$('lvAll').textContent=list.length;
+ $('lvNote').textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN')+' · xếp theo điểm cao nhất của mỗi MSSV · tự làm mới mỗi 3 giây';
+ const box=$('lvList'),H=innerWidth<=760?78:64,seen=new Set();
+ if(!list.length){box.textContent='';const d=document.createElement('div');d.className='lv-empty';d.textContent='Chưa có ai vào chơi. Khi các bạn bấm “Bắt đầu kéo pháo”, tên sẽ hiện ở đây.';box.append(d);LV.prev=new Map();return}
+ box.querySelector('.lv-empty')?.remove();
+ list.forEach((e,i)=>{seen.add(e.id);let row=box.querySelector('[data-id="'+CSS.escape(e.id)+'"]');const fresh=!row;
+  if(fresh){row=document.createElement('div');row.className='lv-row';row.dataset.id=e.id;row.innerHTML='<div class="lv-rk"><span></span></div><div class="lv-who"><b></b><span></span></div><div class="lv-trk"><div class="lv-seg"><i></i></div><div class="lv-seg"><i></i></div><div class="lv-seg"><i></i></div><div class="lv-seg f"><i></i></div><div class="lv-trk-l"></div></div><div class="lv-chip"></div><div class="lv-sc"><b></b><span></span></div>';row.style.transform='translateY('+(list.length*H)+'px)';box.append(row);row.getBoundingClientRect()}
+  row.style.transform='translateY('+(i*H)+'px)';row.classList.remove('t1','t2','t3');if(i<3)row.classList.add('t'+(i+1));
+  row.querySelector('.lv-rk span').textContent=i+1;row.querySelector('.lv-who b').textContent=e.name||'—';row.querySelector('.lv-who span').textContent=e.id;
+  const pr=e.playing||!e.best?lvProg(e.lv||{}):[1,1,1,1];row.querySelectorAll('.lv-seg i').forEach((s,k)=>s.style.width=(pr[k]*100).toFixed(0)+'%');
+  const x=e.lv,chip=row.querySelector('.lv-chip');let lab='',cls='',trk='';
+  if(e.playing){if(x.sg==='fire'||x.sg==='finale'){lab='Khai hỏa';cls='fire';trk='Bắn cứ điểm '+Math.min(3,(x.ft||0)+1)+'/3'}else{lab=x.sg==='event'?'Gặp sự cố':x.sg==='inter'||x.sg==='arrive'?'Qua chặng':'Chặng '+Math.min(3,(x.st||0)+1);cls='play';trk='Chặng '+Math.min(3,(x.st||0)+1)+' · '+Math.round(x.pos||0)+'% đường · '+(x.r||0)+'/'+(x.qi||0)+' câu đúng'}}
+  else if(e.best>0||(x&&x.done)){lab='Đã xong';cls='done';trk='Hoàn thành chiến dịch'}
+  else{lab='Tạm dừng';cls='off';trk='Không thấy tín hiệu '+Math.round((e.age||0)/1000)+' giây'}
+  chip.textContent=lab;chip.className='lv-chip '+cls;row.querySelector('.lv-trk-l').textContent=trk;
+  row.querySelector('.lv-sc b').textContent=e.rs;row.querySelector('.lv-sc span').textContent=e.playing&&e.best>e.cur?'lượt này '+e.cur:e.playing?'đang chơi':'điểm';
+  const old=LV.prev.get(e.id);if(old!=null&&old!==i&&!fresh){const mv=document.createElement('i');mv.className='lv-mv '+(i<old?'up':'dn');mv.textContent=(i<old?'▲':'▼')+Math.abs(old-i);const rk=row.querySelector('.lv-rk');rk.querySelector('.lv-mv')?.remove();rk.append(mv);if(i<old){row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}}});
+ box.querySelectorAll('.lv-row').forEach(r=>{if(!seen.has(r.dataset.id))r.remove()});
+ let sp=box.querySelector('.lv-sp');if(!sp){sp=document.createElement('div');sp.className='lv-sp';sp.style.cssText='position:absolute;left:0;width:1px;height:1px';box.append(sp)}sp.style.top=(list.length*H)+'px';
+ LV.prev=new Map(list.map((e,i)=>[e.id,i]))}
+$('openLive').onclick=openLive;$('lvClose').onclick=closeLive;$('lvReveal').onclick=()=>{closeLive();openReveal()};
 
 /* ---------- events ---------- */
 $('form').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim().replace(/\s+/g,' ');const id=$('fId').value.trim().toUpperCase().replace(/\s+/g,'');
@@ -1129,6 +1202,7 @@ $('fireBtn').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
 const typing=()=>document.activeElement&&document.activeElement.tagName==='INPUT';
 addEventListener('keyup',e=>{if(typing())return;if(e.code==='Space')e.preventDefault();if(S.stage==='event'){const k=evKey(e);if(k)evPress(k,false)}});
 addEventListener('keydown',e=>{if(typing())return;
+ if(!$('live').hidden){if(e.key==='Escape')closeLive();return}
  if(!$('reveal').hidden){if(e.code==='Space'||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();if(!$('podium').hidden)return;revealNext()}else if(e.key==='Escape'){if(!$('podium').hidden)closePodium();else $('rvClose').click()}return}
  if(S.stage==='event'){const k=evKey(e);if(k||e.code==='Space')e.preventDefault();if(k&&!e.repeat)evPress(k,true);return}
  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(S.stage==='pull')tap();else if(S.stage==='fire')fire();return}

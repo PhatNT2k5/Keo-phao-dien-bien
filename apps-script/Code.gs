@@ -13,6 +13,7 @@ const MAX_SCORE = NQ * 150 + NEV * 80 + BONUS; // điểm tối đa có thể đ
 /* ---------- trang game ---------- */
 function doGet(e) {
   if (e && e.parameter && e.parameter.api === 'board') return json_({ ok: true, board: board_() });
+  if (e && e.parameter && e.parameter.api === 'live') return json_(liveBoard_());
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Kéo pháo Điện Biên')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
@@ -26,6 +27,14 @@ function getModels() {
 function getBoard() {
   return { ok: true, board: board_() };
 }
+function getLive() {
+  return liveBoard_();
+}
+function liveUpdate(text) {
+  let d;
+  try { d = typeof text === 'string' ? JSON.parse(text) : text; } catch (err) { return { ok: false }; }
+  return live_(d);
+}
 function saveScore(text) {
   let d;
   try { d = typeof text === 'string' ? JSON.parse(text) : text; } catch (err) { return { ok: false, error: 'bad_json' }; }
@@ -35,6 +44,7 @@ function saveScore(text) {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad_json' }); }
+  if (d && d.type === 'live') return json_(live_(d));
   return json_(save_(d));
 }
 
@@ -71,6 +81,7 @@ function save_(d) {
   } finally {
     lock.releaseLock();
   }
+  live_({ name: name.replace(/^'/, ''), mssv: mssv, score: score, right: right, qi: NQ, st: 3, pos: 100, stage: 'win', ft: 3, done: true });
   return { ok: true, board: board_() };
 }
 
@@ -95,6 +106,41 @@ function board_() {
     .slice(0, 1000);
   cache.put('board', JSON.stringify(list), 5);
   return list;
+}
+
+/* ---------- theo dõi trực tiếp: mỗi máy gửi nhịp tiến độ, chỉ lưu tạm trong bộ nhớ đệm 30 phút ---------- */
+const LIVE_TTL = 1800;
+function live_(d) {
+  const mssv = String(d.mssv || '').toUpperCase().replace(/\s+/g, '');
+  if (!/^[A-Z0-9]{5,12}$/.test(mssv)) return { ok: false };
+  const n = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(x) || 0)));
+  const rec = {
+    n: String(d.name || '').replace(/\s+/g, ' ').trim().slice(0, 60), id: mssv,
+    sc: n(d.score, 0, MAX_SCORE), r: n(d.right, 0, NQ), qi: n(d.qi, 0, NQ), st: n(d.st, 0, 3), pos: n(d.pos, 0, 100),
+    sg: String(d.stage || '').slice(0, 10), ft: n(d.ft, 0, 3), done: !!d.done, t: Date.now()
+  };
+  const cache = CacheService.getScriptCache();
+  cache.put('lv_' + mssv, JSON.stringify(rec), LIVE_TTL);
+  const ids = JSON.parse(cache.get('lv_ids') || '[]');
+  if (ids.indexOf(mssv) < 0) {                       // chỉ khoá khi có người mới vào danh sách
+    const lock = LockService.getScriptLock();
+    lock.waitLock(5000);
+    try {
+      const cur = JSON.parse(cache.get('lv_ids') || '[]');
+      if (cur.indexOf(mssv) < 0) cur.push(mssv);
+      cache.put('lv_ids', JSON.stringify(cur.slice(-300)), LIVE_TTL);
+    } finally { lock.releaseLock(); }
+  } else if (Math.random() < 0.05) {
+    cache.put('lv_ids', JSON.stringify(ids), LIVE_TTL);  // gia hạn danh sách
+  }
+  return { ok: true };
+}
+function liveBoard_() {
+  const cache = CacheService.getScriptCache();
+  const ids = JSON.parse(cache.get('lv_ids') || '[]');
+  const got = ids.length ? cache.getAll(ids.map(function (k) { return 'lv_' + k; })) : {};
+  const live = Object.keys(got).map(function (k) { return JSON.parse(got[k]); });
+  return { ok: true, now: Date.now(), live: live, board: board_() };
 }
 
 function json_(obj) {
