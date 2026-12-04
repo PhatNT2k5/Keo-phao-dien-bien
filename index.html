@@ -200,6 +200,7 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid #D9B9AE
 .lv-trk-l{grid-column:1/-1;font-size:11.5px;font-weight:700;opacity:.8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv-chip{justify-self:start;font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.16);white-space:nowrap}.lv-chip.play{background:#1E7B46;color:#fff}.lv-chip.fire{background:#E2571F;color:#fff}.lv-chip.done{background:var(--gold);color:var(--ink)}.lv-chip.off{background:rgba(255,255,255,.1);opacity:.7}
 .lv-sc{text-align:right}.lv-sc b{display:block;font:900 clamp(20px,2.2vw,28px)/1 Montserrat,sans-serif;color:var(--gold)}.lv-sc span{font-size:11.5px;font-weight:700;opacity:.75}
+.lv-row.gone{opacity:.45;background:rgba(255,255,255,.04)}
 .lv-empty{text-align:center;padding:40px 10px;font-weight:700;opacity:.8}
 @media(max-width:760px){.lv-row{grid-template-columns:34px minmax(0,1fr) 78px;height:72px;gap:8px;padding:0 10px}.lv-chip{display:none}.lv-trk{grid-column:2;grid-row:2}.lv-row{grid-template-rows:auto auto;align-content:center}.lv-sc{grid-row:1/3;grid-column:3}.lv-rk{grid-row:1/3}.lv-trk-l{display:none}}
 .rv-ctrl{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
@@ -1139,7 +1140,10 @@ function liveBeat(){if(!USE_API||!P.id||!LIVE_STAGES.has(S.stage))return;const n
  const sig=[d.st,d.pos,d.score,d.qi,d.stage,d.ft].join('|');if(now-lvLast<4000||(sig===lvSig&&now-lvLast<15000))return;lvLast=now;lvSig=sig;
  try{if(GAS)gasCall('liveUpdate',JSON.stringify(d)).catch(()=>{});else fetch(SCORE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}).catch(()=>{})}catch(e){}}
 setInterval(liveBeat,1000);
-let LV={timer:null,prev:new Map(),fails:0,busy:false};const LV_OFF=45000;
+function liveBye(){if(!USE_API||GAS||!P.id||!LIVE_STAGES.has(S.stage))return;const d={type:'live',name:P.name,mssv:P.id,st:S.st,pos:Math.round(Math.min(100,S.pos||0)),score:S.score,right:S.right,qi:Math.min(S.qi,NQ),stage:'left',ft:S.ft||0};
+ try{navigator.sendBeacon(SCORE_API,new Blob([JSON.stringify(d)],{type:'text/plain;charset=utf-8'}))}catch(e){}lvSig='left'}
+addEventListener('pagehide',liveBye);addEventListener('pageshow',e=>{if(e.persisted){lvLast=0;lvSig=''}});
+let LV={timer:null,prev:new Map(),fails:0,busy:false};const LV_OFF=35000,LV_LEFT_KEEP=60000,LV_LOST_KEEP=180000;
 async function liveFetch(){if(GAS)return await gasCall('getLive');const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
  try{const r=await fetch(SCORE_API+(SCORE_API.includes('?')?'&':'?')+'api=live&t='+Date.now(),{cache:'no-store',signal:ctl.signal});return await r.json()}finally{clearTimeout(tm)}}
 function openLive(){closePodium();$('live').hidden=false;$('lvNote').textContent='Đang kết nối…';LV.prev=new Map();$('lvList').textContent='';pollLive();clearInterval(LV.timer);LV.timer=setInterval(pollLive,3000)}
@@ -1151,9 +1155,9 @@ function lvProg(x){if(x.done)return [1,1,1,1];if(x.sg==='fire'||x.sg==='finale')
 function drawLive(j){const now=j.now||Date.now(),m=new Map();
  for(const b of (j.board||[])){const k=String(b.mssv||'').toUpperCase();if(k)m.set(k,{id:k,name:b.name||'',best:b.score||0,cur:null,lv:null})}
  for(const x of (j.live||[])){const k=String(x.id||'').toUpperCase();if(!k)continue;const e=m.get(k)||{id:k,name:x.n||'',best:0,cur:null,lv:null};if(x.n)e.name=x.n;e.lv=x;
-  e.age=now-(x.t||0);e.playing=!x.done&&e.age<LV_OFF;e.cur=x.sc||0;m.set(k,e)}
- const list=[...m.values()].filter(e=>e.best>0||(e.lv&&(e.lv.done||e.age<600000))).map(e=>{e.rs=Math.max(e.best||0,e.cur||0);return e}).sort((a,b)=>b.rs-a.rs||(b.playing?0:1)-(a.playing?0:1)||a.name.localeCompare(b.name,'vi'));
- const nPlay=list.filter(e=>e.playing).length,nDone=list.filter(e=>e.best>0||(e.lv&&e.lv.done)).length;
+  e.age=now-(x.t||0);e.left=!x.done&&x.sg==='left';e.playing=!x.done&&!e.left&&e.age<LV_OFF;e.gone=!x.done&&!e.playing;e.cur=x.sc||0;m.set(k,e)}
+ const list=[...m.values()].filter(e=>e.best>0||(e.lv&&(e.lv.done||e.playing||e.age<(e.left?LV_LEFT_KEEP:LV_LOST_KEEP)))).map(e=>{e.rs=Math.max(e.best||0,e.cur||0);e.dim=e.gone&&!(e.best>0);return e}).sort((a,b)=>(a.dim?1:0)-(b.dim?1:0)||b.rs-a.rs||(b.playing?0:1)-(a.playing?0:1)||a.name.localeCompare(b.name,'vi'));
+ const nPlay=list.filter(e=>e.playing).length,nDone=list.filter(e=>e.best>0||(e.lv&&e.lv.done)).length;let rk=0;
  $('lvPlay').textContent=nPlay;$('lvDone').textContent=nDone;$('lvAll').textContent=list.length;
  $('lvNote').textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN')+' · xếp theo điểm cao nhất của mỗi MSSV · tự làm mới mỗi 3 giây';
  const box=$('lvList'),H=innerWidth<=760?78:64,seen=new Set();
@@ -1161,15 +1165,16 @@ function drawLive(j){const now=j.now||Date.now(),m=new Map();
  box.querySelector('.lv-empty')?.remove();
  list.forEach((e,i)=>{seen.add(e.id);let row=box.querySelector('[data-id="'+CSS.escape(e.id)+'"]');const fresh=!row;
   if(fresh){row=document.createElement('div');row.className='lv-row';row.dataset.id=e.id;row.innerHTML='<div class="lv-rk"><span></span></div><div class="lv-who"><b></b><span></span></div><div class="lv-trk"><div class="lv-seg"><i></i></div><div class="lv-seg"><i></i></div><div class="lv-seg"><i></i></div><div class="lv-seg f"><i></i></div><div class="lv-trk-l"></div></div><div class="lv-chip"></div><div class="lv-sc"><b></b><span></span></div>';row.style.transform='translateY('+(list.length*H)+'px)';box.append(row);row.getBoundingClientRect()}
-  row.style.transform='translateY('+(i*H)+'px)';row.classList.remove('t1','t2','t3');if(i<3)row.classList.add('t'+(i+1));
-  row.querySelector('.lv-rk span').textContent=i+1;row.querySelector('.lv-who b').textContent=e.name||'—';row.querySelector('.lv-who span').textContent=e.id;
+  row.style.transform='translateY('+(i*H)+'px)';row.classList.remove('t1','t2','t3');row.classList.toggle('gone',!!e.dim);if(!e.dim){rk++;if(rk<=3)row.classList.add('t'+rk)}
+  row.querySelector('.lv-rk span').textContent=e.dim?'–':rk;row.querySelector('.lv-who b').textContent=e.name||'—';row.querySelector('.lv-who span').textContent=e.id;
   const pr=e.playing||!e.best?lvProg(e.lv||{}):[1,1,1,1];row.querySelectorAll('.lv-seg i').forEach((s,k)=>s.style.width=(pr[k]*100).toFixed(0)+'%');
   const x=e.lv,chip=row.querySelector('.lv-chip');let lab='',cls='',trk='';
   if(e.playing){if(x.sg==='fire'||x.sg==='finale'){lab='Khai hỏa';cls='fire';trk='Bắn cứ điểm '+Math.min(3,(x.ft||0)+1)+'/3'}else{lab=x.sg==='event'?'Gặp sự cố':x.sg==='inter'||x.sg==='arrive'?'Qua chặng':'Chặng '+Math.min(3,(x.st||0)+1);cls='play';trk='Chặng '+Math.min(3,(x.st||0)+1)+' · '+Math.round(x.pos||0)+'% đường · '+(x.r||0)+'/'+(x.qi||0)+' câu đúng'}}
   else if(e.best>0||(x&&x.done)){lab='Đã xong';cls='done';trk='Hoàn thành chiến dịch'}
-  else{lab='Tạm dừng';cls='off';trk='Không thấy tín hiệu '+Math.round((e.age||0)/1000)+' giây'}
+  else if(e.left){lab='Đã thoát';cls='off';trk='Đã đóng game '+Math.round((e.age||0)/1000)+' giây trước'}
+  else{lab='Mất tín hiệu';cls='off';trk='Không thấy tín hiệu '+Math.round((e.age||0)/1000)+' giây'}
   chip.textContent=lab;chip.className='lv-chip '+cls;row.querySelector('.lv-trk-l').textContent=trk;
-  row.querySelector('.lv-sc b').textContent=e.rs;row.querySelector('.lv-sc span').textContent=e.playing&&e.best>e.cur?'lượt này '+e.cur:e.playing?'đang chơi':'điểm';
+  row.querySelector('.lv-sc b').textContent=e.rs;row.querySelector('.lv-sc span').textContent=e.playing&&e.best>e.cur?'lượt này '+e.cur:e.playing?'đang chơi':e.dim?'chưa hoàn thành':'điểm';
   const old=LV.prev.get(e.id);if(old!=null&&old!==i&&!fresh){const mv=document.createElement('i');mv.className='lv-mv '+(i<old?'up':'dn');mv.textContent=(i<old?'▲':'▼')+Math.abs(old-i);const rk=row.querySelector('.lv-rk');rk.querySelector('.lv-mv')?.remove();rk.append(mv);if(i<old){row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}}});
  box.querySelectorAll('.lv-row').forEach(r=>{if(!seen.has(r.dataset.id))r.remove()});
  let sp=box.querySelector('.lv-sp');if(!sp){sp=document.createElement('div');sp.className='lv-sp';sp.style.cssText='position:absolute;left:0;width:1px;height:1px';box.append(sp)}sp.style.top=(list.length*H)+'px';
